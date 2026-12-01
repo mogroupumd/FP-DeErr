@@ -48,7 +48,7 @@
   }
 
   var CSS = [
-    '#fpf-bar{position:sticky;z-index:50;background:var(--bg,#0d1117);border-bottom:1px solid var(--border,#30363d);padding:0.55rem 0 0.6rem;margin-bottom:0.8rem}',
+    '#fpf-bar{position:sticky;z-index:50;background:var(--bg,#0d1117);border-bottom:1px solid var(--border,#30363d);padding:0.55rem max(2rem,calc((100% - 1520px) / 2 + 2rem)) 0.6rem;margin-bottom:0.8rem}',
     '#fpf-bar .fpf-row{display:flex;flex-wrap:wrap;align-items:center;gap:0.4rem;background:var(--surface,#161b22);border:1px solid var(--border,#30363d);border-radius:8px;padding:0.3rem 0.5rem;position:relative}',
     '#fpf-bar .fpf-row:focus-within{border-color:var(--accent,#58a6ff)}',
     '#fpf-bar .fpf-icon{color:var(--muted,#8b949e);flex:none;display:flex}',

@@ -75,7 +75,7 @@
     .btn-outline { border: 1px solid var(--border); color: var(--heading); background: var(--surface); }
     .btn-green  { background: var(--accent2); color: #0d1117; }
 
-    section { max-width: 1080px; margin: 0 auto; padding: 2.6rem 2rem; border-top: 1px solid var(--border); }
+    section { max-width: 1520px; margin: 0 auto; padding: 2.6rem 2rem; border-top: 1px solid var(--border); }
     section h2 { font-size: 1.55rem; color: var(--heading); font-weight: 700; margin-bottom: 1rem; }
     section h3 { font-size: 1.05rem; color: var(--heading); font-weight: 600; margin: 1.8rem 0 0.6rem; }
     section p { color: var(--text); margin-bottom: 0.8rem; }
@@ -286,26 +286,40 @@
     #toc a:hover { color: var(--text); border-left-color: var(--muted); }
     #toc a.active { color: var(--accent); border-left-color: var(--accent); }
 
-    @media (min-width: 1240px) {
-      .page-wrap {
-        display: grid; grid-template-columns: 250px minmax(0, 1080px) 250px;
-        gap: 2.5rem; justify-content: center; margin: 0 auto; padding: 0 1.5rem;
-        align-items: start;
-      }
-      .page-main { grid-column: 2; grid-row: 1; min-width: 0; }
-      .page-wrap section { max-width: none; margin: 0; padding-left: 0; padding-right: 0; }
+    /* Wide screens with a mouse: the outline is a panel that slides out from the
+       right edge (hover the "On this page" tab or the edge), so the content gets
+       the full width. Touch screens and narrow windows keep the box above. */
+    @media (min-width: 900px) and (hover: hover) {
       #toc {
-        grid-column: 3; grid-row: 1;
-        position: sticky; top: 2rem;
-        background: none; border: none; border-radius: 0;
-        padding: 0; margin: 3.2rem 0 0; max-width: none;
+        position: fixed; top: 50%; right: 0; z-index: 90;
+        width: 280px; max-width: none; margin: 0; overflow: visible;
+        padding: 0.9rem 0.9rem 0.9rem 0.7rem;
+        background: var(--surface); border: 1px solid var(--border); border-right: none;
+        border-radius: 10px 0 0 10px; box-shadow: -10px 0 30px rgba(0,0,0,0.45);
+        transform: translate(100%, -50%);
+        transition: transform 0.22s ease 0.2s;
       }
-      #toc > summary { display: none; }
+      #toc:hover, #toc:focus-within { transform: translate(0, -50%); transition-delay: 0s; }
+      #toc::before {
+        content: ""; position: absolute; right: 100%; top: 50%;
+        width: 10px; height: 70vh; transform: translateY(-50%);
+      }
+      #toc > summary {
+        position: absolute; right: 100%; top: 50%; transform: translateY(-50%);
+        writing-mode: vertical-rl; white-space: nowrap;
+        margin: 0; padding: 0.95rem 0.4rem;
+        background: var(--surface2); color: var(--accent);
+        border: 1px solid var(--border); border-right: none; border-radius: 8px 0 0 8px;
+        font-size: 0.8rem; font-weight: 600; letter-spacing: 0.3px;
+        box-shadow: -4px 0 14px rgba(0,0,0,0.35);
+      }
+      #toc > summary::before, #toc[open] > summary::before { content: none; }
+      #toc:hover > summary, #toc:focus-within > summary { color: var(--heading); }
       #toc .toc-title {
         display: block; color: var(--heading); font-weight: 700;
         font-size: 0.88rem; margin: 0 0 0.6rem 0.7rem;
       }
-      #toc .toc-links { padding-top: 0; }
+      #toc .toc-links { padding-top: 0; max-height: calc(100vh - 180px); overflow-y: auto; }
     }
   
     .logo { display: inline-flex; align-items: center; gap: .55rem; }
@@ -320,6 +334,20 @@
     @media (max-width: 600px) {
       .page-mark { width: 64px; height: auto; }
     }
+    /* ---- Laptop-friendly density ---- */
+    /* Compact page header, so the results start higher on a laptop screen. */
+    .hero { padding: 1.6rem 2rem 1.3rem; }
+    .page-mark { width: 64px; }
+    .hero p { margin-top: 0.6rem; font-size: 0.95rem; }
+    .cta { margin-top: 1rem; gap: 0.7rem; }
+    .btn { padding: 0.45rem 1.05rem; font-size: 0.86rem; }
+    .tab-btn { padding: 0.5rem 1.1rem; }
+    /* The FP filter bar already draws a rule, so the first section needs no second one. */
+    .page-main > #fpf-bar + section { border-top: none; padding-top: 1rem; }
+    /* Larger table text; slightly narrower column gaps keep each table's width. */
+    table.dt { font-size: 0.875rem; }
+    table.dt th { font-size: 0.75rem; }
+    table.dt th, table.dt td { padding-left: 0.5rem; padding-right: 0.5rem; }
   </style>
 <script type="application/ld+json">
 {
@@ -1109,7 +1137,7 @@ jupyter lab analysis/convexhull_ordering_analysis_all_models.ipynb</code></pre>
     if (!toc) return;
     var links = Array.prototype.slice.call(toc.querySelectorAll('a'));
     if (!links.length) return;
-    var wide = window.matchMedia('(min-width: 1240px)');
+    var wide = window.matchMedia('(min-width: 900px) and (hover: hover)');
 
     // a closed disclosure hides its children, so the outline stays open on wide screens
     function syncOpen() { toc.open = wide.matches; }
@@ -1143,5 +1171,25 @@ jupyter lab analysis/convexhull_ordering_analysis_all_models.ipynb</code></pre>
 </script>
 
 <script src="fp-filter.js" defer></script>
+<script>
+  // Slide-out outline: the "On this page" tab is a handle there, so a click must
+  // not collapse the <details>; Esc or following a link lets the panel close.
+  (function () {
+    var toc = document.getElementById('toc');
+    var tab = toc ? toc.querySelector('summary') : null;
+    if (!tab) return;
+    var pop = window.matchMedia('(min-width: 900px) and (hover: hover)');
+    tab.addEventListener('click', function (e) { if (pop.matches) e.preventDefault(); });
+    function release() {
+      if (toc.contains(document.activeElement)) document.activeElement.blur();
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && pop.matches) release();
+    });
+    toc.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { if (pop.matches) release(); });
+    });
+  })();
+</script>
 </body>
 </html>
