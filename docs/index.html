@@ -858,7 +858,7 @@
     function markActive() {
       var best = 0;
       for (var i = 0; i < targets.length; i++) {
-        if (targets[i] && targets[i].getBoundingClientRect().top <= 120) best = i;
+        if (targets[i] && targets[i].getBoundingClientRect().top <= 120 + (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0)) best = i;
       }
       // The last sections can be shorter than the viewport, so once the page is
       // scrolled to the bottom their tops never cross the 120px line and the

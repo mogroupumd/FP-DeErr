@@ -390,6 +390,21 @@
     table.dt th { font-size: 0.75rem; }
     table.dt th, table.dt td { padding-left: 0.5rem; padding-right: 0.5rem; }
     table.dt td:first-child .tag-mismatch { display: block; width: max-content; margin: 3px 0 0; }
+    /* ---- Outline: second level ---- */
+    #toc .toc-row { display: flex; align-items: stretch; }
+    #toc .toc-row > a { flex: 1 1 auto; min-width: 0; }
+    #toc .toc-twist { flex: 0 0 auto; width: 1.9rem; margin-left: 0.15rem; padding: 0;
+      background: none; border: 0; border-radius: 4px; cursor: pointer;
+      color: var(--muted); font: inherit; font-size: 0.72rem; line-height: 1; }
+    #toc .toc-twist::before { content: "\25B8"; display: inline-block; transition: transform 0.15s; }
+    #toc .toc-twist[aria-expanded="true"]::before { transform: rotate(90deg); }
+    #toc .toc-twist:hover { color: var(--heading); background: var(--surface2); }
+    #toc .toc-twist:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+    #toc .toc-sub { display: none; }
+    #toc .toc-sub.open { display: block; }
+    #toc a.sub { padding-left: 1.5rem; font-size: 0.85rem; }
+    #toc a.sub2 { padding-left: 2.4rem; font-size: 0.82rem; }
+    #toc a.sub.on { color: var(--text); }
   </style>
 <script type="application/ld+json">
 {
@@ -454,8 +469,20 @@
   <div class="toc-title">On this page</div>
   <div class="toc-links">
     <a href="#results">Leaderboard</a>
+    <div class="toc-sub">
+      <a class="sub" href="#results" data-tab="pbe">MatPES-PBE</a>
+      <a class="sub" href="#results" data-tab="r2scan">MatPES-r2SCAN</a>
+      <a class="sub" href="#results" data-tab="rattled">OMat24 rattled-1000</a>
+    </div>
     <a href="#metrics">Error-decomposition metrics</a>
     <a href="#detailed">Detailed results</a>
+    <div class="toc-sub">
+      <a class="sub" href="#detailed" data-summary="Highly accurate force predictions">Highly accurate force predictions</a>
+      <a class="sub" href="#detailed" data-summary="Joint force magnitude-angle accuracy">Joint force magnitude-angle accuracy</a>
+      <a class="sub" href="#detailed" data-summary="Large-force-error atoms">Large-force-error atoms</a>
+      <a class="sub" href="#detailed" data-summary="&Delta;|F| MAE/RMSE across DFT force-magnitude subsets">&Delta;|<i>F</i>| MAE/RMSE across DFT force-magnitude subsets</a>
+      <a class="sub" href="#detailed" data-summary="FE relative force-magnitude error (rF) thresholds">FE relative force-magnitude error (<i>r</i><sub><i>F</i></sub>) thresholds</a>
+    </div>
     <a href="#datasets">Benchmark Datasets</a>
     <a href="#use-fp-deerr">Use FP-DeErr</a>
     <a href="#contribute">Add a potential</a>
@@ -1504,7 +1531,7 @@ jupyter lab analysis/force_error_analysis_matpes_pbe.ipynb</code></pre>
   (function () {
     var toc = document.getElementById('toc');
     if (!toc) return;
-    var links = Array.prototype.slice.call(toc.querySelectorAll('a'));
+    var links = Array.prototype.slice.call(toc.querySelectorAll('a:not(.sub)'));
     if (!links.length) return;
     var wide = window.matchMedia('(min-width: 900px) and (hover: hover)');
 
@@ -1522,7 +1549,7 @@ jupyter lab analysis/force_error_analysis_matpes_pbe.ipynb</code></pre>
     function markActive() {
       var best = 0;
       for (var i = 0; i < targets.length; i++) {
-        if (targets[i] && targets[i].getBoundingClientRect().top <= 120) best = i;
+        if (targets[i] && targets[i].getBoundingClientRect().top <= 120 + (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0)) best = i;
       }
       links.forEach(function (a, i) { a.classList.toggle('active', i === best); });
     }
@@ -1558,6 +1585,92 @@ jupyter lab analysis/force_error_analysis_matpes_pbe.ipynb</code></pre>
     toc.querySelectorAll('a').forEach(function (a) {
       a.addEventListener('click', function () { if (pop.matches) release(); });
     });
+  })();
+</script>
+<script>
+  // Second level of the outline. A sub-entry opens what it points at (its tab, or its
+  // collapsed result block) and then scrolls there. Each group drops down from the
+  // arrow beside its section and opens by itself while that section is on screen; a
+  // group opened or closed with the arrow stays that way.
+  (function () {
+    var toc = document.getElementById('toc');
+    if (!toc) return;
+    var groups = Array.prototype.slice.call(toc.querySelectorAll('.toc-sub'));
+    if (!groups.length) return;
+    var pop = window.matchMedia('(min-width: 900px) and (hover: hover)');
+    function norm(s) { return (s || '').replace(/\s+/g, ' ').trim(); }
+    function tabButton(key) {
+      return Array.prototype.slice.call(document.querySelectorAll('.tab-btn')).filter(function (b) {
+        return (b.getAttribute('onclick') || '').indexOf("'" + key + "'") >= 0;
+      })[0];
+    }
+    function setOpen(g, open, byHand) {
+      g.classList.toggle('open', open);
+      g.twist.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (byHand) g.setAttribute('data-hand', open ? 'open' : 'closed');
+    }
+    groups.forEach(function (g, i) {
+      var parent = g.previousElementSibling;
+      var row = document.createElement('div');
+      row.className = 'toc-row';
+      parent.parentNode.insertBefore(row, parent);
+      row.appendChild(parent);
+      var twist = document.createElement('button');
+      twist.type = 'button';
+      twist.className = 'toc-twist';
+      g.id = g.id || 'toc-sub-' + i;
+      twist.setAttribute('aria-controls', g.id);
+      twist.setAttribute('aria-label', 'Show the parts of ' + norm(parent.textContent));
+      row.appendChild(twist);
+      g.parent = parent;
+      g.twist = twist;
+      twist.addEventListener('click', function () { setOpen(g, !g.classList.contains('open'), true); });
+    });
+    function follow() {
+      groups.forEach(function (g) {
+        if (!g.hasAttribute('data-hand')) setOpen(g, g.parent.classList.contains('active'), false);
+      });
+      toc.querySelectorAll('a.sub[data-tab]').forEach(function (a) {
+        var b = tabButton(a.getAttribute('data-tab'));
+        a.classList.toggle('on', !a.hasAttribute('data-heading') && !!b && b.classList.contains('active'));
+      });
+    }
+    toc.querySelectorAll('a.sub').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var section = document.querySelector(a.getAttribute('href'));
+        if (!section) return;
+        e.preventDefault();
+        var key = a.getAttribute('data-tab');
+        var b = key ? tabButton(key) : null;
+        if (b && !b.classList.contains('active')) b.click();
+        var scope = section.querySelector('.tab-panel.active') || section;
+        var target = section;
+        var heading = a.getAttribute('data-heading');
+        var title = a.getAttribute('data-summary');
+        if (heading) {
+          target = Array.prototype.slice.call(scope.querySelectorAll('h3, h4')).filter(function (h) {
+            return norm(h.textContent) === norm(heading);
+          })[0] || section;
+        } else if (title) {
+          var d = Array.prototype.slice.call(scope.querySelectorAll('details')).filter(function (x) {
+            var s = x.querySelector('summary');
+            return s && norm(s.textContent).indexOf(norm(title)) === 0;
+          })[0];
+          if (d) { d.open = true; target = d; }
+        } else if (b) {
+          target = b.closest('.tab-bar') || section;
+        }
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (history.replaceState) history.replaceState(null, '', a.getAttribute('href'));
+        if (!pop.matches) toc.open = false;
+        setTimeout(follow, 0);
+      });
+    });
+    document.querySelectorAll('.tab-btn').forEach(function (b) {
+      b.addEventListener('click', function () { setTimeout(follow, 0); });
+    });
+    window.addEventListener('scroll', follow, { passive: true });
+    follow();
   })();
 </script>
 </body>
