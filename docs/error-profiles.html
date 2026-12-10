@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FP-DeErr: Error Profiles</title>
+  <meta name="description" content="Error profiles of 32 foundation potentials on the FP-DeErr leaderboards: 14 metrics across force prediction, phase stability and ordering, and ion migration (NEB), each measured as agreement with DFT." />
+  <link rel="canonical" href="https://mogroupumd.github.io/FP-DeErr/error-profiles.html" />
+  <link rel="icon" type="image/png" sizes="32x32" href="https://mogroupumd.github.io/FP-DeErr/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="https://mogroupumd.github.io/FP-DeErr/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://mogroupumd.github.io/FP-DeErr/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="FP-DeErr" />
+  <meta property="og:title" content="FP-DeErr: Error Profiles" />
+  <meta property="og:description" content="Error profiles of 32 foundation potentials on the FP-DeErr leaderboards: 14 metrics across force prediction, phase stability and ordering, and ion migration (NEB), each measured as agreement with DFT." />
+  <meta property="og:url" content="https://mogroupumd.github.io/FP-DeErr/error-profiles.html" />
+  <meta property="og:image" content="https://mogroupumd.github.io/FP-DeErr/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="FP-DeErr: Application-Oriented Error Decomposition for Foundation Potentials" />
+  <meta name="twitter:image" content="https://mogroupumd.github.io/FP-DeErr/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="FP-DeErr: Error Profiles" />
+  <meta name="twitter:description" content="Error profiles of 32 foundation potentials on the FP-DeErr leaderboards: 14 metrics across force prediction, phase stability and ordering, and ion migration (NEB), each measured as agreement with DFT." />
+  <style>
+    :root {
+      --bg:       #0d1117;
+      --surface:  #161b22;
+      --surface2: #1c2230;
+      --border:   #30363d;
+      --accent:   #58a6ff;
+      --accent2:  #3fb950;
+      --accent3:  #f78166;
+      --accent4:  #d29922;
+      --text:     #c9d1d9;
+      --muted:    #8b949e;
+      --heading:  #e6edf3;
+      --code-bg:  #1f2937;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav .logo { font-weight: 700; font-size: 1rem; color: var(--heading); text-decoration: none; }
+    nav .nav-links { display: flex; align-items: center; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 0.88rem; margin-left: 1.4rem; }
+    nav a:hover { color: var(--accent); }
+    nav a.nav-highlight { color: var(--accent); font-weight: 600; }
+
+    .hero { text-align: center; padding: 4rem 2rem 2.6rem; max-width: 860px; margin: 0 auto; }
+    .hero .tag-line { font-size: 0.82rem; font-weight: 700; letter-spacing: 1px; color: var(--accent); margin-bottom: 0.8rem; }
+    .hero h1 { font-size: 2.2rem; font-weight: 800; color: var(--heading); letter-spacing: -0.5px; line-height: 1.2; }
+    .hero p { margin-top: 1rem; font-size: 1.02rem; color: var(--muted); max-width: 660px; margin-left: auto; margin-right: auto; }
+    .cta { margin-top: 1.6rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 0.6rem 1.3rem; border-radius: 6px; font-size: 0.92rem; font-weight: 600; text-decoration: none; transition: opacity 0.15s; }
+    .btn:hover { opacity: 0.85; }
+    .btn-primary { background: var(--accent); color: #0d1117; }
+    .btn-outline { border: 1px solid var(--border); color: var(--heading); background: var(--surface); }
+    .btn-green  { background: var(--accent2); color: #0d1117; }
+
+    section { max-width: 1520px; margin: 0 auto; padding: 2.6rem 2rem; border-top: 1px solid var(--border); }
+    section h2 { font-size: 1.55rem; color: var(--heading); font-weight: 700; margin-bottom: 1rem; }
+    section h3 { font-size: 1.05rem; color: var(--heading); font-weight: 600; margin: 1.8rem 0 0.6rem; }
+    section p { color: var(--text); margin-bottom: 0.8rem; }
+
+    .callout { background: var(--surface); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 1rem 1.4rem; margin: 1.2rem 0; font-size: 0.95rem; color: var(--text); }
+    .callout strong { color: var(--heading); }
+
+    .dataset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .dataset-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.4rem 1.6rem; }
+    .dataset-card .ds-name { font-size: 1rem; font-weight: 700; color: var(--heading); margin-bottom: 0.4rem; }
+    .dataset-card .ds-stat { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.2rem; }
+    .dataset-card .ds-stat span { color: var(--text); }
+    .dataset-card .ds-desc { font-size: 0.87rem; color: var(--text); margin-top: 0.7rem; line-height: 1.5; }
+
+    .col-legend { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 1rem; font-size: 0.8rem; color: var(--muted); }
+    .col-legend .arrow-down { color: var(--accent3); }
+    .col-legend .arrow-up   { color: var(--accent2); }
+    .lb-intro { font-size: 0.85rem; color: var(--text); line-height: 1.6; margin-bottom: 1.1rem;
+      padding: 0.75rem 0.95rem; background: var(--surface); border: 1px solid var(--border);
+      border-left: 3px solid var(--accent); border-radius: 8px; }
+    .lb-intro a { color: var(--accent); }
+    .lb-intro .mx { color: var(--heading); font-weight: 600; }
+    /* a metric name inside a link keeps the link colour */
+    .lb-intro a .mx { color: inherit; }
+
+    .protocol-table-wrap { overflow-x: auto; margin: 1rem 0 1.4rem; }
+    table.gen { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-top: 0.8rem; }
+    table.gen th { background: var(--surface); color: var(--muted); text-align: left; padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--border); font-weight: 600; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    table.gen td { padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--border); color: var(--text); font-size: 0.83rem; }
+    table.gen tr:last-child td { border-bottom: none; }
+
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 0.2rem 0 1.1rem; scrollbar-width: thin; }
+
+    .tab-bar { display: flex; border-bottom: 1px solid var(--border); margin-bottom: 1.5rem;
+      /* overflow-x alone makes the element scroll on both axes, and the buttons stand a
+         fraction of a pixel taller than the strip, which shows as a stray vertical
+         scrollbar wherever the OS draws scrollbars permanently. */
+      overflow-x: auto; overflow-y: hidden; }
+    .tab-btn { background: none; border: none; border-bottom: 2px solid transparent; color: var(--muted); font-size: 0.9rem; font-weight: 600; padding: 0.7rem 1.4rem; cursor: pointer; white-space: nowrap; font-family: inherit; transition: color 0.15s, border-color 0.15s; }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    table.dt { border-collapse: collapse; font-size: 0.82rem; }
+    table.dt th, table.dt td { padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--border); white-space: nowrap; text-align: center; min-width: 76px; }
+    table.dt th { background: var(--surface2); color: var(--muted); font-weight: 600; font-size: 0.72rem; letter-spacing: 0.3px; cursor: pointer; user-select: none; }
+    /* Multi-line metric headers, matching the force leaderboard. Only line breaks
+       are new -- no label was shortened or renamed. */
+    table.dt th.th-wrap { white-space: normal; max-width: 136px; }
+    table.dt th .th-q, table.dt th .th-stat, table.dt th .th-unit { display: block; }
+    table.dt th .th-q { color: var(--text); font-weight: 600; }
+    table.dt th .th-stat { font-weight: 600; }
+    table.dt th .th-unit { font-weight: 500; }
+    table.dt th.no-sort { cursor: default; }
+    table.dt th:hover:not(.no-sort) { color: var(--accent); }
+    table.dt th.sorted-asc, table.dt th.sorted-desc { color: var(--accent); }
+    table.dt th.sorted-asc::after { content: " \25B2"; }
+    table.dt th.sorted-desc::after { content: " \25BC"; }
+    table.dt td { color: var(--text); font-family: "SFMono-Regular", Consolas, monospace; }
+    table.dt tr:last-child td { border-bottom: none; }
+    table.dt th:first-child, table.dt td:first-child {
+      position: sticky; left: 0; background: var(--surface); text-align: left;
+      font-family: inherit; font-weight: 600; color: var(--heading); z-index: 2;
+      min-width: 150px;
+    }
+    table.dt th:first-child { background: var(--surface2); z-index: 3; }
+    table.dt tr:hover td { filter: brightness(1.08); }
+    table.dt td.fp-name { text-align: left; }
+
+    .split-pill { display: inline-block; padding: 1px 5px; border-radius: 3px; font-size: 0.78rem; }
+    .split-sep { color: var(--muted); margin: 0 2px; }
+
+    pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.2rem; overflow-x: auto; font-size: 0.84rem; line-height: 1.6; margin-top: 0.8rem; }
+    code { background: var(--code-bg); border-radius: 4px; padding: 0.15em 0.45em; font-size: 0.85em; color: #79c0ff; font-family: "SFMono-Regular", Consolas, monospace; }
+    pre code { background: none; padding: 0; color: var(--text); }
+
+    footer { text-align: center; padding: 2.5rem 2rem; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer .affil { margin-top: 0.3rem; font-size: 0.8rem; }
+  
+    /* ---------- shared table affordances ---------- */
+    .scroll-shell { position: relative; }
+    .scroll-shell::after { content: ""; position: absolute; right: 0; top: var(--fade-top, 0px); bottom: var(--fade-bottom, 0px); width: 46px;
+      pointer-events: none; opacity: 0; transition: opacity 0.2s ease;
+      background: linear-gradient(to right, rgba(13,17,23,0), rgba(13,17,23,0.95)); }
+    .scroll-shell.has-overflow:not(.at-end)::after { opacity: 1; }
+    details .scroll-shell::after { background: linear-gradient(to right, rgba(22,27,34,0), rgba(22,27,34,0.95)); }
+
+    /* tabs read as controls, not labels */
+    .tab-bar { gap: 0.35rem; }
+    .tab-btn { background: var(--surface); border: 1px solid var(--border); border-bottom-width: 2px;
+      border-radius: 8px 8px 0 0; margin-bottom: -1px; }
+    .tab-btn:hover { background: var(--surface2); color: var(--text); }
+    .tab-btn.active { background: var(--surface2); color: var(--accent); border-bottom-color: var(--accent); }
+    .tab-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* collapsible result sections: whole bar is the control */
+    details > summary { display: block; background: var(--surface2); }
+    details:not([open]) > summary::after { float: right; margin-left: 0; }
+    details > summary::before { color: var(--accent); }
+    details:not([open]) > summary::after { content: "View results"; margin-left: auto;
+      font-size: 0.72rem; font-weight: 600; color: var(--accent); }
+      .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+        table.dt th.ver-col, table.dt td.training-col { min-width: 150px; max-width: 200px;
+      white-space: normal; text-align: left; line-height: 1.45; }
+    table.dt td.training-col .ver { color: var(--text);
+      font-family: "SFMono-Regular", Consolas, monospace; font-size: 0.74rem; }
+    table.dt td.training-col .trn { color: var(--muted); font-size: 0.74rem; overflow-wrap: anywhere; }
+      /* horizontal-overflow affordance -- one blue accent means "more this way" */
+    .scroll-shell::before { content: ""; position: absolute; left: var(--sticky-w, 0px); top: var(--fade-top, 0px);
+      bottom: var(--fade-bottom, 0px); width: 46px; pointer-events: none; opacity: 0;
+      transition: opacity 0.2s ease;
+      background: linear-gradient(to left, rgba(13,17,23,0), rgba(13,17,23,0.95)); }
+    .scroll-shell.has-overflow:not(.at-start)::before { opacity: 1; }
+    details .scroll-shell::before { background: linear-gradient(to left, rgba(22,27,34,0), rgba(22,27,34,0.95)); }
+
+    /* Both arrows stay in place; an arrow lights up only while scrolling that
+       way is still possible, so nothing appears or disappears mid-scroll and
+       the table never shifts. */
+    .scroll-hint { display: none; align-items: center; justify-content: flex-end; gap: 0.4rem;
+      font-size: 0.76rem; font-weight: 600; letter-spacing: 0.2px; color: var(--accent);
+      padding: 0 1.1rem 0.5rem; }
+    .scroll-shell.has-overflow .scroll-hint { display: flex; }
+    .scroll-hint span { white-space: nowrap; }
+    .scroll-hint .ar { color: var(--muted); opacity: 0.5;
+      transition: color .18s ease, opacity .18s ease; }
+    .scroll-hint .ar.lit { color: var(--accent); opacity: 1; }
+    .scroll-nudge { position: absolute; display: none; width: 36px; height: 36px; border-radius: 50%;
+      transform: translateY(-50%); padding: 0; cursor: pointer; z-index: 4; font-family: inherit;
+      border: 1px solid rgba(88,166,255,0.35); background: var(--surface2); color: var(--accent);
+      align-items: center; justify-content: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.45);
+      transition: color .18s, border-color .18s, background .18s, box-shadow .18s, opacity .18s; }
+    .scroll-nudge.lit { cursor: pointer; }
+    .scroll-nudge.lit:hover { border-color: var(--accent); background: var(--surface);
+      box-shadow: 0 2px 14px rgba(88,166,255,0.28); }
+    .scroll-nudge:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .scroll-nudge.prev { left: calc(var(--sticky-w, 0px) + 10px); }
+    .scroll-nudge.next { right: 8px; }
+    .scroll-shell.has-overflow .scroll-nudge.lit { display: flex; }
+
+    /* horizontal scrollbar: neutral track, accent-blue draggable thumb */
+    .table-scroll { scrollbar-width: thin; scrollbar-color: var(--accent) var(--surface2); }
+    .table-scroll::-webkit-scrollbar { height: 10px; }
+    .table-scroll::-webkit-scrollbar-track { background: var(--surface2); border-radius: 5px; }
+    .table-scroll::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 5px;
+      border: 2px solid var(--surface2); }
+    .table-scroll::-webkit-scrollbar-thumb:hover,
+    .table-scroll::-webkit-scrollbar-thumb:active { background: #79b8ff; }
+      /* shared leaderboard header treatment: long headers wrap, data cells never do */
+    table.dt { width: max-content; min-width: 100%; }
+    table.dt th { white-space: nowrap; vertical-align: middle; line-height: 1.35;
+      padding-top: 0.55rem; padding-bottom: 0.55rem; }
+    table.dt td { white-space: nowrap; }
+  
+    /* ---- On-this-page outline ---- */
+    html { scroll-behavior: smooth; }
+    section { scroll-margin-top: 1.5rem; }
+    #toc {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 0.6rem 0.9rem;
+      max-width: 1080px; margin: 1.6rem auto 0;
+    }
+    #toc > summary {
+      display: block; list-style: none; cursor: pointer;
+      color: var(--accent); font-weight: 600; font-size: 0.9rem;
+    }
+    #toc > summary::-webkit-details-marker { display: none; }
+    #toc > summary::before { content: "\25B8\00a0\00a0"; }
+    #toc[open] > summary::before { content: "\25BE\00a0\00a0"; }
+    #toc:not([open]) > summary::after { content: none; }
+    #toc .toc-title { display: none; }
+    #toc .toc-links { display: block; padding-top: 0.4rem; }
+    #toc a {
+      display: block; color: var(--muted); text-decoration: none;
+      font-size: 0.92rem; line-height: 1.45;
+      padding: 0.32rem 0.7rem; border-left: 2px solid var(--border);
+      overflow-wrap: break-word; transition: color 0.12s, border-color 0.12s;
+    }
+    #toc a:hover { color: var(--text); border-left-color: var(--muted); }
+    #toc a.active { color: var(--accent); border-left-color: var(--accent); }
+
+    /* Wide screens with a mouse: the outline is a panel that slides out from the
+       right edge (hover the "On this page" tab or the edge), so the content gets
+       the full width. Touch screens and narrow windows keep the box above. */
+    @media (min-width: 900px) and (hover: hover) {
+      #toc {
+        position: fixed; top: 50%; right: 0; z-index: 90;
+        width: 280px; max-width: none; margin: 0; overflow: visible;
+        padding: 0.9rem 0.9rem 0.9rem 0.7rem;
+        background: var(--surface); border: 1px solid var(--border); border-right: none;
+        border-radius: 10px 0 0 10px; box-shadow: -10px 0 30px rgba(0,0,0,0.45);
+        transform: translate(100%, -50%);
+        transition: transform 0.22s ease 0.2s;
+      }
+      #toc:hover, #toc:focus-within { transform: translate(0, -50%); transition-delay: 0s; }
+      #toc::before {
+        content: ""; position: absolute; right: 100%; top: 50%;
+        width: 10px; height: 70vh; transform: translateY(-50%);
+      }
+      #toc > summary {
+        position: absolute; right: 100%; top: 50%; transform: translateY(-50%);
+        writing-mode: vertical-rl; white-space: nowrap;
+        margin: 0; padding: 0.95rem 0.4rem;
+        background: var(--surface2); color: var(--accent);
+        border: 1px solid var(--border); border-right: none; border-radius: 8px 0 0 8px;
+        font-size: 0.8rem; font-weight: 600; letter-spacing: 0.3px;
+        box-shadow: -4px 0 14px rgba(0,0,0,0.35);
+      }
+      #toc > summary::before, #toc[open] > summary::before { content: none; }
+      #toc:hover > summary, #toc:focus-within > summary { color: var(--heading); }
+      #toc .toc-title {
+        display: block; color: var(--heading); font-weight: 700;
+        font-size: 0.88rem; margin: 0 0 0.6rem 0.7rem;
+      }
+      #toc .toc-links { padding-top: 0; max-height: calc(100vh - 180px); overflow-y: auto; }
+    }
+  
+    .logo { display: inline-flex; align-items: center; gap: .55rem; }
+    .logo-mark { width: 32px; height: auto; display: block; }
+    .hero-mark { width: 172px; height: auto; display: block;
+                 margin: 0 auto 1.4rem; }
+  
+    .page-head { display: flex; align-items: center; justify-content: center;
+                 gap: 1rem; flex-wrap: wrap; margin-bottom: .35rem; }
+    .page-mark { width: 96px; height: auto; flex: 0 0 auto; display: block; }
+    .page-head h1 { margin: 0; }
+    @media (max-width: 600px) {
+      .page-mark { width: 64px; height: auto; }
+    }
+    /* ---- Laptop-friendly density ---- */
+    /* Compact page header, so the results start higher on a laptop screen. */
+    .hero { padding: 1.6rem 2rem 1.3rem; }
+    .page-mark { width: 64px; }
+    .hero p { margin-top: 0.6rem; font-size: 0.95rem; }
+    .cta { margin-top: 1rem; gap: 0.7rem; }
+    .btn { padding: 0.45rem 1.05rem; font-size: 0.86rem; }
+    .tab-btn { padding: 0.5rem 1.1rem; }
+    /* The FP filter bar already draws a rule, so the first section needs no second one. */
+    .page-main > #fpf-bar + section { border-top: none; padding-top: 1rem; }
+    /* Larger table text; slightly narrower column gaps keep each table's width. */
+    table.dt { font-size: 0.875rem; }
+    table.dt th { font-size: 0.75rem; }
+    table.dt th, table.dt td { padding-left: 0.5rem; padding-right: 0.5rem; }
+    /* ---- Outline: second level ---- */
+    #toc .toc-row { display: flex; align-items: stretch; }
+    #toc .toc-row > a { flex: 1 1 auto; min-width: 0; }
+    #toc .toc-twist { flex: 0 0 auto; width: 1.9rem; margin-left: 0.15rem; padding: 0;
+      background: none; border: 0; border-radius: 4px; cursor: pointer;
+      color: var(--muted); font: inherit; font-size: 0.72rem; line-height: 1; }
+    #toc .toc-twist::before { content: "\25B8"; display: inline-block; transition: transform 0.15s; }
+    #toc .toc-twist[aria-expanded="true"]::before { transform: rotate(90deg); }
+    #toc .toc-twist:hover { color: var(--heading); background: var(--surface2); }
+    #toc .toc-twist:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+    #toc .toc-sub { display: none; }
+    #toc .toc-sub.open { display: block; }
+    #toc a.sub { padding-left: 1.5rem; font-size: 0.85rem; }
+    #toc a.sub2 { padding-left: 2.4rem; font-size: 0.82rem; }
+    #toc a.sub.on { color: var(--text); }
+
+    /* ---- Error Profiles page ---- */
+    .ep-key { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem 1.4rem 1.3rem; margin: 0.4rem 0 1.6rem; }
+    .ep-key svg.ep-key-wide { width: 100%; max-width: 940px; height: auto; display: block; margin: 0.4rem auto 0; }
+    .ep-key svg.ep-key-small { display: none; width: 100%; max-width: 420px; height: auto; margin: 0.6rem auto 0; }
+    .ep-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem 1.8rem; max-width: 980px; margin: 0 auto;
+      font-size: 0.86rem; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 0.6rem 1rem; background: var(--bg); }
+    .ep-legend .lg { display: flex; align-items: center; gap: 0.55rem; }
+    .ep-legend svg { width: 34px; height: 10px; flex: none; }
+    .ep-metrics { display: none; margin-top: 1rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0.9rem 1.4rem; }
+    .ep-metrics h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.3rem; }
+    .ep-metrics ol { list-style: none; font-size: 0.84rem; line-height: 1.45; }
+    .ep-metrics li { margin-bottom: 0.35rem; color: var(--text); }
+    .ep-metrics .num { font-weight: 700; margin-right: 0.3rem; }
+    .ep-metrics .rng { display: block; color: var(--muted); font-family: "SFMono-Regular", Consolas, monospace; font-size: 0.78rem; }
+    .ep-metrics .note { display: block; color: var(--muted); font-size: 0.76rem; }
+    /* below 960 px the labelled key would print its labels too small: show the compact key and the numbered list instead.
+       The labelled SVG stays rendered (visually hidden, not display:none) so its text can still be measured. */
+    @media (max-width: 960px) {
+      .ep-key svg.ep-key-wide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+      .ep-key svg.ep-key-small { display: block; }
+      .ep-metrics { display: grid; }
+    }
+    .ep-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 0.9rem; margin-top: 0.8rem; }
+    .ep-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 0.7rem 0.7rem 0.55rem; text-align: center; display: flex; flex-direction: column; align-items: center; }
+    .ep-card svg + .ep-add { margin-top: auto; }
+    .ep-card.fpf-hide { display: none; }
+    .ep-card h3 { margin: 0; font-size: 0.98rem; color: var(--heading); }
+    .ep-card .sub { font-size: 0.74rem; color: var(--muted); line-height: 1.3; min-height: 1.9em; }
+    .ep-card svg { width: 100%; max-width: 230px; height: auto; display: block; margin: 0.2rem auto 0; }
+    .ep-card .ep-add { display: inline-block; margin-top: 0.3rem; background: var(--surface2); border: 1px solid var(--border);
+      color: var(--muted); border-radius: 6px; font-size: 0.72rem; padding: 0.08rem 0.4rem; cursor: pointer; font-family: inherit; }
+    .ep-card .ep-add:hover { color: var(--heading); border-color: var(--muted); }
+    .ep-card .ep-add[aria-pressed="true"] { color: #0d1117; background: var(--sel, var(--accent)); border-color: transparent; }
+    .ep-none { display: none; color: var(--muted); font-size: 0.88rem; margin-top: 0.8rem; }
+    .ep-pt { cursor: pointer; }
+    #ep-tip { position: fixed; z-index: 200; pointer-events: none; background: var(--surface2); border: 1px solid var(--border);
+      color: var(--heading); border-radius: 6px; padding: 0.35rem 0.55rem; font-size: 0.8rem; line-height: 1.35; max-width: 280px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.45); display: none; }
+    #ep-tip .t-m { color: var(--muted); font-size: 0.74rem; }
+    .ep-ov { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+    .ep-ov svg { max-width: 520px; margin: 0 auto; }
+    .ep-ov > * { min-width: 0; }
+    .ep-ov svg { width: 100%; height: auto; display: block; }
+    .ep-pick { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 0.9rem; }
+    .ep-pick select { background: var(--surface); color: var(--heading); border: 1px solid var(--border); border-radius: 6px;
+      padding: 0.35rem 0.5rem; font: inherit; font-size: 0.88rem; }
+    .ep-pick .hint { color: var(--muted); font-size: 0.8rem; }
+    .ep-chip { display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid var(--border); border-radius: 999px;
+      padding: 0.1rem 0.35rem 0.1rem 0.55rem; font-size: 0.84rem; color: var(--heading); background: var(--surface2); }
+    .ep-chip i { width: 0.75rem; height: 0.75rem; border-radius: 50%; display: inline-block; }
+    .ep-chip button { background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 0.95rem; line-height: 1; }
+    .ep-chip button:hover { color: var(--heading); }
+    table.ep-vals th .sw { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; margin-right: 0.3rem; vertical-align: -1px; }
+    table.ep-vals td:first-child, table.ep-vals th:first-child { text-align: left; white-space: normal; min-width: 210px; }
+    table.ep-vals td.rng { color: var(--muted); }
+    table.ep-data th { cursor: default; white-space: normal; max-width: 120px; }
+    /* phone: the nav links scroll inside the bar instead of widening the page */
+    @media (max-width: 760px) {
+      nav { padding: 0 1rem; gap: 0.8rem; }
+      nav .logo { flex: none; white-space: nowrap; }
+      nav .nav-links { flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+      nav .nav-links::-webkit-scrollbar { display: none; }
+      nav .nav-links a { white-space: nowrap; flex: none; margin-left: 1rem; }
+    }
+    @media (max-width: 760px) { .ep-ov { grid-template-columns: 1fr; } .ep-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html"><img class="logo-mark" src="mark-face-deer.png" alt="" />FP-DeErr</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="force-error.html">Force Prediction</a>
+    <a href="phase-stability-ordering.html">Phase Stability &amp; Ordering</a>
+    <a href="ion-migration-neb.html">Ion Migration (NEB)</a>
+    <a class="nav-highlight" href="error-profiles.html">Error Profiles</a>
+    <a href="contribute.html">Contribute</a>
+    <a href="https://github.com/mogroupumd/FP-DeErr">GitHub</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="page-head">
+    <img class="page-mark" src="mark-emblem-named.png" alt="" />
+    <h1>Error Profiles</h1>
+  </div>
+  <p>
+    The FP-DeErr metrics of each foundation potential (FP) side by side: force prediction, phase stability
+    and ordering, and ion migration (NEB), drawn as one profile per FP.
+  </p>
+  <div class="cta">
+    <a class="btn btn-primary" href="#profiles">View Profiles</a>
+    <a class="btn btn-green"  href="#overlay">Overlay FPs</a>
+    <a class="btn btn-outline" href="https://arxiv.org/abs/2609.05714">Paper (arXiv)</a>
+    <a class="btn btn-outline" href="https://github.com/mogroupumd/FP-DeErr">GitHub</a>
+  </div>
+</div>
+
+<div class="page-wrap">
+
+<details id="toc" open>
+  <summary>On this page</summary>
+  <div class="toc-title">On this page</div>
+  <div class="toc-links">
+    <a href="#profiles">Error profiles</a>
+    <a href="#overlay">Overlay</a>
+    <a href="#data">Data table</a>
+    <a href="#sources">Metrics and sources</a>
+  </div>
+</details>
+
+<main class="page-main">
+
+<section id="profiles">
+  <h2>Error profiles</h2>
+  <p class="lb-intro">Each card shows one FP&rsquo;s error profile across the three applications, measured against DFT. The scales span the 32 FPs on all three leaderboards, so they differ from the radar figure in the paper; phase-stability and ordering metrics use full FP relaxation, and NEB metrics use full FP-NEB.</p>
+  <div class="ep-key">
+    <div class="ep-legend" id="ep-legend"></div>
+    <svg id="ep-key-svg" class="ep-key-wide" viewBox="0 0 1000 660" role="img" aria-label="Key: the 14 metrics around the radar, grouped by application, with the range of each scale"></svg>
+    <svg id="ep-key-svg-sm" class="ep-key-small" viewBox="0 0 420 420" aria-hidden="true"></svg>
+    <div class="ep-metrics" id="ep-metrics"></div>
+  </div>
+  <div class="ep-grid" id="ep-grid"></div>
+  <p class="ep-none" id="ep-none">None of the selected FPs are on this page.</p>
+</section>
+
+<section id="overlay">
+  <h2>Overlay</h2>
+  <p>Draw up to four FPs on one radar. Add them here or with the <strong>+ overlay</strong> button on a card; the table lists their values.</p>
+  <div class="ep-pick" id="ep-pick">
+    <select id="ep-select" aria-label="Add an FP to the overlay"></select>
+    <span id="ep-chips"></span>
+    <span class="hint" id="ep-hint">up to four FPs</span>
+  </div>
+  <div class="ep-ov">
+    <svg id="ep-ov-svg" viewBox="-70 -20 560 480" role="img" aria-label="Overlay radar of the selected FPs"></svg>
+    <div class="table-scroll"><table class="dt ep-vals" id="ep-vals"></table></div>
+  </div>
+</section>
+
+<section id="data">
+  <h2>Data table</h2>
+  <p>The 14 values of each FP as published on the three leaderboards. The search bar above limits this table
+  and the cards to the FPs you select.</p>
+  <div class="table-scroll"><table class="dt ep-data" id="ep-data"><tr><th>FP</th></tr></table></div>
+</section>
+
+<section id="sources">
+  <h2>Metrics and sources</h2>
+  <p>Values are taken from the three leaderboards: <a href="force-error.html">force</a> (MatPES-PBE),
+  <a href="phase-stability-ordering.html">phase stability and ordering</a> (full FP relaxation), and
+  <a href="ion-migration-neb.html">ion migration</a> (full FP-NEB). The 32 FPs evaluated on all three are shown.</p>
+  <p>Each axis runs from the inner ring (worst) to the outer ring (best) across the 32 FPs, and the
+  dashed line is their median. For non-converged paths, the outer ring means fewer NEB calculations that did not converge.</p>
+  <div class="protocol-table-wrap"><table class="gen" id="ep-src"></table></div>
+</section>
+
+</main>
+</div>
+
+<footer>
+  <p><strong>Kiyan Amirian</strong> &amp; <strong>Yifei Mo</strong> &middot; <a href="https://github.com/mogroupumd/FP-DeErr">github.com/mogroupumd/FP-DeErr</a></p>
+  <p class="affil">University of Maryland &middot; MIT License</p>
+</footer>
+
+<script>
+  (function () {
+    var toc = document.getElementById('toc');
+    if (!toc) return;
+    var links = Array.prototype.slice.call(toc.querySelectorAll('a:not(.sub)'));
+    if (!links.length) return;
+    var wide = window.matchMedia('(min-width: 900px) and (hover: hover)');
+
+    // a closed disclosure hides its children, so the outline stays open on wide screens
+    function syncOpen() { toc.open = wide.matches; }
+    syncOpen();
+    if (wide.addEventListener) wide.addEventListener('change', function () {
+      syncOpen();
+      if (window.fpbUpdateShells) fpbUpdateShells();
+    });
+
+    var targets = links.map(function (a) {
+      return document.getElementById(a.getAttribute('href').slice(1));
+    });
+    function markActive() {
+      var cur = 0;
+      for (var i = 0; i < targets.length; i++) {
+        if (targets[i] && targets[i].getBoundingClientRect().top <= 120 + (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0)) cur = i;
+      }
+      links.forEach(function (a, i) { a.classList.toggle('active', i === cur); });
+    }
+    window.addEventListener('scroll', markActive, { passive: true });
+    window.addEventListener('resize', markActive);
+    links.forEach(function (a) {
+      a.addEventListener('click', function () {
+        if (!wide.matches) toc.open = false;
+        setTimeout(markActive, 400);
+      });
+    });
+    markActive();
+    if (window.fpbUpdateShells) fpbUpdateShells();
+  })();
+</script>
+
+<script src="fp-filter.js?v=20261201" defer></script>
+<script>
+  // Slide-out outline: the "On this page" tab is a handle there, so a click must
+  // not collapse the <details>; Esc or following a link lets the panel close.
+  (function () {
+    var toc = document.getElementById('toc');
+    var tab = toc ? toc.querySelector('summary') : null;
+    if (!tab) return;
+    var pop = window.matchMedia('(min-width: 900px) and (hover: hover)');
+    tab.addEventListener('click', function (e) { if (pop.matches) e.preventDefault(); });
+    function release() {
+      if (toc.contains(document.activeElement)) document.activeElement.blur();
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && pop.matches) release();
+    });
+    toc.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { if (pop.matches) release(); });
+    });
+  })();
+</script>
+<script src="error-profiles.js?v=20261210b" defer></script>
+</body>
+</html>

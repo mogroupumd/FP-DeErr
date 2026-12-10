@@ -1,0 +1,4037 @@
+{
+ "schema_version": 1,
+ "description": "Per-FP error profiles: 14 metrics from the FP-DeErr leaderboards for the FPs on all three components.",
+ "sources": {
+  "force": "force-error.html #tab-pbe (MatPES-PBE)",
+  "phase_and_ordering": "phase-stability-ordering.html, Full FP relaxation tables",
+  "neb": "data/ion_migration_neb_leaderboard_summary.json, full FP-NEB"
+ },
+ "scale_rule": "step = smallest of {1, 2, 2.5, 5} x 10^n >= (max - min) / 10 over the listed FPs; limits rounded outward; inner ring = the end further from DFT; radius = 0.1 + 0.9 * score",
+ "fp_order": [
+  "MACE",
+  "CHGNet",
+  "M3GNet",
+  "UMA",
+  "M3GNet-MatPES",
+  "TensorNet-MatPES",
+  "MACE-MatPES",
+  "Orb",
+  "SevenNet",
+  "SevenNet-0",
+  "SevenNet-Nano",
+  "MatterSim",
+  "MatterSim-1M",
+  "Nequix",
+  "GPTFF",
+  "NEP89",
+  "DPA4",
+  "DPA4-Air",
+  "GRACE",
+  "GRACE-1L",
+  "GRACE-2L",
+  "GRACE-2L-large",
+  "eqV2",
+  "eSEN",
+  "MACE-OMAT",
+  "NequIP-OAM-S",
+  "NequIP-OAM-M",
+  "NequIP-OAM-L",
+  "PET-OMat-XS",
+  "PET-OMat-S",
+  "DPA-4.1C-Air",
+  "MACE-MH-1"
+ ],
+ "left_out": [
+  "ALIGNN"
+ ],
+ "axes": [
+  {
+   "axis": 1,
+   "metric": "Highly accurate force predictions (|Δ|F|| < 0.01 eV/Å)",
+   "task": "Force",
+   "lower_is_better": false,
+   "unit": "%",
+   "inner": 2.0,
+   "outer": 20.0,
+   "step": 2.0,
+   "data_min": 3.2,
+   "data_median": 9.805,
+   "data_max": 19.7,
+   "data_span_frac": 0.9166666666666666,
+   "median_score": 0.433611
+  },
+  {
+   "axis": 2,
+   "metric": "Joint force magnitude-angle accuracy (|Δ|F|| < 0.01 eV/Å & Δθ < 1°)",
+   "task": "Force",
+   "lower_is_better": false,
+   "unit": "%",
+   "inner": 0.0,
+   "outer": 5.0,
+   "step": 0.5,
+   "data_min": 0.11,
+   "data_median": 1.32,
+   "data_max": 4.7,
+   "data_span_frac": 0.9179999999999999,
+   "median_score": 0.264
+  },
+  {
+   "axis": 3,
+   "metric": "Large-force-error atoms (|Δ|F|| > 1 eV/Å)",
+   "task": "Force",
+   "lower_is_better": true,
+   "unit": "%",
+   "inner": 12.0,
+   "outer": 0.0,
+   "step": 2.0,
+   "data_min": 0.25,
+   "data_median": 2.6399999999999997,
+   "data_max": 10.79,
+   "data_span_frac": 0.8783333333333333,
+   "median_score": 0.78
+  },
+  {
+   "axis": 4,
+   "metric": "Force errors on FE atoms (Δ|F| MAE)",
+   "task": "Force",
+   "lower_is_better": true,
+   "unit": "eV/Å",
+   "inner": 1.2,
+   "outer": 0.1,
+   "step": 0.1,
+   "data_min": 0.16,
+   "data_median": 0.42,
+   "data_max": 1.13,
+   "data_span_frac": 0.8818181818181818,
+   "median_score": 0.709091
+  },
+  {
+   "axis": 5,
+   "metric": "Ground-state agreement",
+   "task": "Phase stability",
+   "lower_is_better": false,
+   "unit": "%",
+   "inner": 40.0,
+   "outer": 70.0,
+   "step": 5.0,
+   "data_min": 40.4,
+   "data_median": 62.7,
+   "data_max": 68.3,
+   "data_span_frac": 0.9299999999999999,
+   "median_score": 0.756667
+  },
+  {
+   "axis": 6,
+   "metric": "Within-phase hull-minimum agreement",
+   "task": "Phase stability",
+   "lower_is_better": false,
+   "unit": "%",
+   "inner": 30.0,
+   "outer": 70.0,
+   "step": 5.0,
+   "data_min": 34.7,
+   "data_median": 58.7,
+   "data_max": 65.3,
+   "data_span_frac": 0.7649999999999999,
+   "median_score": 0.7175
+  },
+  {
+   "axis": 7,
+   "metric": "Hull-minimum agreement",
+   "task": "Phase stability",
+   "lower_is_better": false,
+   "unit": "%",
+   "inner": 10.0,
+   "outer": 50.0,
+   "step": 5.0,
+   "data_min": 13.6,
+   "data_median": 31.8,
+   "data_max": 45.5,
+   "data_span_frac": 0.7975,
+   "median_score": 0.545
+  },
+  {
+   "axis": 8,
+   "metric": "Top-1 accuracy",
+   "task": "Elemental ordering",
+   "lower_is_better": false,
+   "unit": "%",
+   "inner": 6.0,
+   "outer": 26.0,
+   "step": 2.0,
+   "data_min": 7.2,
+   "data_median": 20.85,
+   "data_max": 25.2,
+   "data_span_frac": 0.9,
+   "median_score": 0.7425
+  },
+  {
+   "axis": 9,
+   "metric": "Spearman's ρ",
+   "task": "Elemental ordering",
+   "lower_is_better": false,
+   "unit": "",
+   "inner": 0.0,
+   "outer": 0.35,
+   "step": 0.05,
+   "data_min": 0.01,
+   "data_median": 0.28,
+   "data_max": 0.32,
+   "data_span_frac": 0.8857142857142858,
+   "median_score": 0.8
+  },
+  {
+   "axis": 10,
+   "metric": "Rate of ranking errors",
+   "task": "Elemental ordering",
+   "lower_is_better": true,
+   "unit": "%",
+   "inner": 50.0,
+   "outer": 36.0,
+   "step": 2.0,
+   "data_min": 37.4,
+   "data_median": 39.0,
+   "data_max": 49.7,
+   "data_span_frac": 0.8785714285714289,
+   "median_score": 0.785714
+  },
+  {
+   "axis": 11,
+   "metric": "Non-converged paths",
+   "task": "NEB",
+   "lower_is_better": true,
+   "unit": "of 154",
+   "inner": 7.0,
+   "outer": 0.0,
+   "step": 1.0,
+   "data_min": 0.0,
+   "data_median": 2.0,
+   "data_max": 7.0,
+   "data_span_frac": 1.0,
+   "median_score": 0.714286
+  },
+  {
+   "axis": 12,
+   "metric": "Energy-profile shape agreement",
+   "task": "NEB",
+   "lower_is_better": false,
+   "unit": "%",
+   "inner": 45.0,
+   "outer": 100.0,
+   "step": 5.0,
+   "data_min": 46.9799,
+   "data_median": 94.05930000000001,
+   "data_max": 96.732,
+   "data_span_frac": 0.9045836363636364,
+   "median_score": 0.891987
+  },
+  {
+   "axis": 13,
+   "metric": "Barrier error (MAE)",
+   "task": "NEB",
+   "lower_is_better": true,
+   "unit": "eV",
+   "inner": 0.24,
+   "outer": 0.04,
+   "step": 0.02,
+   "data_min": 0.0467,
+   "data_median": 0.06284999999999999,
+   "data_max": 0.2217,
+   "data_span_frac": 0.8750000000000001,
+   "median_score": 0.88575
+  },
+  {
+   "axis": 14,
+   "metric": "Endpoint energy-ranking agreement",
+   "task": "NEB",
+   "lower_is_better": false,
+   "unit": "%",
+   "inner": 50.0,
+   "outer": 95.0,
+   "step": 5.0,
+   "data_min": 51.6779,
+   "data_median": 86.1836,
+   "data_max": 90.7285,
+   "data_span_frac": 0.8677911111111111,
+   "median_score": 0.80408
+  }
+ ],
+ "fps": [
+  {
+   "name": "MACE",
+   "training": "MPTrj + sAlex",
+   "values": [
+    {
+     "axis": 1,
+     "value": 8.34,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Highly accurate force predictions Frac(|Δ|F|| < 0.01 eV/Å) (%)' column",
+     "score": 0.352222,
+     "radius": 0.417
+    },
+    {
+     "axis": 2,
+     "value": 1.07,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (first value, < 0.01 eV/Å & < 1°) of the 'Joint force magnitude-angle accuracy' column",
+     "score": 0.214,
+     "radius": 0.2926
+    },
+    {
+     "axis": 3,
+     "value": 3.44,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Large-force-error atoms Frac(|Δ|F|| > 1 eV/Å) (%)' column",
+     "score": 0.713333,
+     "radius": 0.742
+    },
+    {
+     "axis": 4,
+     "value": 0.49,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (MAE) of the 'FE atoms Δ|F| MAE / RMSE (eV/Å)' column",
+     "score": 0.645455,
+     "radius": 0.680909
+    },
+    {
+     "axis": 5,
+     "value": 68.3,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "score": 0.943333,
+     "radius": 0.949
+    },
+    {
+     "axis": 6,
+     "value": 62.0,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "score": 0.8,
+     "radius": 0.82
+    },
+    {
+     "axis": 7,
+     "value": 40.9,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "score": 0.7725,
+     "radius": 0.79525
+    },
+    {
+     "axis": 8,
+     "value": 23.6,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Top-1 accuracy (%) ↑' column",
+     "score": 0.88,
+     "radius": 0.892
+    },
+    {
+     "axis": 9,
+     "value": 0.28,
+     "decimals": 2,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Spearman ρ ↑' column",
+     "score": 0.8,
+     "radius": 0.82
+    },
+    {
+     "axis": 10,
+     "value": 38.9,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "score": 0.792857,
+     "radius": 0.813571
+    },
+    {
+     "axis": 11,
+     "value": 1.0,
+     "decimals": 0,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=MACE-MP0_medium].n_nonconverged",
+     "score": 0.857143,
+     "radius": 0.871429
+    },
+    {
+     "axis": 12,
+     "value": 92.8105,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=MACE-MP0_medium].energy_profile_shape_agreement_pct",
+     "score": 0.869282,
+     "radius": 0.882354
+    },
+    {
+     "axis": 13,
+     "value": 0.0647,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=MACE-MP0_medium].barrier_mae_full_eV",
+     "score": 0.8765,
+     "radius": 0.88885
+    },
+    {
+     "axis": 14,
+     "value": 85.6209,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=MACE-MP0_medium].endpoint_ranking_agreement_pct",
+     "score": 0.791576,
+     "radius": 0.812418
+    }
+   ]
+  },
+  {
+   "name": "CHGNet",
+   "training": "MPTrj",
+   "values": [
+    {
+     "axis": 1,
+     "value": 5.61,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Highly accurate force predictions Frac(|Δ|F|| < 0.01 eV/Å) (%)' column",
+     "score": 0.200556,
+     "radius": 0.2805
+    },
+    {
+     "axis": 2,
+     "value": 0.66,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (first value, < 0.01 eV/Å & < 1°) of the 'Joint force magnitude-angle accuracy' column",
+     "score": 0.132,
+     "radius": 0.2188
+    },
+    {
+     "axis": 3,
+     "value": 5.71,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Large-force-error atoms Frac(|Δ|F|| > 1 eV/Å) (%)' column",
+     "score": 0.524167,
+     "radius": 0.57175
+    },
+    {
+     "axis": 4,
+     "value": 0.7,
+     "decimals": 1,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (MAE) of the 'FE atoms Δ|F| MAE / RMSE (eV/Å)' column",
+     "score": 0.454545,
+     "radius": 0.509091
+    },
+    {
+     "axis": 5,
+     "value": 53.4,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "score": 0.446667,
+     "radius": 0.502
+    },
+    {
+     "axis": 6,
+     "value": 40.5,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "score": 0.2625,
+     "radius": 0.33625
+    },
+    {
+     "axis": 7,
+     "value": 18.2,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "score": 0.205,
+     "radius": 0.2845
+    },
+    {
+     "axis": 8,
+     "value": 8.2,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Top-1 accuracy (%) ↑' column",
+     "score": 0.11,
+     "radius": 0.199
+    },
+    {
+     "axis": 9,
+     "value": 0.09,
+     "decimals": 2,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Spearman ρ ↑' column",
+     "score": 0.257143,
+     "radius": 0.331429
+    },
+    {
+     "axis": 10,
+     "value": 46.8,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "score": 0.228571,
+     "radius": 0.305714
+    },
+    {
+     "axis": 11,
+     "value": 2.0,
+     "decimals": 0,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=CHGNET].n_nonconverged",
+     "score": 0.714286,
+     "radius": 0.742857
+    },
+    {
+     "axis": 12,
+     "value": 93.4211,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=CHGNET].energy_profile_shape_agreement_pct",
+     "score": 0.880384,
+     "radius": 0.892345
+    },
+    {
+     "axis": 13,
+     "value": 0.1161,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=CHGNET].barrier_mae_full_eV",
+     "score": 0.6195,
+     "radius": 0.65755
+    },
+    {
+     "axis": 14,
+     "value": 78.2895,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=CHGNET].endpoint_ranking_agreement_pct",
+     "score": 0.628656,
+     "radius": 0.66579
+    }
+   ]
+  },
+  {
+   "name": "M3GNet",
+   "training": "MP-2021.2.8",
+   "values": [
+    {
+     "axis": 1,
+     "value": 4.56,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Highly accurate force predictions Frac(|Δ|F|| < 0.01 eV/Å) (%)' column",
+     "score": 0.142222,
+     "radius": 0.228
+    },
+    {
+     "axis": 2,
+     "value": 0.54,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (first value, < 0.01 eV/Å & < 1°) of the 'Joint force magnitude-angle accuracy' column",
+     "score": 0.108,
+     "radius": 0.1972
+    },
+    {
+     "axis": 3,
+     "value": 10.79,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Large-force-error atoms Frac(|Δ|F|| > 1 eV/Å) (%)' column",
+     "score": 0.100833,
+     "radius": 0.19075
+    },
+    {
+     "axis": 4,
+     "value": 0.98,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (MAE) of the 'FE atoms Δ|F| MAE / RMSE (eV/Å)' column",
+     "score": 0.2,
+     "radius": 0.28
+    },
+    {
+     "axis": 5,
+     "value": 55.3,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "score": 0.51,
+     "radius": 0.559
+    },
+    {
+     "axis": 6,
+     "value": 47.1,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "score": 0.4275,
+     "radius": 0.48475
+    },
+    {
+     "axis": 7,
+     "value": 22.7,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "score": 0.3175,
+     "radius": 0.38575
+    },
+    {
+     "axis": 8,
+     "value": 7.2,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Top-1 accuracy (%) ↑' column",
+     "score": 0.06,
+     "radius": 0.154
+    },
+    {
+     "axis": 9,
+     "value": 0.05,
+     "decimals": 2,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Spearman ρ ↑' column",
+     "score": 0.142857,
+     "radius": 0.228571
+    },
+    {
+     "axis": 10,
+     "value": 48.1,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "score": 0.135714,
+     "radius": 0.222143
+    },
+    {
+     "axis": 11,
+     "value": 1.0,
+     "decimals": 0,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=M3GNET_pes].n_nonconverged",
+     "score": 0.857143,
+     "radius": 0.871429
+    },
+    {
+     "axis": 12,
+     "value": 93.4641,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=M3GNET_pes].energy_profile_shape_agreement_pct",
+     "score": 0.881165,
+     "radius": 0.893049
+    },
+    {
+     "axis": 13,
+     "value": 0.1569,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=M3GNET_pes].barrier_mae_full_eV",
+     "score": 0.4155,
+     "radius": 0.47395
+    },
+    {
+     "axis": 14,
+     "value": 77.1242,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=M3GNET_pes].endpoint_ranking_agreement_pct",
+     "score": 0.60276,
+     "radius": 0.642484
+    }
+   ]
+  },
+  {
+   "name": "UMA",
+   "training": "OC20 + ODAC23 + OMat24 + OMC25 + OMol25",
+   "values": [
+    {
+     "axis": 1,
+     "value": 15.13,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Highly accurate force predictions Frac(|Δ|F|| < 0.01 eV/Å) (%)' column",
+     "score": 0.729444,
+     "radius": 0.7565
+    },
+    {
+     "axis": 2,
+     "value": 2.79,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (first value, < 0.01 eV/Å & < 1°) of the 'Joint force magnitude-angle accuracy' column",
+     "score": 0.558,
+     "radius": 0.6022
+    },
+    {
+     "axis": 3,
+     "value": 2.69,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Large-force-error atoms Frac(|Δ|F|| > 1 eV/Å) (%)' column",
+     "score": 0.775833,
+     "radius": 0.79825
+    },
+    {
+     "axis": 4,
+     "value": 1.13,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (MAE) of the 'FE atoms Δ|F| MAE / RMSE (eV/Å)' column",
+     "score": 0.063636,
+     "radius": 0.157273
+    },
+    {
+     "axis": 5,
+     "value": 62.7,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "score": 0.756667,
+     "radius": 0.781
+    },
+    {
+     "axis": 6,
+     "value": 60.3,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "score": 0.7575,
+     "radius": 0.78175
+    },
+    {
+     "axis": 7,
+     "value": 36.4,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "score": 0.66,
+     "radius": 0.694
+    },
+    {
+     "axis": 8,
+     "value": 24.3,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Top-1 accuracy (%) ↑' column",
+     "score": 0.915,
+     "radius": 0.9235
+    },
+    {
+     "axis": 9,
+     "value": 0.31,
+     "decimals": 2,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Spearman ρ ↑' column",
+     "score": 0.885714,
+     "radius": 0.897143
+    },
+    {
+     "axis": 10,
+     "value": 37.6,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "score": 0.885714,
+     "radius": 0.897143
+    },
+    {
+     "axis": 11,
+     "value": 3.0,
+     "decimals": 0,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=UMA_s1_p1].n_nonconverged",
+     "score": 0.571429,
+     "radius": 0.614286
+    },
+    {
+     "axis": 12,
+     "value": 95.3642,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=UMA_s1_p1].energy_profile_shape_agreement_pct",
+     "score": 0.915713,
+     "radius": 0.924141
+    },
+    {
+     "axis": 13,
+     "value": 0.0518,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=UMA_s1_p1].barrier_mae_full_eV",
+     "score": 0.941,
+     "radius": 0.9469
+    },
+    {
+     "axis": 14,
+     "value": 88.0795,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=UMA_s1_p1].endpoint_ranking_agreement_pct",
+     "score": 0.846211,
+     "radius": 0.86159
+    }
+   ]
+  },
+  {
+   "name": "M3GNet-MatPES",
+   "training": "MatPES-PBE",
+   "values": [
+    {
+     "axis": 1,
+     "value": 7.14,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Highly accurate force predictions Frac(|Δ|F|| < 0.01 eV/Å) (%)' column",
+     "score": 0.285556,
+     "radius": 0.357
+    },
+    {
+     "axis": 2,
+     "value": 0.92,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (first value, < 0.01 eV/Å & < 1°) of the 'Joint force magnitude-angle accuracy' column",
+     "score": 0.184,
+     "radius": 0.2656
+    },
+    {
+     "axis": 3,
+     "value": 2.35,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Large-force-error atoms Frac(|Δ|F|| > 1 eV/Å) (%)' column",
+     "score": 0.804167,
+     "radius": 0.82375
+    },
+    {
+     "axis": 4,
+     "value": 0.43,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (MAE) of the 'FE atoms Δ|F| MAE / RMSE (eV/Å)' column",
+     "score": 0.7,
+     "radius": 0.73
+    },
+    {
+     "axis": 5,
+     "value": 50.3,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "score": 0.343333,
+     "radius": 0.409
+    },
+    {
+     "axis": 6,
+     "value": 55.4,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "score": 0.635,
+     "radius": 0.6715
+    },
+    {
+     "axis": 7,
+     "value": 22.7,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "score": 0.3175,
+     "radius": 0.38575
+    },
+    {
+     "axis": 8,
+     "value": 10.2,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Top-1 accuracy (%) ↑' column",
+     "score": 0.21,
+     "radius": 0.289
+    },
+    {
+     "axis": 9,
+     "value": 0.12,
+     "decimals": 2,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Spearman ρ ↑' column",
+     "score": 0.342857,
+     "radius": 0.408571
+    },
+    {
+     "axis": 10,
+     "value": 45.7,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "score": 0.307143,
+     "radius": 0.376429
+    },
+    {
+     "axis": 11,
+     "value": 1.0,
+     "decimals": 0,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=M3GNET_matpes_PBE].n_nonconverged",
+     "score": 0.857143,
+     "radius": 0.871429
+    },
+    {
+     "axis": 12,
+     "value": 89.5425,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=M3GNET_matpes_PBE].energy_profile_shape_agreement_pct",
+     "score": 0.809864,
+     "radius": 0.828877
+    },
+    {
+     "axis": 13,
+     "value": 0.1746,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=M3GNET_matpes_PBE].barrier_mae_full_eV",
+     "score": 0.327,
+     "radius": 0.3943
+    },
+    {
+     "axis": 14,
+     "value": 73.2026,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=M3GNET_matpes_PBE].endpoint_ranking_agreement_pct",
+     "score": 0.515613,
+     "radius": 0.564052
+    }
+   ]
+  },
+  {
+   "name": "TensorNet-MatPES",
+   "training": "MatPES-PBE",
+   "values": [
+    {
+     "axis": 1,
+     "value": 7.66,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Highly accurate force predictions Frac(|Δ|F|| < 0.01 eV/Å) (%)' column",
+     "score": 0.314444,
+     "radius": 0.383
+    },
+    {
+     "axis": 2,
+     "value": 0.98,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (first value, < 0.01 eV/Å & < 1°) of the 'Joint force magnitude-angle accuracy' column",
+     "score": 0.196,
+     "radius": 0.2764
+    },
+    {
+     "axis": 3,
+     "value": 1.2,
+     "decimals": 1,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Large-force-error atoms Frac(|Δ|F|| > 1 eV/Å) (%)' column",
+     "score": 0.9,
+     "radius": 0.91
+    },
+    {
+     "axis": 4,
+     "value": 0.33,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (MAE) of the 'FE atoms Δ|F| MAE / RMSE (eV/Å)' column",
+     "score": 0.790909,
+     "radius": 0.811818
+    },
+    {
+     "axis": 5,
+     "value": 52.8,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "score": 0.426667,
+     "radius": 0.484
+    },
+    {
+     "axis": 6,
+     "value": 58.7,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "score": 0.7175,
+     "radius": 0.74575
+    },
+    {
+     "axis": 7,
+     "value": 13.6,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "score": 0.09,
+     "radius": 0.181
+    },
+    {
+     "axis": 8,
+     "value": 12.8,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Top-1 accuracy (%) ↑' column",
+     "score": 0.34,
+     "radius": 0.406
+    },
+    {
+     "axis": 9,
+     "value": 0.17,
+     "decimals": 2,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Spearman ρ ↑' column",
+     "score": 0.485714,
+     "radius": 0.537143
+    },
+    {
+     "axis": 10,
+     "value": 43.6,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "score": 0.457143,
+     "radius": 0.511429
+    },
+    {
+     "axis": 11,
+     "value": 0.0,
+     "decimals": 0,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=TensorNET_matpes_PBE].n_nonconverged",
+     "score": 1.0,
+     "radius": 1.0
+    },
+    {
+     "axis": 12,
+     "value": 90.2597,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=TensorNET_matpes_PBE].energy_profile_shape_agreement_pct",
+     "score": 0.822904,
+     "radius": 0.840613
+    },
+    {
+     "axis": 13,
+     "value": 0.1013,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=TensorNET_matpes_PBE].barrier_mae_full_eV",
+     "score": 0.6935,
+     "radius": 0.72415
+    },
+    {
+     "axis": 14,
+     "value": 80.5195,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=TensorNET_matpes_PBE].endpoint_ranking_agreement_pct",
+     "score": 0.678211,
+     "radius": 0.71039
+    }
+   ]
+  },
+  {
+   "name": "MACE-MatPES",
+   "training": "Fine-tuned on MatPES-PBE*",
+   "values": [
+    {
+     "axis": 1,
+     "value": 19.02,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Highly accurate force predictions Frac(|Δ|F|| < 0.01 eV/Å) (%)' column",
+     "score": 0.945556,
+     "radius": 0.951
+    },
+    {
+     "axis": 2,
+     "value": 3.88,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (first value, < 0.01 eV/Å & < 1°) of the 'Joint force magnitude-angle accuracy' column",
+     "score": 0.776,
+     "radius": 0.7984
+    },
+    {
+     "axis": 3,
+     "value": 0.25,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Large-force-error atoms Frac(|Δ|F|| > 1 eV/Å) (%)' column",
+     "score": 0.979167,
+     "radius": 0.98125
+    },
+    {
+     "axis": 4,
+     "value": 0.16,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (MAE) of the 'FE atoms Δ|F| MAE / RMSE (eV/Å)' column",
+     "score": 0.945455,
+     "radius": 0.950909
+    },
+    {
+     "axis": 5,
+     "value": 49.7,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "score": 0.323333,
+     "radius": 0.391
+    },
+    {
+     "axis": 6,
+     "value": 59.5,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "score": 0.7375,
+     "radius": 0.76375
+    },
+    {
+     "axis": 7,
+     "value": 18.2,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "score": 0.205,
+     "radius": 0.2845
+    },
+    {
+     "axis": 8,
+     "value": 21.3,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Top-1 accuracy (%) ↑' column",
+     "score": 0.765,
+     "radius": 0.7885
+    },
+    {
+     "axis": 9,
+     "value": 0.28,
+     "decimals": 2,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Spearman ρ ↑' column",
+     "score": 0.8,
+     "radius": 0.82
+    },
+    {
+     "axis": 10,
+     "value": 39.1,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "score": 0.778571,
+     "radius": 0.800714
+    },
+    {
+     "axis": 11,
+     "value": 4.0,
+     "decimals": 0,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=MACE_matpes_pbe].n_nonconverged",
+     "score": 0.428571,
+     "radius": 0.485714
+    },
+    {
+     "axis": 12,
+     "value": 93.3333,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=MACE_matpes_pbe].energy_profile_shape_agreement_pct",
+     "score": 0.878787,
+     "radius": 0.890909
+    },
+    {
+     "axis": 13,
+     "value": 0.1097,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=MACE_matpes_pbe].barrier_mae_full_eV",
+     "score": 0.6515,
+     "radius": 0.68635
+    },
+    {
+     "axis": 14,
+     "value": 79.3333,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=MACE_matpes_pbe].endpoint_ranking_agreement_pct",
+     "score": 0.651851,
+     "radius": 0.686666
+    }
+   ]
+  },
+  {
+   "name": "Orb",
+   "training": "OMat24, AIMD subset only",
+   "values": [
+    {
+     "axis": 1,
+     "value": 12.6,
+     "decimals": 1,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Highly accurate force predictions Frac(|Δ|F|| < 0.01 eV/Å) (%)' column",
+     "score": 0.588889,
+     "radius": 0.63
+    },
+    {
+     "axis": 2,
+     "value": 1.4,
+     "decimals": 1,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (first value, < 0.01 eV/Å & < 1°) of the 'Joint force magnitude-angle accuracy' column",
+     "score": 0.28,
+     "radius": 0.352
+    },
+    {
+     "axis": 3,
+     "value": 2.0,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Large-force-error atoms Frac(|Δ|F|| > 1 eV/Å) (%)' column",
+     "score": 0.833333,
+     "radius": 0.85
+    },
+    {
+     "axis": 4,
+     "value": 0.31,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (MAE) of the 'FE atoms Δ|F| MAE / RMSE (eV/Å)' column",
+     "score": 0.809091,
+     "radius": 0.828182
+    },
+    {
+     "axis": 5,
+     "value": 59.6,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "score": 0.653333,
+     "radius": 0.688
+    },
+    {
+     "axis": 6,
+     "value": 58.7,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "score": 0.7175,
+     "radius": 0.74575
+    },
+    {
+     "axis": 7,
+     "value": 27.3,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "score": 0.4325,
+     "radius": 0.48925
+    },
+    {
+     "axis": 8,
+     "value": 25.2,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Top-1 accuracy (%) ↑' column",
+     "score": 0.96,
+     "radius": 0.964
+    },
+    {
+     "axis": 9,
+     "value": 0.29,
+     "decimals": 2,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Spearman ρ ↑' column",
+     "score": 0.828571,
+     "radius": 0.845714
+    },
+    {
+     "axis": 10,
+     "value": 38.5,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "score": 0.821429,
+     "radius": 0.839286
+    },
+    {
+     "axis": 11,
+     "value": 1.0,
+     "decimals": 0,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=Orb_v3_conservative_inf_omat].n_nonconverged",
+     "score": 0.857143,
+     "radius": 0.871429
+    },
+    {
+     "axis": 12,
+     "value": 96.732,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=Orb_v3_conservative_inf_omat].energy_profile_shape_agreement_pct",
+     "score": 0.940582,
+     "radius": 0.946524
+    },
+    {
+     "axis": 13,
+     "value": 0.0539,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=Orb_v3_conservative_inf_omat].barrier_mae_full_eV",
+     "score": 0.9305,
+     "radius": 0.93745
+    },
+    {
+     "axis": 14,
+     "value": 89.5425,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=Orb_v3_conservative_inf_omat].endpoint_ranking_agreement_pct",
+     "score": 0.878722,
+     "radius": 0.89085
+    }
+   ]
+  },
+  {
+   "name": "SevenNet",
+   "training": "MPTrj + sAlex + OMat24, multi-fidelity; mpa selects the MPTrj + sAlex task",
+   "values": [
+    {
+     "axis": 1,
+     "value": 11.2,
+     "decimals": 1,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Highly accurate force predictions Frac(|Δ|F|| < 0.01 eV/Å) (%)' column",
+     "score": 0.511111,
+     "radius": 0.56
+    },
+    {
+     "axis": 2,
+     "value": 1.6,
+     "decimals": 1,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (first value, < 0.01 eV/Å & < 1°) of the 'Joint force magnitude-angle accuracy' column",
+     "score": 0.32,
+     "radius": 0.388
+    },
+    {
+     "axis": 3,
+     "value": 2.63,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Large-force-error atoms Frac(|Δ|F|| > 1 eV/Å) (%)' column",
+     "score": 0.780833,
+     "radius": 0.80275
+    },
+    {
+     "axis": 4,
+     "value": 0.39,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (MAE) of the 'FE atoms Δ|F| MAE / RMSE (eV/Å)' column",
+     "score": 0.736364,
+     "radius": 0.762727
+    },
+    {
+     "axis": 5,
+     "value": 67.7,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "score": 0.923333,
+     "radius": 0.931
+    },
+    {
+     "axis": 6,
+     "value": 58.7,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "score": 0.7175,
+     "radius": 0.74575
+    },
+    {
+     "axis": 7,
+     "value": 40.9,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "score": 0.7725,
+     "radius": 0.79525
+    },
+    {
+     "axis": 8,
+     "value": 21.0,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Top-1 accuracy (%) ↑' column",
+     "score": 0.75,
+     "radius": 0.775
+    },
+    {
+     "axis": 9,
+     "value": 0.31,
+     "decimals": 2,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Spearman ρ ↑' column",
+     "score": 0.885714,
+     "radius": 0.897143
+    },
+    {
+     "axis": 10,
+     "value": 38.1,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "score": 0.85,
+     "radius": 0.865
+    },
+    {
+     "axis": 11,
+     "value": 1.0,
+     "decimals": 0,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=SevenNet_mf_ompa].n_nonconverged",
+     "score": 0.857143,
+     "radius": 0.871429
+    },
+    {
+     "axis": 12,
+     "value": 96.0784,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=SevenNet_mf_ompa].energy_profile_shape_agreement_pct",
+     "score": 0.928698,
+     "radius": 0.935828
+    },
+    {
+     "axis": 13,
+     "value": 0.0489,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=SevenNet_mf_ompa].barrier_mae_full_eV",
+     "score": 0.9555,
+     "radius": 0.95995
+    },
+    {
+     "axis": 14,
+     "value": 86.2745,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=SevenNet_mf_ompa].endpoint_ranking_agreement_pct",
+     "score": 0.8061,
+     "radius": 0.82549
+    }
+   ]
+  },
+  {
+   "name": "SevenNet-0",
+   "training": "MPTrj",
+   "values": [
+    {
+     "axis": 1,
+     "value": 7.4,
+     "decimals": 1,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Highly accurate force predictions Frac(|Δ|F|| < 0.01 eV/Å) (%)' column",
+     "score": 0.3,
+     "radius": 0.37
+    },
+    {
+     "axis": 2,
+     "value": 0.99,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (first value, < 0.01 eV/Å & < 1°) of the 'Joint force magnitude-angle accuracy' column",
+     "score": 0.198,
+     "radius": 0.2782
+    },
+    {
+     "axis": 3,
+     "value": 5.14,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Large-force-error atoms Frac(|Δ|F|| > 1 eV/Å) (%)' column",
+     "score": 0.571667,
+     "radius": 0.6145
+    },
+    {
+     "axis": 4,
+     "value": 0.68,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (MAE) of the 'FE atoms Δ|F| MAE / RMSE (eV/Å)' column",
+     "score": 0.472727,
+     "radius": 0.525455
+    },
+    {
+     "axis": 5,
+     "value": 64.6,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "score": 0.82,
+     "radius": 0.838
+    },
+    {
+     "axis": 6,
+     "value": 58.7,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "score": 0.7175,
+     "radius": 0.74575
+    },
+    {
+     "axis": 7,
+     "value": 40.9,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "score": 0.7725,
+     "radius": 0.79525
+    },
+    {
+     "axis": 8,
+     "value": 18.4,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Top-1 accuracy (%) ↑' column",
+     "score": 0.62,
+     "radius": 0.658
+    },
+    {
+     "axis": 9,
+     "value": 0.27,
+     "decimals": 2,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Spearman ρ ↑' column",
+     "score": 0.771429,
+     "radius": 0.794286
+    },
+    {
+     "axis": 10,
+     "value": 40.0,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "score": 0.714286,
+     "radius": 0.742857
+    },
+    {
+     "axis": 11,
+     "value": 3.0,
+     "decimals": 0,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=SevenNet_0].n_nonconverged",
+     "score": 0.571429,
+     "radius": 0.614286
+    },
+    {
+     "axis": 12,
+     "value": 93.3775,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=SevenNet_0].energy_profile_shape_agreement_pct",
+     "score": 0.879591,
+     "radius": 0.891632
+    },
+    {
+     "axis": 13,
+     "value": 0.0629,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=SevenNet_0].barrier_mae_full_eV",
+     "score": 0.8855,
+     "radius": 0.89695
+    },
+    {
+     "axis": 14,
+     "value": 86.755,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=SevenNet_0].endpoint_ranking_agreement_pct",
+     "score": 0.816778,
+     "radius": 0.8351
+    }
+   ]
+  },
+  {
+   "name": "SevenNet-Nano",
+   "training": "Distilled from 7net-Omni (mpa task) on 7net-Omni’s training structures, including MatPES and OMat24§§",
+   "values": [
+    {
+     "axis": 1,
+     "value": 6.0,
+     "decimals": 1,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Highly accurate force predictions Frac(|Δ|F|| < 0.01 eV/Å) (%)' column",
+     "score": 0.222222,
+     "radius": 0.3
+    },
+    {
+     "axis": 2,
+     "value": 0.66,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (first value, < 0.01 eV/Å & < 1°) of the 'Joint force magnitude-angle accuracy' column",
+     "score": 0.132,
+     "radius": 0.2188
+    },
+    {
+     "axis": 3,
+     "value": 3.31,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Large-force-error atoms Frac(|Δ|F|| > 1 eV/Å) (%)' column",
+     "score": 0.724167,
+     "radius": 0.75175
+    },
+    {
+     "axis": 4,
+     "value": 0.47,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (MAE) of the 'FE atoms Δ|F| MAE / RMSE (eV/Å)' column",
+     "score": 0.663636,
+     "radius": 0.697273
+    },
+    {
+     "axis": 5,
+     "value": 64.0,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "score": 0.8,
+     "radius": 0.82
+    },
+    {
+     "axis": 6,
+     "value": 60.3,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "score": 0.7575,
+     "radius": 0.78175
+    },
+    {
+     "axis": 7,
+     "value": 31.8,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "score": 0.545,
+     "radius": 0.5905
+    },
+    {
+     "axis": 8,
+     "value": 20.0,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Top-1 accuracy (%) ↑' column",
+     "score": 0.7,
+     "radius": 0.73
+    },
+    {
+     "axis": 9,
+     "value": 0.27,
+     "decimals": 2,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Spearman ρ ↑' column",
+     "score": 0.771429,
+     "radius": 0.794286
+    },
+    {
+     "axis": 10,
+     "value": 39.5,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "score": 0.75,
+     "radius": 0.775
+    },
+    {
+     "axis": 11,
+     "value": 3.0,
+     "decimals": 0,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=SevenNet_nano_6p0].n_nonconverged",
+     "score": 0.571429,
+     "radius": 0.614286
+    },
+    {
+     "axis": 12,
+     "value": 95.3642,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=SevenNet_nano_6p0].energy_profile_shape_agreement_pct",
+     "score": 0.915713,
+     "radius": 0.924141
+    },
+    {
+     "axis": 13,
+     "value": 0.0628,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=SevenNet_nano_6p0].barrier_mae_full_eV",
+     "score": 0.886,
+     "radius": 0.8974
+    },
+    {
+     "axis": 14,
+     "value": 87.4172,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=SevenNet_nano_6p0].endpoint_ranking_agreement_pct",
+     "score": 0.831493,
+     "radius": 0.848344
+    }
+   ]
+  },
+  {
+   "name": "MatterSim",
+   "training": "Nonpublic MatterSim active-learning dataset, GGA-PBE(+U)†",
+   "values": [
+    {
+     "axis": 1,
+     "value": 7.9,
+     "decimals": 1,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Highly accurate force predictions Frac(|Δ|F|| < 0.01 eV/Å) (%)' column",
+     "score": 0.327778,
+     "radius": 0.395
+    },
+    {
+     "axis": 2,
+     "value": 1.0,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (first value, < 0.01 eV/Å & < 1°) of the 'Joint force magnitude-angle accuracy' column",
+     "score": 0.2,
+     "radius": 0.28
+    },
+    {
+     "axis": 3,
+     "value": 2.65,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Large-force-error atoms Frac(|Δ|F|| > 1 eV/Å) (%)' column",
+     "score": 0.779167,
+     "radius": 0.80125
+    },
+    {
+     "axis": 4,
+     "value": 0.4,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (MAE) of the 'FE atoms Δ|F| MAE / RMSE (eV/Å)' column",
+     "score": 0.727273,
+     "radius": 0.754545
+    },
+    {
+     "axis": 5,
+     "value": 59.6,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "score": 0.653333,
+     "radius": 0.688
+    },
+    {
+     "axis": 6,
+     "value": 59.5,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "score": 0.7375,
+     "radius": 0.76375
+    },
+    {
+     "axis": 7,
+     "value": 27.3,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "score": 0.4325,
+     "radius": 0.48925
+    },
+    {
+     "axis": 8,
+     "value": 18.0,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Top-1 accuracy (%) ↑' column",
+     "score": 0.6,
+     "radius": 0.64
+    },
+    {
+     "axis": 9,
+     "value": 0.24,
+     "decimals": 2,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Spearman ρ ↑' column",
+     "score": 0.685714,
+     "radius": 0.717143
+    },
+    {
+     "axis": 10,
+     "value": 41.0,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "score": 0.642857,
+     "radius": 0.678571
+    },
+    {
+     "axis": 11,
+     "value": 0.0,
+     "decimals": 0,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=MatterSim_v1_5M].n_nonconverged",
+     "score": 1.0,
+     "radius": 1.0
+    },
+    {
+     "axis": 12,
+     "value": 90.2597,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=MatterSim_v1_5M].energy_profile_shape_agreement_pct",
+     "score": 0.822904,
+     "radius": 0.840613
+    },
+    {
+     "axis": 13,
+     "value": 0.0731,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=MatterSim_v1_5M].barrier_mae_full_eV",
+     "score": 0.8345,
+     "radius": 0.85105
+    },
+    {
+     "axis": 14,
+     "value": 82.4675,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=MatterSim_v1_5M].endpoint_ranking_agreement_pct",
+     "score": 0.7215,
+     "radius": 0.74935
+    }
+   ]
+  },
+  {
+   "name": "MatterSim-1M",
+   "training": "Nonpublic MatterSim active-learning dataset, GGA-PBE(+U)†",
+   "values": [
+    {
+     "axis": 1,
+     "value": 6.6,
+     "decimals": 1,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Highly accurate force predictions Frac(|Δ|F|| < 0.01 eV/Å) (%)' column",
+     "score": 0.255556,
+     "radius": 0.33
+    },
+    {
+     "axis": 2,
+     "value": 0.74,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (first value, < 0.01 eV/Å & < 1°) of the 'Joint force magnitude-angle accuracy' column",
+     "score": 0.148,
+     "radius": 0.2332
+    },
+    {
+     "axis": 3,
+     "value": 2.85,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Large-force-error atoms Frac(|Δ|F|| > 1 eV/Å) (%)' column",
+     "score": 0.7625,
+     "radius": 0.78625
+    },
+    {
+     "axis": 4,
+     "value": 0.41,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (MAE) of the 'FE atoms Δ|F| MAE / RMSE (eV/Å)' column",
+     "score": 0.718182,
+     "radius": 0.746364
+    },
+    {
+     "axis": 5,
+     "value": 54.7,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "score": 0.49,
+     "radius": 0.541
+    },
+    {
+     "axis": 6,
+     "value": 58.7,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "score": 0.7175,
+     "radius": 0.74575
+    },
+    {
+     "axis": 7,
+     "value": 22.7,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "score": 0.3175,
+     "radius": 0.38575
+    },
+    {
+     "axis": 8,
+     "value": 18.4,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Top-1 accuracy (%) ↑' column",
+     "score": 0.62,
+     "radius": 0.658
+    },
+    {
+     "axis": 9,
+     "value": 0.23,
+     "decimals": 2,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Spearman ρ ↑' column",
+     "score": 0.657143,
+     "radius": 0.691429
+    },
+    {
+     "axis": 10,
+     "value": 41.4,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "score": 0.614286,
+     "radius": 0.652857
+    },
+    {
+     "axis": 11,
+     "value": 1.0,
+     "decimals": 0,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=MatterSim_v1_1M].n_nonconverged",
+     "score": 0.857143,
+     "radius": 0.871429
+    },
+    {
+     "axis": 12,
+     "value": 92.8105,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=MatterSim_v1_1M].energy_profile_shape_agreement_pct",
+     "score": 0.869282,
+     "radius": 0.882354
+    },
+    {
+     "axis": 13,
+     "value": 0.0667,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=MatterSim_v1_1M].barrier_mae_full_eV",
+     "score": 0.8665,
+     "radius": 0.87985
+    },
+    {
+     "axis": 14,
+     "value": 83.0065,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=MatterSim_v1_1M].endpoint_ranking_agreement_pct",
+     "score": 0.733478,
+     "radius": 0.76013
+    }
+   ]
+  },
+  {
+   "name": "Nequix",
+   "training": "OMat24 + sAlex + MPTrj, DFT (PBE+U)§",
+   "values": [
+    {
+     "axis": 1,
+     "value": 10.7,
+     "decimals": 1,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Highly accurate force predictions Frac(|Δ|F|| < 0.01 eV/Å) (%)' column",
+     "score": 0.483333,
+     "radius": 0.535
+    },
+    {
+     "axis": 2,
+     "value": 1.6,
+     "decimals": 1,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (first value, < 0.01 eV/Å & < 1°) of the 'Joint force magnitude-angle accuracy' column",
+     "score": 0.32,
+     "radius": 0.388
+    },
+    {
+     "axis": 3,
+     "value": 2.83,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Large-force-error atoms Frac(|Δ|F|| > 1 eV/Å) (%)' column",
+     "score": 0.764167,
+     "radius": 0.78775
+    },
+    {
+     "axis": 4,
+     "value": 0.43,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (MAE) of the 'FE atoms Δ|F| MAE / RMSE (eV/Å)' column",
+     "score": 0.7,
+     "radius": 0.73
+    },
+    {
+     "axis": 5,
+     "value": 66.5,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "score": 0.883333,
+     "radius": 0.895
+    },
+    {
+     "axis": 6,
+     "value": 58.7,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "score": 0.7175,
+     "radius": 0.74575
+    },
+    {
+     "axis": 7,
+     "value": 40.9,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "score": 0.7725,
+     "radius": 0.79525
+    },
+    {
+     "axis": 8,
+     "value": 20.7,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Top-1 accuracy (%) ↑' column",
+     "score": 0.735,
+     "radius": 0.7615
+    },
+    {
+     "axis": 9,
+     "value": 0.31,
+     "decimals": 2,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Spearman ρ ↑' column",
+     "score": 0.885714,
+     "radius": 0.897143
+    },
+    {
+     "axis": 10,
+     "value": 37.6,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "score": 0.885714,
+     "radius": 0.897143
+    },
+    {
+     "axis": 11,
+     "value": 0.0,
+     "decimals": 0,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=Nequix_oam_1].n_nonconverged",
+     "score": 1.0,
+     "radius": 1.0
+    },
+    {
+     "axis": 12,
+     "value": 95.4545,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=Nequix_oam_1].energy_profile_shape_agreement_pct",
+     "score": 0.917355,
+     "radius": 0.925619
+    },
+    {
+     "axis": 13,
+     "value": 0.0609,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=Nequix_oam_1].barrier_mae_full_eV",
+     "score": 0.8955,
+     "radius": 0.90595
+    },
+    {
+     "axis": 14,
+     "value": 88.3117,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=Nequix_oam_1].endpoint_ranking_agreement_pct",
+     "score": 0.851371,
+     "radius": 0.866234
+    }
+   ]
+  },
+  {
+   "name": "GPTFF",
+   "training": "Atomly‖",
+   "values": [
+    {
+     "axis": 1,
+     "value": 4.7,
+     "decimals": 1,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Highly accurate force predictions Frac(|Δ|F|| < 0.01 eV/Å) (%)' column",
+     "score": 0.15,
+     "radius": 0.235
+    },
+    {
+     "axis": 2,
+     "value": 0.59,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (first value, < 0.01 eV/Å & < 1°) of the 'Joint force magnitude-angle accuracy' column",
+     "score": 0.118,
+     "radius": 0.2062
+    },
+    {
+     "axis": 3,
+     "value": 9.82,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Large-force-error atoms Frac(|Δ|F|| > 1 eV/Å) (%)' column",
+     "score": 0.181667,
+     "radius": 0.2635
+    },
+    {
+     "axis": 4,
+     "value": 1.0,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (MAE) of the 'FE atoms Δ|F| MAE / RMSE (eV/Å)' column",
+     "score": 0.181818,
+     "radius": 0.263636
+    },
+    {
+     "axis": 5,
+     "value": 41.6,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "score": 0.053333,
+     "radius": 0.148
+    },
+    {
+     "axis": 6,
+     "value": 34.7,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "score": 0.1175,
+     "radius": 0.20575
+    },
+    {
+     "axis": 7,
+     "value": 13.6,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "score": 0.09,
+     "radius": 0.181
+    },
+    {
+     "axis": 8,
+     "value": 7.5,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Top-1 accuracy (%) ↑' column",
+     "score": 0.075,
+     "radius": 0.1675
+    },
+    {
+     "axis": 9,
+     "value": 0.01,
+     "decimals": 2,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Spearman ρ ↑' column",
+     "score": 0.028571,
+     "radius": 0.125714
+    },
+    {
+     "axis": 10,
+     "value": 49.7,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "score": 0.021429,
+     "radius": 0.119286
+    },
+    {
+     "axis": 11,
+     "value": 5.0,
+     "decimals": 0,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=GPTFF_v2].n_nonconverged",
+     "score": 0.285714,
+     "radius": 0.357143
+    },
+    {
+     "axis": 12,
+     "value": 46.9799,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=GPTFF_v2].energy_profile_shape_agreement_pct",
+     "score": 0.035998,
+     "radius": 0.132398
+    },
+    {
+     "axis": 13,
+     "value": 0.2217,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=GPTFF_v2].barrier_mae_full_eV",
+     "score": 0.0915,
+     "radius": 0.18235
+    },
+    {
+     "axis": 14,
+     "value": 51.6779,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=GPTFF_v2].endpoint_ranking_agreement_pct",
+     "score": 0.037287,
+     "radius": 0.133558
+    }
+   ]
+  },
+  {
+   "name": "NEP89",
+   "training": "OMat24, MPTrj, SPICE, ANI-1xnr, SSE-ABACUS, SSE-VASP, Protein, UNEP-v1, CH, CHONPS, Water; mixed QM levels††",
+   "values": [
+    {
+     "axis": 1,
+     "value": 3.2,
+     "decimals": 1,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Highly accurate force predictions Frac(|Δ|F|| < 0.01 eV/Å) (%)' column",
+     "score": 0.066667,
+     "radius": 0.16
+    },
+    {
+     "axis": 2,
+     "value": 0.31,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (first value, < 0.01 eV/Å & < 1°) of the 'Joint force magnitude-angle accuracy' column",
+     "score": 0.062,
+     "radius": 0.1558
+    },
+    {
+     "axis": 3,
+     "value": 7.6,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Large-force-error atoms Frac(|Δ|F|| > 1 eV/Å) (%)' column",
+     "score": 0.366667,
+     "radius": 0.43
+    },
+    {
+     "axis": 4,
+     "value": 0.74,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (MAE) of the 'FE atoms Δ|F| MAE / RMSE (eV/Å)' column",
+     "score": 0.418182,
+     "radius": 0.476364
+    },
+    {
+     "axis": 5,
+     "value": 40.4,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "score": 0.013333,
+     "radius": 0.112
+    },
+    {
+     "axis": 6,
+     "value": 52.1,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "score": 0.5525,
+     "radius": 0.59725
+    },
+    {
+     "axis": 7,
+     "value": 18.2,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "score": 0.205,
+     "radius": 0.2845
+    },
+    {
+     "axis": 8,
+     "value": 8.9,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Top-1 accuracy (%) ↑' column",
+     "score": 0.145,
+     "radius": 0.2305
+    },
+    {
+     "axis": 9,
+     "value": 0.09,
+     "decimals": 2,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Spearman ρ ↑' column",
+     "score": 0.257143,
+     "radius": 0.331429
+    },
+    {
+     "axis": 10,
+     "value": 46.6,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "score": 0.242857,
+     "radius": 0.318571
+    },
+    {
+     "axis": 11,
+     "value": 7.0,
+     "decimals": 0,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=NEP89].n_nonconverged",
+     "score": -0.0,
+     "radius": 0.1
+    },
+    {
+     "axis": 12,
+     "value": 82.9932,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=NEP89].energy_profile_shape_agreement_pct",
+     "score": 0.690785,
+     "radius": 0.721707
+    },
+    {
+     "axis": 13,
+     "value": 0.1331,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=NEP89].barrier_mae_full_eV",
+     "score": 0.5345,
+     "radius": 0.58105
+    },
+    {
+     "axis": 14,
+     "value": 76.8707,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=NEP89].endpoint_ranking_agreement_pct",
+     "score": 0.597127,
+     "radius": 0.637414
+    }
+   ]
+  },
+  {
+   "name": "DPA4",
+   "training": "OMat24, DFT / DFT+U#",
+   "values": [
+    {
+     "axis": 1,
+     "value": 19.7,
+     "decimals": 1,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Highly accurate force predictions Frac(|Δ|F|| < 0.01 eV/Å) (%)' column",
+     "score": 0.983333,
+     "radius": 0.985
+    },
+    {
+     "axis": 2,
+     "value": 4.7,
+     "decimals": 1,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (first value, < 0.01 eV/Å & < 1°) of the 'Joint force magnitude-angle accuracy' column",
+     "score": 0.94,
+     "radius": 0.946
+    },
+    {
+     "axis": 3,
+     "value": 1.64,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Large-force-error atoms Frac(|Δ|F|| > 1 eV/Å) (%)' column",
+     "score": 0.863333,
+     "radius": 0.877
+    },
+    {
+     "axis": 4,
+     "value": 0.27,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (MAE) of the 'FE atoms Δ|F| MAE / RMSE (eV/Å)' column",
+     "score": 0.845455,
+     "radius": 0.860909
+    },
+    {
+     "axis": 5,
+     "value": 66.5,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "score": 0.883333,
+     "radius": 0.895
+    },
+    {
+     "axis": 6,
+     "value": 60.3,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "score": 0.7575,
+     "radius": 0.78175
+    },
+    {
+     "axis": 7,
+     "value": 45.5,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "score": 0.8875,
+     "radius": 0.89875
+    },
+    {
+     "axis": 8,
+     "value": 22.0,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Top-1 accuracy (%) ↑' column",
+     "score": 0.8,
+     "radius": 0.82
+    },
+    {
+     "axis": 9,
+     "value": 0.3,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Spearman ρ ↑' column",
+     "score": 0.857143,
+     "radius": 0.871429
+    },
+    {
+     "axis": 10,
+     "value": 38.4,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "score": 0.828571,
+     "radius": 0.845714
+    },
+    {
+     "axis": 11,
+     "value": 1.0,
+     "decimals": 0,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=DPA4_Plus_OMat24].n_nonconverged",
+     "score": 0.857143,
+     "radius": 0.871429
+    },
+    {
+     "axis": 12,
+     "value": 95.4248,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=DPA4_Plus_OMat24].energy_profile_shape_agreement_pct",
+     "score": 0.916815,
+     "radius": 0.925133
+    },
+    {
+     "axis": 13,
+     "value": 0.0602,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=DPA4_Plus_OMat24].barrier_mae_full_eV",
+     "score": 0.899,
+     "radius": 0.9091
+    },
+    {
+     "axis": 14,
+     "value": 88.2353,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=DPA4_Plus_OMat24].endpoint_ranking_agreement_pct",
+     "score": 0.849673,
+     "radius": 0.864706
+    }
+   ]
+  },
+  {
+   "name": "DPA4-Air",
+   "training": "OMat24, DFT / DFT+U#",
+   "values": [
+    {
+     "axis": 1,
+     "value": 17.2,
+     "decimals": 1,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Highly accurate force predictions Frac(|Δ|F|| < 0.01 eV/Å) (%)' column",
+     "score": 0.844444,
+     "radius": 0.86
+    },
+    {
+     "axis": 2,
+     "value": 3.6,
+     "decimals": 1,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (first value, < 0.01 eV/Å & < 1°) of the 'Joint force magnitude-angle accuracy' column",
+     "score": 0.72,
+     "radius": 0.748
+    },
+    {
+     "axis": 3,
+     "value": 1.65,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Large-force-error atoms Frac(|Δ|F|| > 1 eV/Å) (%)' column",
+     "score": 0.8625,
+     "radius": 0.87625
+    },
+    {
+     "axis": 4,
+     "value": 0.28,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (MAE) of the 'FE atoms Δ|F| MAE / RMSE (eV/Å)' column",
+     "score": 0.836364,
+     "radius": 0.852727
+    },
+    {
+     "axis": 5,
+     "value": 67.1,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "score": 0.903333,
+     "radius": 0.913
+    },
+    {
+     "axis": 6,
+     "value": 56.2,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "score": 0.655,
+     "radius": 0.6895
+    },
+    {
+     "axis": 7,
+     "value": 40.9,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "score": 0.7725,
+     "radius": 0.79525
+    },
+    {
+     "axis": 8,
+     "value": 23.6,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Top-1 accuracy (%) ↑' column",
+     "score": 0.88,
+     "radius": 0.892
+    },
+    {
+     "axis": 9,
+     "value": 0.31,
+     "decimals": 2,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Spearman ρ ↑' column",
+     "score": 0.885714,
+     "radius": 0.897143
+    },
+    {
+     "axis": 10,
+     "value": 37.9,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "score": 0.864286,
+     "radius": 0.877857
+    },
+    {
+     "axis": 11,
+     "value": 4.0,
+     "decimals": 0,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=DPA4_Air_OMat24].n_nonconverged",
+     "score": 0.428571,
+     "radius": 0.485714
+    },
+    {
+     "axis": 12,
+     "value": 95.3333,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=DPA4_Air_OMat24].energy_profile_shape_agreement_pct",
+     "score": 0.915151,
+     "radius": 0.923636
+    },
+    {
+     "axis": 13,
+     "value": 0.0594,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=DPA4_Air_OMat24].barrier_mae_full_eV",
+     "score": 0.903,
+     "radius": 0.9127
+    },
+    {
+     "axis": 14,
+     "value": 89.3333,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=DPA4_Air_OMat24].endpoint_ranking_agreement_pct",
+     "score": 0.874073,
+     "radius": 0.886666
+    }
+   ]
+  },
+  {
+   "name": "GRACE",
+   "training": "OMat24 pretraining → sAlex + MPTrj fine-tuning",
+   "values": [
+    {
+     "axis": 1,
+     "value": 17.8,
+     "decimals": 1,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Highly accurate force predictions Frac(|Δ|F|| < 0.01 eV/Å) (%)' column",
+     "score": 0.877778,
+     "radius": 0.89
+    },
+    {
+     "axis": 2,
+     "value": 3.7,
+     "decimals": 1,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (first value, < 0.01 eV/Å & < 1°) of the 'Joint force magnitude-angle accuracy' column",
+     "score": 0.74,
+     "radius": 0.766
+    },
+    {
+     "axis": 3,
+     "value": 2.08,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Large-force-error atoms Frac(|Δ|F|| > 1 eV/Å) (%)' column",
+     "score": 0.826667,
+     "radius": 0.844
+    },
+    {
+     "axis": 4,
+     "value": 0.3,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (MAE) of the 'FE atoms Δ|F| MAE / RMSE (eV/Å)' column",
+     "score": 0.818182,
+     "radius": 0.836364
+    },
+    {
+     "axis": 5,
+     "value": 64.6,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "score": 0.82,
+     "radius": 0.838
+    },
+    {
+     "axis": 6,
+     "value": 62.8,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "score": 0.82,
+     "radius": 0.838
+    },
+    {
+     "axis": 7,
+     "value": 45.5,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "score": 0.8875,
+     "radius": 0.89875
+    },
+    {
+     "axis": 8,
+     "value": 24.9,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Top-1 accuracy (%) ↑' column",
+     "score": 0.945,
+     "radius": 0.9505
+    },
+    {
+     "axis": 9,
+     "value": 0.32,
+     "decimals": 2,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Spearman ρ ↑' column",
+     "score": 0.914286,
+     "radius": 0.922857
+    },
+    {
+     "axis": 10,
+     "value": 37.4,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "score": 0.9,
+     "radius": 0.91
+    },
+    {
+     "axis": 11,
+     "value": 3.0,
+     "decimals": 0,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=GRACE_3L_OMAT_large_ft_AM].n_nonconverged",
+     "score": 0.571429,
+     "radius": 0.614286
+    },
+    {
+     "axis": 12,
+     "value": 94.0397,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=GRACE_3L_OMAT_large_ft_AM].energy_profile_shape_agreement_pct",
+     "score": 0.891631,
+     "radius": 0.902468
+    },
+    {
+     "axis": 13,
+     "value": 0.0489,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=GRACE_3L_OMAT_large_ft_AM].barrier_mae_full_eV",
+     "score": 0.9555,
+     "radius": 0.95995
+    },
+    {
+     "axis": 14,
+     "value": 88.0795,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=GRACE_3L_OMAT_large_ft_AM].endpoint_ranking_agreement_pct",
+     "score": 0.846211,
+     "radius": 0.86159
+    }
+   ]
+  },
+  {
+   "name": "GRACE-1L",
+   "training": "OMat24 pretraining → sAlex + MPTrj fine-tuning",
+   "values": [
+    {
+     "axis": 1,
+     "value": 8.5,
+     "decimals": 1,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Highly accurate force predictions Frac(|Δ|F|| < 0.01 eV/Å) (%)' column",
+     "score": 0.361111,
+     "radius": 0.425
+    },
+    {
+     "axis": 2,
+     "value": 1.3,
+     "decimals": 1,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (first value, < 0.01 eV/Å & < 1°) of the 'Joint force magnitude-angle accuracy' column",
+     "score": 0.26,
+     "radius": 0.334
+    },
+    {
+     "axis": 3,
+     "value": 3.85,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Large-force-error atoms Frac(|Δ|F|| > 1 eV/Å) (%)' column",
+     "score": 0.679167,
+     "radius": 0.71125
+    },
+    {
+     "axis": 4,
+     "value": 0.54,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (MAE) of the 'FE atoms Δ|F| MAE / RMSE (eV/Å)' column",
+     "score": 0.6,
+     "radius": 0.64
+    },
+    {
+     "axis": 5,
+     "value": 65.2,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "score": 0.84,
+     "radius": 0.856
+    },
+    {
+     "axis": 6,
+     "value": 62.8,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "score": 0.82,
+     "radius": 0.838
+    },
+    {
+     "axis": 7,
+     "value": 22.7,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "score": 0.3175,
+     "radius": 0.38575
+    },
+    {
+     "axis": 8,
+     "value": 15.1,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Top-1 accuracy (%) ↑' column",
+     "score": 0.455,
+     "radius": 0.5095
+    },
+    {
+     "axis": 9,
+     "value": 0.23,
+     "decimals": 2,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Spearman ρ ↑' column",
+     "score": 0.657143,
+     "radius": 0.691429
+    },
+    {
+     "axis": 10,
+     "value": 41.5,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "score": 0.607143,
+     "radius": 0.646429
+    },
+    {
+     "axis": 11,
+     "value": 2.0,
+     "decimals": 0,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=GRACE_1L_OAM].n_nonconverged",
+     "score": 0.714286,
+     "radius": 0.742857
+    },
+    {
+     "axis": 12,
+     "value": 96.0526,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=GRACE_1L_OAM].energy_profile_shape_agreement_pct",
+     "score": 0.928229,
+     "radius": 0.935406
+    },
+    {
+     "axis": 13,
+     "value": 0.0652,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=GRACE_1L_OAM].barrier_mae_full_eV",
+     "score": 0.874,
+     "radius": 0.8866
+    },
+    {
+     "axis": 14,
+     "value": 83.5526,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=GRACE_1L_OAM].endpoint_ranking_agreement_pct",
+     "score": 0.745613,
+     "radius": 0.771052
+    }
+   ]
+  },
+  {
+   "name": "GRACE-2L",
+   "training": "OMat24 pretraining → sAlex + MPTrj fine-tuning",
+   "values": [
+    {
+     "axis": 1,
+     "value": 11.4,
+     "decimals": 1,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Highly accurate force predictions Frac(|Δ|F|| < 0.01 eV/Å) (%)' column",
+     "score": 0.522222,
+     "radius": 0.57
+    },
+    {
+     "axis": 2,
+     "value": 1.8,
+     "decimals": 1,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (first value, < 0.01 eV/Å & < 1°) of the 'Joint force magnitude-angle accuracy' column",
+     "score": 0.36,
+     "radius": 0.424
+    },
+    {
+     "axis": 3,
+     "value": 3.06,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Large-force-error atoms Frac(|Δ|F|| > 1 eV/Å) (%)' column",
+     "score": 0.745,
+     "radius": 0.7705
+    },
+    {
+     "axis": 4,
+     "value": 0.54,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (MAE) of the 'FE atoms Δ|F| MAE / RMSE (eV/Å)' column",
+     "score": 0.6,
+     "radius": 0.64
+    },
+    {
+     "axis": 5,
+     "value": 67.7,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "score": 0.923333,
+     "radius": 0.931
+    },
+    {
+     "axis": 6,
+     "value": 58.7,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "score": 0.7175,
+     "radius": 0.74575
+    },
+    {
+     "axis": 7,
+     "value": 40.9,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "score": 0.7725,
+     "radius": 0.79525
+    },
+    {
+     "axis": 8,
+     "value": 21.0,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Top-1 accuracy (%) ↑' column",
+     "score": 0.75,
+     "radius": 0.775
+    },
+    {
+     "axis": 9,
+     "value": 0.31,
+     "decimals": 2,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Spearman ρ ↑' column",
+     "score": 0.885714,
+     "radius": 0.897143
+    },
+    {
+     "axis": 10,
+     "value": 37.9,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "score": 0.864286,
+     "radius": 0.877857
+    },
+    {
+     "axis": 11,
+     "value": 1.0,
+     "decimals": 0,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=GRACE_2L_OAM].n_nonconverged",
+     "score": 0.857143,
+     "radius": 0.871429
+    },
+    {
+     "axis": 12,
+     "value": 94.1176,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=GRACE_2L_OAM].energy_profile_shape_agreement_pct",
+     "score": 0.893047,
+     "radius": 0.903743
+    },
+    {
+     "axis": 13,
+     "value": 0.059,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=GRACE_2L_OAM].barrier_mae_full_eV",
+     "score": 0.905,
+     "radius": 0.9145
+    },
+    {
+     "axis": 14,
+     "value": 86.9281,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=GRACE_2L_OAM].endpoint_ranking_agreement_pct",
+     "score": 0.820624,
+     "radius": 0.838562
+    }
+   ]
+  },
+  {
+   "name": "GRACE-2L-large",
+   "training": "OMat24 pretraining → sAlex + MPTrj fine-tuning",
+   "values": [
+    {
+     "axis": 1,
+     "value": 11.9,
+     "decimals": 1,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Highly accurate force predictions Frac(|Δ|F|| < 0.01 eV/Å) (%)' column",
+     "score": 0.55,
+     "radius": 0.595
+    },
+    {
+     "axis": 2,
+     "value": 1.9,
+     "decimals": 1,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (first value, < 0.01 eV/Å & < 1°) of the 'Joint force magnitude-angle accuracy' column",
+     "score": 0.38,
+     "radius": 0.442
+    },
+    {
+     "axis": 3,
+     "value": 2.33,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Large-force-error atoms Frac(|Δ|F|| > 1 eV/Å) (%)' column",
+     "score": 0.805833,
+     "radius": 0.82525
+    },
+    {
+     "axis": 4,
+     "value": 0.37,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (MAE) of the 'FE atoms Δ|F| MAE / RMSE (eV/Å)' column",
+     "score": 0.754545,
+     "radius": 0.779091
+    },
+    {
+     "axis": 5,
+     "value": 68.3,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "score": 0.943333,
+     "radius": 0.949
+    },
+    {
+     "axis": 6,
+     "value": 58.7,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "score": 0.7175,
+     "radius": 0.74575
+    },
+    {
+     "axis": 7,
+     "value": 40.9,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "score": 0.7725,
+     "radius": 0.79525
+    },
+    {
+     "axis": 8,
+     "value": 21.3,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Top-1 accuracy (%) ↑' column",
+     "score": 0.765,
+     "radius": 0.7885
+    },
+    {
+     "axis": 9,
+     "value": 0.3,
+     "decimals": 2,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Spearman ρ ↑' column",
+     "score": 0.857143,
+     "radius": 0.871429
+    },
+    {
+     "axis": 10,
+     "value": 38.3,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "score": 0.835714,
+     "radius": 0.852143
+    },
+    {
+     "axis": 11,
+     "value": 2.0,
+     "decimals": 0,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=GRACE_2L_OMAT_large_ft_AM].n_nonconverged",
+     "score": 0.714286,
+     "radius": 0.742857
+    },
+    {
+     "axis": 12,
+     "value": 92.7632,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=GRACE_2L_OMAT_large_ft_AM].energy_profile_shape_agreement_pct",
+     "score": 0.868422,
+     "radius": 0.88158
+    },
+    {
+     "axis": 13,
+     "value": 0.0549,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=GRACE_2L_OMAT_large_ft_AM].barrier_mae_full_eV",
+     "score": 0.9255,
+     "radius": 0.93295
+    },
+    {
+     "axis": 14,
+     "value": 87.5,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=GRACE_2L_OMAT_large_ft_AM].endpoint_ranking_agreement_pct",
+     "score": 0.833333,
+     "radius": 0.85
+    }
+   ]
+  },
+  {
+   "name": "eqV2",
+   "training": "OMat24 pretraining → MPTrj + sAlex fine-tuning, DFT / DFT+U#",
+   "values": [
+    {
+     "axis": 1,
+     "value": 14.6,
+     "decimals": 1,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Highly accurate force predictions Frac(|Δ|F|| < 0.01 eV/Å) (%)' column",
+     "score": 0.7,
+     "radius": 0.73
+    },
+    {
+     "axis": 2,
+     "value": 2.5,
+     "decimals": 1,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (first value, < 0.01 eV/Å & < 1°) of the 'Joint force magnitude-angle accuracy' column",
+     "score": 0.5,
+     "radius": 0.55
+    },
+    {
+     "axis": 3,
+     "value": 1.98,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Large-force-error atoms Frac(|Δ|F|| > 1 eV/Å) (%)' column",
+     "score": 0.835,
+     "radius": 0.8515
+    },
+    {
+     "axis": 4,
+     "value": 0.28,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (MAE) of the 'FE atoms Δ|F| MAE / RMSE (eV/Å)' column",
+     "score": 0.836364,
+     "radius": 0.852727
+    },
+    {
+     "axis": 5,
+     "value": 67.1,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "score": 0.903333,
+     "radius": 0.913
+    },
+    {
+     "axis": 6,
+     "value": 58.7,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "score": 0.7175,
+     "radius": 0.74575
+    },
+    {
+     "axis": 7,
+     "value": 40.9,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "score": 0.7725,
+     "radius": 0.79525
+    },
+    {
+     "axis": 8,
+     "value": 21.0,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Top-1 accuracy (%) ↑' column",
+     "score": 0.75,
+     "radius": 0.775
+    },
+    {
+     "axis": 9,
+     "value": 0.31,
+     "decimals": 2,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Spearman ρ ↑' column",
+     "score": 0.885714,
+     "radius": 0.897143
+    },
+    {
+     "axis": 10,
+     "value": 38.0,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "score": 0.857143,
+     "radius": 0.871429
+    },
+    {
+     "axis": 11,
+     "value": 5.0,
+     "decimals": 0,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=eqV2_31M_OMat_MP_sAlex].n_nonconverged",
+     "score": 0.285714,
+     "radius": 0.357143
+    },
+    {
+     "axis": 12,
+     "value": 55.0336,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=eqV2_31M_OMat_MP_sAlex].energy_profile_shape_agreement_pct",
+     "score": 0.182429,
+     "radius": 0.264186
+    },
+    {
+     "axis": 13,
+     "value": 0.2046,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=eqV2_31M_OMat_MP_sAlex].barrier_mae_full_eV",
+     "score": 0.177,
+     "radius": 0.2593
+    },
+    {
+     "axis": 14,
+     "value": 61.0738,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=eqV2_31M_OMat_MP_sAlex].endpoint_ranking_agreement_pct",
+     "score": 0.246084,
+     "radius": 0.321476
+    }
+   ]
+  },
+  {
+   "name": "eSEN",
+   "training": "OMat24 pretraining → MPTrj + sAlex fine-tuning, DFT / DFT+U#",
+   "values": [
+    {
+     "axis": 1,
+     "value": 18.6,
+     "decimals": 1,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Highly accurate force predictions Frac(|Δ|F|| < 0.01 eV/Å) (%)' column",
+     "score": 0.922222,
+     "radius": 0.93
+    },
+    {
+     "axis": 2,
+     "value": 4.0,
+     "decimals": 1,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (first value, < 0.01 eV/Å & < 1°) of the 'Joint force magnitude-angle accuracy' column",
+     "score": 0.8,
+     "radius": 0.82
+    },
+    {
+     "axis": 3,
+     "value": 1.93,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Large-force-error atoms Frac(|Δ|F|| > 1 eV/Å) (%)' column",
+     "score": 0.839167,
+     "radius": 0.85525
+    },
+    {
+     "axis": 4,
+     "value": 0.28,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (MAE) of the 'FE atoms Δ|F| MAE / RMSE (eV/Å)' column",
+     "score": 0.836364,
+     "radius": 0.852727
+    },
+    {
+     "axis": 5,
+     "value": 68.3,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "score": 0.943333,
+     "radius": 0.949
+    },
+    {
+     "axis": 6,
+     "value": 58.7,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "score": 0.7175,
+     "radius": 0.74575
+    },
+    {
+     "axis": 7,
+     "value": 40.9,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "score": 0.7725,
+     "radius": 0.79525
+    },
+    {
+     "axis": 8,
+     "value": 23.6,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Top-1 accuracy (%) ↑' column",
+     "score": 0.88,
+     "radius": 0.892
+    },
+    {
+     "axis": 9,
+     "value": 0.31,
+     "decimals": 2,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Spearman ρ ↑' column",
+     "score": 0.885714,
+     "radius": 0.897143
+    },
+    {
+     "axis": 10,
+     "value": 37.9,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "score": 0.864286,
+     "radius": 0.877857
+    },
+    {
+     "axis": 11,
+     "value": 3.0,
+     "decimals": 0,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=eSEN_30M_OAM].n_nonconverged",
+     "score": 0.571429,
+     "radius": 0.614286
+    },
+    {
+     "axis": 12,
+     "value": 95.3642,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=eSEN_30M_OAM].energy_profile_shape_agreement_pct",
+     "score": 0.915713,
+     "radius": 0.924141
+    },
+    {
+     "axis": 13,
+     "value": 0.0467,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=eSEN_30M_OAM].barrier_mae_full_eV",
+     "score": 0.9665,
+     "radius": 0.96985
+    },
+    {
+     "axis": 14,
+     "value": 90.7285,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=eSEN_30M_OAM].endpoint_ranking_agreement_pct",
+     "score": 0.905078,
+     "radius": 0.91457
+    }
+   ]
+  },
+  {
+   "name": "MACE-OMAT",
+   "training": "OMat24, DFT (PBE+U)¶¶",
+   "values": [
+    {
+     "axis": 1,
+     "value": 9.89,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Highly accurate force predictions Frac(|Δ|F|| < 0.01 eV/Å) (%)' column",
+     "score": 0.438333,
+     "radius": 0.4945
+    },
+    {
+     "axis": 2,
+     "value": 1.45,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (first value, < 0.01 eV/Å & < 1°) of the 'Joint force magnitude-angle accuracy' column",
+     "score": 0.29,
+     "radius": 0.361
+    },
+    {
+     "axis": 3,
+     "value": 2.57,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Large-force-error atoms Frac(|Δ|F|| > 1 eV/Å) (%)' column",
+     "score": 0.785833,
+     "radius": 0.80725
+    },
+    {
+     "axis": 4,
+     "value": 0.45,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (MAE) of the 'FE atoms Δ|F| MAE / RMSE (eV/Å)' column",
+     "score": 0.681818,
+     "radius": 0.713636
+    },
+    {
+     "axis": 5,
+     "value": 59.0,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "score": 0.633333,
+     "radius": 0.67
+    },
+    {
+     "axis": 6,
+     "value": 54.5,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "score": 0.6125,
+     "radius": 0.65125
+    },
+    {
+     "axis": 7,
+     "value": 27.3,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "score": 0.4325,
+     "radius": 0.48925
+    },
+    {
+     "axis": 8,
+     "value": 22.6,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Top-1 accuracy (%) ↑' column",
+     "score": 0.83,
+     "radius": 0.847
+    },
+    {
+     "axis": 9,
+     "value": 0.3,
+     "decimals": 2,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Spearman ρ ↑' column",
+     "score": 0.857143,
+     "radius": 0.871429
+    },
+    {
+     "axis": 10,
+     "value": 38.5,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "score": 0.821429,
+     "radius": 0.839286
+    },
+    {
+     "axis": 11,
+     "value": 2.0,
+     "decimals": 0,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=MACE_OMAT_0_medium].n_nonconverged",
+     "score": 0.714286,
+     "radius": 0.742857
+    },
+    {
+     "axis": 12,
+     "value": 94.0789,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=MACE_OMAT_0_medium].energy_profile_shape_agreement_pct",
+     "score": 0.892344,
+     "radius": 0.903109
+    },
+    {
+     "axis": 13,
+     "value": 0.0543,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=MACE_OMAT_0_medium].barrier_mae_full_eV",
+     "score": 0.9285,
+     "radius": 0.93565
+    },
+    {
+     "axis": 14,
+     "value": 87.5,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=MACE_OMAT_0_medium].endpoint_ranking_agreement_pct",
+     "score": 0.833333,
+     "radius": 0.85
+    }
+   ]
+  },
+  {
+   "name": "NequIP-OAM-S",
+   "training": "OMat24 pretraining → sAlex + MPTrj fine-tuning‖‖",
+   "values": [
+    {
+     "axis": 1,
+     "value": 5.06,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Highly accurate force predictions Frac(|Δ|F|| < 0.01 eV/Å) (%)' column",
+     "score": 0.17,
+     "radius": 0.253
+    },
+    {
+     "axis": 2,
+     "value": 0.63,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (first value, < 0.01 eV/Å & < 1°) of the 'Joint force magnitude-angle accuracy' column",
+     "score": 0.126,
+     "radius": 0.2134
+    },
+    {
+     "axis": 3,
+     "value": 5.81,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Large-force-error atoms Frac(|Δ|F|| > 1 eV/Å) (%)' column",
+     "score": 0.515833,
+     "radius": 0.56425
+    },
+    {
+     "axis": 4,
+     "value": 0.68,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (MAE) of the 'FE atoms Δ|F| MAE / RMSE (eV/Å)' column",
+     "score": 0.472727,
+     "radius": 0.525455
+    },
+    {
+     "axis": 5,
+     "value": 60.9,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "score": 0.696667,
+     "radius": 0.727
+    },
+    {
+     "axis": 6,
+     "value": 65.3,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "score": 0.8825,
+     "radius": 0.89425
+    },
+    {
+     "axis": 7,
+     "value": 31.8,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "score": 0.545,
+     "radius": 0.5905
+    },
+    {
+     "axis": 8,
+     "value": 13.1,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Top-1 accuracy (%) ↑' column",
+     "score": 0.355,
+     "radius": 0.4195
+    },
+    {
+     "axis": 9,
+     "value": 0.16,
+     "decimals": 2,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Spearman ρ ↑' column",
+     "score": 0.457143,
+     "radius": 0.511429
+    },
+    {
+     "axis": 10,
+     "value": 43.8,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "score": 0.442857,
+     "radius": 0.498571
+    },
+    {
+     "axis": 11,
+     "value": 5.0,
+     "decimals": 0,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=NequIP_OAM_S].n_nonconverged",
+     "score": 0.285714,
+     "radius": 0.357143
+    },
+    {
+     "axis": 12,
+     "value": 91.2752,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=NequIP_OAM_S].energy_profile_shape_agreement_pct",
+     "score": 0.841367,
+     "radius": 0.857231
+    },
+    {
+     "axis": 13,
+     "value": 0.0939,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=NequIP_OAM_S].barrier_mae_full_eV",
+     "score": 0.7305,
+     "radius": 0.75745
+    },
+    {
+     "axis": 14,
+     "value": 79.1946,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=NequIP_OAM_S].endpoint_ranking_agreement_pct",
+     "score": 0.648769,
+     "radius": 0.683892
+    }
+   ]
+  },
+  {
+   "name": "NequIP-OAM-M",
+   "training": "OMat24 pretraining → sAlex + MPTrj fine-tuning‖‖",
+   "values": [
+    {
+     "axis": 1,
+     "value": 9.72,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Highly accurate force predictions Frac(|Δ|F|| < 0.01 eV/Å) (%)' column",
+     "score": 0.428889,
+     "radius": 0.486
+    },
+    {
+     "axis": 2,
+     "value": 1.34,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (first value, < 0.01 eV/Å & < 1°) of the 'Joint force magnitude-angle accuracy' column",
+     "score": 0.268,
+     "radius": 0.3412
+    },
+    {
+     "axis": 3,
+     "value": 2.82,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Large-force-error atoms Frac(|Δ|F|| > 1 eV/Å) (%)' column",
+     "score": 0.765,
+     "radius": 0.7885
+    },
+    {
+     "axis": 4,
+     "value": 0.41,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (MAE) of the 'FE atoms Δ|F| MAE / RMSE (eV/Å)' column",
+     "score": 0.718182,
+     "radius": 0.746364
+    },
+    {
+     "axis": 5,
+     "value": 60.2,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "score": 0.673333,
+     "radius": 0.706
+    },
+    {
+     "axis": 6,
+     "value": 57.0,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "score": 0.675,
+     "radius": 0.7075
+    },
+    {
+     "axis": 7,
+     "value": 36.4,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "score": 0.66,
+     "radius": 0.694
+    },
+    {
+     "axis": 8,
+     "value": 18.4,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Top-1 accuracy (%) ↑' column",
+     "score": 0.62,
+     "radius": 0.658
+    },
+    {
+     "axis": 9,
+     "value": 0.28,
+     "decimals": 2,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Spearman ρ ↑' column",
+     "score": 0.8,
+     "radius": 0.82
+    },
+    {
+     "axis": 10,
+     "value": 39.2,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "score": 0.771429,
+     "radius": 0.794286
+    },
+    {
+     "axis": 11,
+     "value": 2.0,
+     "decimals": 0,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=NequIP_OAM_M].n_nonconverged",
+     "score": 0.714286,
+     "radius": 0.742857
+    },
+    {
+     "axis": 12,
+     "value": 94.0789,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=NequIP_OAM_M].energy_profile_shape_agreement_pct",
+     "score": 0.892344,
+     "radius": 0.903109
+    },
+    {
+     "axis": 13,
+     "value": 0.0553,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=NequIP_OAM_M].barrier_mae_full_eV",
+     "score": 0.9235,
+     "radius": 0.93115
+    },
+    {
+     "axis": 14,
+     "value": 86.8421,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=NequIP_OAM_M].endpoint_ranking_agreement_pct",
+     "score": 0.818713,
+     "radius": 0.836842
+    }
+   ]
+  },
+  {
+   "name": "NequIP-OAM-L",
+   "training": "OMat24 pretraining → sAlex + MPTrj fine-tuning‖‖",
+   "values": [
+    {
+     "axis": 1,
+     "value": 12.18,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Highly accurate force predictions Frac(|Δ|F|| < 0.01 eV/Å) (%)' column",
+     "score": 0.565556,
+     "radius": 0.609
+    },
+    {
+     "axis": 2,
+     "value": 1.93,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (first value, < 0.01 eV/Å & < 1°) of the 'Joint force magnitude-angle accuracy' column",
+     "score": 0.386,
+     "radius": 0.4474
+    },
+    {
+     "axis": 3,
+     "value": 2.33,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Large-force-error atoms Frac(|Δ|F|| > 1 eV/Å) (%)' column",
+     "score": 0.805833,
+     "radius": 0.82525
+    },
+    {
+     "axis": 4,
+     "value": 0.34,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (MAE) of the 'FE atoms Δ|F| MAE / RMSE (eV/Å)' column",
+     "score": 0.781818,
+     "radius": 0.803636
+    },
+    {
+     "axis": 5,
+     "value": 66.5,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "score": 0.883333,
+     "radius": 0.895
+    },
+    {
+     "axis": 6,
+     "value": 59.5,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "score": 0.7375,
+     "radius": 0.76375
+    },
+    {
+     "axis": 7,
+     "value": 40.9,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "score": 0.7725,
+     "radius": 0.79525
+    },
+    {
+     "axis": 8,
+     "value": 24.3,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Top-1 accuracy (%) ↑' column",
+     "score": 0.915,
+     "radius": 0.9235
+    },
+    {
+     "axis": 9,
+     "value": 0.31,
+     "decimals": 2,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Spearman ρ ↑' column",
+     "score": 0.885714,
+     "radius": 0.897143
+    },
+    {
+     "axis": 10,
+     "value": 37.8,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "score": 0.871429,
+     "radius": 0.884286
+    },
+    {
+     "axis": 11,
+     "value": 2.0,
+     "decimals": 0,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=NequIP_OAM_L].n_nonconverged",
+     "score": 0.714286,
+     "radius": 0.742857
+    },
+    {
+     "axis": 12,
+     "value": 96.0526,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=NequIP_OAM_L].energy_profile_shape_agreement_pct",
+     "score": 0.928229,
+     "radius": 0.935406
+    },
+    {
+     "axis": 13,
+     "value": 0.0493,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=NequIP_OAM_L].barrier_mae_full_eV",
+     "score": 0.9535,
+     "radius": 0.95815
+    },
+    {
+     "axis": 14,
+     "value": 89.4737,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=NequIP_OAM_L].endpoint_ranking_agreement_pct",
+     "score": 0.877193,
+     "radius": 0.889474
+    }
+   ]
+  },
+  {
+   "name": "PET-OMat-XS",
+   "training": "OMat24, PBE†††",
+   "values": [
+    {
+     "axis": 1,
+     "value": 6.48,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Highly accurate force predictions Frac(|Δ|F|| < 0.01 eV/Å) (%)' column",
+     "score": 0.248889,
+     "radius": 0.324
+    },
+    {
+     "axis": 2,
+     "value": 0.11,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (first value, < 0.01 eV/Å & < 1°) of the 'Joint force magnitude-angle accuracy' column",
+     "score": 0.022,
+     "radius": 0.1198
+    },
+    {
+     "axis": 3,
+     "value": 2.14,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Large-force-error atoms Frac(|Δ|F|| > 1 eV/Å) (%)' column",
+     "score": 0.821667,
+     "radius": 0.8395
+    },
+    {
+     "axis": 4,
+     "value": 0.36,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (MAE) of the 'FE atoms Δ|F| MAE / RMSE (eV/Å)' column",
+     "score": 0.763636,
+     "radius": 0.787273
+    },
+    {
+     "axis": 5,
+     "value": 57.1,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "score": 0.57,
+     "radius": 0.613
+    },
+    {
+     "axis": 6,
+     "value": 59.5,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "score": 0.7375,
+     "radius": 0.76375
+    },
+    {
+     "axis": 7,
+     "value": 31.8,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "score": 0.545,
+     "radius": 0.5905
+    },
+    {
+     "axis": 8,
+     "value": 21.6,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Top-1 accuracy (%) ↑' column",
+     "score": 0.78,
+     "radius": 0.802
+    },
+    {
+     "axis": 9,
+     "value": 0.27,
+     "decimals": 2,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Spearman ρ ↑' column",
+     "score": 0.771429,
+     "radius": 0.794286
+    },
+    {
+     "axis": 10,
+     "value": 39.5,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "score": 0.75,
+     "radius": 0.775
+    },
+    {
+     "axis": 11,
+     "value": 6.0,
+     "decimals": 0,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=PET_OMat_XS_v1_0_0].n_nonconverged",
+     "score": 0.142857,
+     "radius": 0.228571
+    },
+    {
+     "axis": 12,
+     "value": 91.8919,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=PET_OMat_XS_v1_0_0].energy_profile_shape_agreement_pct",
+     "score": 0.85258,
+     "radius": 0.867322
+    },
+    {
+     "axis": 13,
+     "value": 0.0704,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=PET_OMat_XS_v1_0_0].barrier_mae_full_eV",
+     "score": 0.848,
+     "radius": 0.8632
+    },
+    {
+     "axis": 14,
+     "value": 75.6757,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=PET_OMat_XS_v1_0_0].endpoint_ranking_agreement_pct",
+     "score": 0.570571,
+     "radius": 0.613514
+    }
+   ]
+  },
+  {
+   "name": "PET-OMat-S",
+   "training": "OMat24, PBE†††",
+   "values": [
+    {
+     "axis": 1,
+     "value": 14.31,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Highly accurate force predictions Frac(|Δ|F|| < 0.01 eV/Å) (%)' column",
+     "score": 0.683889,
+     "radius": 0.7155
+    },
+    {
+     "axis": 2,
+     "value": 1.23,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (first value, < 0.01 eV/Å & < 1°) of the 'Joint force magnitude-angle accuracy' column",
+     "score": 0.246,
+     "radius": 0.3214
+    },
+    {
+     "axis": 3,
+     "value": 2.29,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Large-force-error atoms Frac(|Δ|F|| > 1 eV/Å) (%)' column",
+     "score": 0.809167,
+     "radius": 0.82825
+    },
+    {
+     "axis": 4,
+     "value": 0.72,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (MAE) of the 'FE atoms Δ|F| MAE / RMSE (eV/Å)' column",
+     "score": 0.436364,
+     "radius": 0.492727
+    },
+    {
+     "axis": 5,
+     "value": 60.2,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "score": 0.673333,
+     "radius": 0.706
+    },
+    {
+     "axis": 6,
+     "value": 57.0,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "score": 0.675,
+     "radius": 0.7075
+    },
+    {
+     "axis": 7,
+     "value": 27.3,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "score": 0.4325,
+     "radius": 0.48925
+    },
+    {
+     "axis": 8,
+     "value": 19.7,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Top-1 accuracy (%) ↑' column",
+     "score": 0.685,
+     "radius": 0.7165
+    },
+    {
+     "axis": 9,
+     "value": 0.31,
+     "decimals": 2,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Spearman ρ ↑' column",
+     "score": 0.885714,
+     "radius": 0.897143
+    },
+    {
+     "axis": 10,
+     "value": 38.1,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "score": 0.85,
+     "radius": 0.865
+    },
+    {
+     "axis": 11,
+     "value": 3.0,
+     "decimals": 0,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=PET_OMat_S_v1_0_0].n_nonconverged",
+     "score": 0.571429,
+     "radius": 0.614286
+    },
+    {
+     "axis": 12,
+     "value": 96.6887,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=PET_OMat_S_v1_0_0].energy_profile_shape_agreement_pct",
+     "score": 0.939795,
+     "radius": 0.945815
+    },
+    {
+     "axis": 13,
+     "value": 0.0546,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=PET_OMat_S_v1_0_0].barrier_mae_full_eV",
+     "score": 0.927,
+     "radius": 0.9343
+    },
+    {
+     "axis": 14,
+     "value": 86.0927,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=PET_OMat_S_v1_0_0].endpoint_ranking_agreement_pct",
+     "score": 0.80206,
+     "radius": 0.821854
+    }
+   ]
+  },
+  {
+   "name": "DPA-4.1C-Air",
+   "training": "MPTrj + OMat24 + sAlex‡‡‡",
+   "values": [
+    {
+     "axis": 1,
+     "value": 7.21,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Highly accurate force predictions Frac(|Δ|F|| < 0.01 eV/Å) (%)' column",
+     "score": 0.289444,
+     "radius": 0.3605
+    },
+    {
+     "axis": 2,
+     "value": 1.04,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (first value, < 0.01 eV/Å & < 1°) of the 'Joint force magnitude-angle accuracy' column",
+     "score": 0.208,
+     "radius": 0.2872
+    },
+    {
+     "axis": 3,
+     "value": 4.49,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Large-force-error atoms Frac(|Δ|F|| > 1 eV/Å) (%)' column",
+     "score": 0.625833,
+     "radius": 0.66325
+    },
+    {
+     "axis": 4,
+     "value": 0.6,
+     "decimals": 1,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (MAE) of the 'FE atoms Δ|F| MAE / RMSE (eV/Å)' column",
+     "score": 0.545455,
+     "radius": 0.590909
+    },
+    {
+     "axis": 5,
+     "value": 62.7,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "score": 0.756667,
+     "radius": 0.781
+    },
+    {
+     "axis": 6,
+     "value": 62.8,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "score": 0.82,
+     "radius": 0.838
+    },
+    {
+     "axis": 7,
+     "value": 27.3,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "score": 0.4325,
+     "radius": 0.48925
+    },
+    {
+     "axis": 8,
+     "value": 19.7,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Top-1 accuracy (%) ↑' column",
+     "score": 0.685,
+     "radius": 0.7165
+    },
+    {
+     "axis": 9,
+     "value": 0.23,
+     "decimals": 2,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Spearman ρ ↑' column",
+     "score": 0.657143,
+     "radius": 0.691429
+    },
+    {
+     "axis": 10,
+     "value": 41.2,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "score": 0.628571,
+     "radius": 0.665714
+    },
+    {
+     "axis": 11,
+     "value": 2.0,
+     "decimals": 0,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=DPA_4_1C_Air_OAM].n_nonconverged",
+     "score": 0.714286,
+     "radius": 0.742857
+    },
+    {
+     "axis": 12,
+     "value": 95.3947,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=DPA_4_1C_Air_OAM].energy_profile_shape_agreement_pct",
+     "score": 0.916267,
+     "radius": 0.924641
+    },
+    {
+     "axis": 13,
+     "value": 0.0707,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=DPA_4_1C_Air_OAM].barrier_mae_full_eV",
+     "score": 0.8465,
+     "radius": 0.86185
+    },
+    {
+     "axis": 14,
+     "value": 84.2105,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=DPA_4_1C_Air_OAM].endpoint_ranking_agreement_pct",
+     "score": 0.760233,
+     "radius": 0.78421
+    }
+   ]
+  },
+  {
+   "name": "MACE-MH-1",
+   "training": "OMat24 pretraining → multi-head fine-tuning; omat_pbe head on an OMat24 replay set, PBE/PBE+U§§§",
+   "values": [
+    {
+     "axis": 1,
+     "value": 12.96,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Highly accurate force predictions Frac(|Δ|F|| < 0.01 eV/Å) (%)' column",
+     "score": 0.608889,
+     "radius": 0.648
+    },
+    {
+     "axis": 2,
+     "value": 2.15,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (first value, < 0.01 eV/Å & < 1°) of the 'Joint force magnitude-angle accuracy' column",
+     "score": 0.43,
+     "radius": 0.487
+    },
+    {
+     "axis": 3,
+     "value": 1.52,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val of the 'Large-force-error atoms Frac(|Δ|F|| > 1 eV/Å) (%)' column",
+     "score": 0.873333,
+     "radius": 0.886
+    },
+    {
+     "axis": 4,
+     "value": 0.29,
+     "decimals": 2,
+     "source": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, data-val (MAE) of the 'FE atoms Δ|F| MAE / RMSE (eV/Å)' column",
+     "score": 0.827273,
+     "radius": 0.844545
+    },
+    {
+     "axis": 5,
+     "value": 67.1,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "score": 0.903333,
+     "radius": 0.913
+    },
+    {
+     "axis": 6,
+     "value": 60.3,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "score": 0.7575,
+     "radius": 0.78175
+    },
+    {
+     "axis": 7,
+     "value": 40.9,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "score": 0.7725,
+     "radius": 0.79525
+    },
+    {
+     "axis": 8,
+     "value": 22.3,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Top-1 accuracy (%) ↑' column",
+     "score": 0.815,
+     "radius": 0.8335
+    },
+    {
+     "axis": 9,
+     "value": 0.31,
+     "decimals": 2,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Spearman ρ ↑' column",
+     "score": 0.885714,
+     "radius": 0.897143
+    },
+    {
+     "axis": 10,
+     "value": 37.8,
+     "decimals": 1,
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "score": 0.871429,
+     "radius": 0.884286
+    },
+    {
+     "axis": 11,
+     "value": 0.0,
+     "decimals": 0,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=MACE_MH_1_omat_pbe].n_nonconverged",
+     "score": 1.0,
+     "radius": 1.0
+    },
+    {
+     "axis": 12,
+     "value": 96.1039,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=MACE_MH_1_omat_pbe].energy_profile_shape_agreement_pct",
+     "score": 0.929162,
+     "radius": 0.936246
+    },
+    {
+     "axis": 13,
+     "value": 0.0565,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=MACE_MH_1_omat_pbe].barrier_mae_full_eV",
+     "score": 0.9175,
+     "radius": 0.92575
+    },
+    {
+     "axis": 14,
+     "value": 87.013,
+     "decimals": 4,
+     "source": "data/ion_migration_neb_leaderboard_summary.json, models[fp_key=MACE_MH_1_omat_pbe].endpoint_ranking_agreement_pct",
+     "score": 0.822511,
+     "radius": 0.84026
+    }
+   ]
+  }
+ ]
+}
