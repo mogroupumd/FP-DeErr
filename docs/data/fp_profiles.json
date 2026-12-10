@@ -297,7 +297,7 @@
      "axis": 5,
      "value": 68.3,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement (%) ↑' column",
      "score": 0.943333,
      "radius": 0.949
     },
@@ -305,7 +305,7 @@
      "axis": 6,
      "value": 62.0,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phase hull-minimum agreement (%) ↑' column",
      "score": 0.8,
      "radius": 0.82
     },
@@ -313,7 +313,7 @@
      "axis": 7,
      "value": 40.9,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimum agreement (%) ↑' column",
      "score": 0.7725,
      "radius": 0.79525
     },
@@ -337,7 +337,7 @@
      "axis": 10,
      "value": 38.9,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of ranking errors (%) ↓' column",
      "score": 0.792857,
      "radius": 0.813571
     },
@@ -415,7 +415,7 @@
      "axis": 5,
      "value": 53.4,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement (%) ↑' column",
      "score": 0.446667,
      "radius": 0.502
     },
@@ -423,7 +423,7 @@
      "axis": 6,
      "value": 40.5,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phase hull-minimum agreement (%) ↑' column",
      "score": 0.2625,
      "radius": 0.33625
     },
@@ -431,7 +431,7 @@
      "axis": 7,
      "value": 18.2,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimum agreement (%) ↑' column",
      "score": 0.205,
      "radius": 0.2845
     },
@@ -455,7 +455,7 @@
      "axis": 10,
      "value": 46.8,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of ranking errors (%) ↓' column",
      "score": 0.228571,
      "radius": 0.305714
     },
@@ -533,7 +533,7 @@
      "axis": 5,
      "value": 55.3,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement (%) ↑' column",
      "score": 0.51,
      "radius": 0.559
     },
@@ -541,7 +541,7 @@
      "axis": 6,
      "value": 47.1,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phase hull-minimum agreement (%) ↑' column",
      "score": 0.4275,
      "radius": 0.48475
     },
@@ -549,7 +549,7 @@
      "axis": 7,
      "value": 22.7,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimum agreement (%) ↑' column",
      "score": 0.3175,
      "radius": 0.38575
     },
@@ -573,7 +573,7 @@
      "axis": 10,
      "value": 48.1,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of ranking errors (%) ↓' column",
      "score": 0.135714,
      "radius": 0.222143
     },
@@ -651,7 +651,7 @@
      "axis": 5,
      "value": 62.7,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement (%) ↑' column",
      "score": 0.756667,
      "radius": 0.781
     },
@@ -659,7 +659,7 @@
      "axis": 6,
      "value": 60.3,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phase hull-minimum agreement (%) ↑' column",
      "score": 0.7575,
      "radius": 0.78175
     },
@@ -667,7 +667,7 @@
      "axis": 7,
      "value": 36.4,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimum agreement (%) ↑' column",
      "score": 0.66,
      "radius": 0.694
     },
@@ -691,7 +691,7 @@
      "axis": 10,
      "value": 37.6,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of ranking errors (%) ↓' column",
      "score": 0.885714,
      "radius": 0.897143
     },
@@ -769,7 +769,7 @@
      "axis": 5,
      "value": 50.3,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement (%) ↑' column",
      "score": 0.343333,
      "radius": 0.409
     },
@@ -777,7 +777,7 @@
      "axis": 6,
      "value": 55.4,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phase hull-minimum agreement (%) ↑' column",
      "score": 0.635,
      "radius": 0.6715
     },
@@ -785,7 +785,7 @@
      "axis": 7,
      "value": 22.7,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimum agreement (%) ↑' column",
      "score": 0.3175,
      "radius": 0.38575
     },
@@ -809,7 +809,7 @@
      "axis": 10,
      "value": 45.7,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of ranking errors (%) ↓' column",
      "score": 0.307143,
      "radius": 0.376429
     },
@@ -887,7 +887,7 @@
      "axis": 5,
      "value": 52.8,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement (%) ↑' column",
      "score": 0.426667,
      "radius": 0.484
     },
@@ -895,7 +895,7 @@
      "axis": 6,
      "value": 58.7,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phase hull-minimum agreement (%) ↑' column",
      "score": 0.7175,
      "radius": 0.74575
     },
@@ -903,7 +903,7 @@
      "axis": 7,
      "value": 13.6,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimum agreement (%) ↑' column",
      "score": 0.09,
      "radius": 0.181
     },
@@ -927,7 +927,7 @@
      "axis": 10,
      "value": 43.6,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of ranking errors (%) ↓' column",
      "score": 0.457143,
      "radius": 0.511429
     },
@@ -1005,7 +1005,7 @@
      "axis": 5,
      "value": 49.7,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement (%) ↑' column",
      "score": 0.323333,
      "radius": 0.391
     },
@@ -1013,7 +1013,7 @@
      "axis": 6,
      "value": 59.5,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phase hull-minimum agreement (%) ↑' column",
      "score": 0.7375,
      "radius": 0.76375
     },
@@ -1021,7 +1021,7 @@
      "axis": 7,
      "value": 18.2,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimum agreement (%) ↑' column",
      "score": 0.205,
      "radius": 0.2845
     },
@@ -1045,7 +1045,7 @@
      "axis": 10,
      "value": 39.1,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of ranking errors (%) ↓' column",
      "score": 0.778571,
      "radius": 0.800714
     },
@@ -1123,7 +1123,7 @@
      "axis": 5,
      "value": 59.6,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement (%) ↑' column",
      "score": 0.653333,
      "radius": 0.688
     },
@@ -1131,7 +1131,7 @@
      "axis": 6,
      "value": 58.7,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phase hull-minimum agreement (%) ↑' column",
      "score": 0.7175,
      "radius": 0.74575
     },
@@ -1139,7 +1139,7 @@
      "axis": 7,
      "value": 27.3,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimum agreement (%) ↑' column",
      "score": 0.4325,
      "radius": 0.48925
     },
@@ -1163,7 +1163,7 @@
      "axis": 10,
      "value": 38.5,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of ranking errors (%) ↓' column",
      "score": 0.821429,
      "radius": 0.839286
     },
@@ -1241,7 +1241,7 @@
      "axis": 5,
      "value": 67.7,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement (%) ↑' column",
      "score": 0.923333,
      "radius": 0.931
     },
@@ -1249,7 +1249,7 @@
      "axis": 6,
      "value": 58.7,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phase hull-minimum agreement (%) ↑' column",
      "score": 0.7175,
      "radius": 0.74575
     },
@@ -1257,7 +1257,7 @@
      "axis": 7,
      "value": 40.9,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimum agreement (%) ↑' column",
      "score": 0.7725,
      "radius": 0.79525
     },
@@ -1281,7 +1281,7 @@
      "axis": 10,
      "value": 38.1,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of ranking errors (%) ↓' column",
      "score": 0.85,
      "radius": 0.865
     },
@@ -1359,7 +1359,7 @@
      "axis": 5,
      "value": 64.6,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement (%) ↑' column",
      "score": 0.82,
      "radius": 0.838
     },
@@ -1367,7 +1367,7 @@
      "axis": 6,
      "value": 58.7,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phase hull-minimum agreement (%) ↑' column",
      "score": 0.7175,
      "radius": 0.74575
     },
@@ -1375,7 +1375,7 @@
      "axis": 7,
      "value": 40.9,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimum agreement (%) ↑' column",
      "score": 0.7725,
      "radius": 0.79525
     },
@@ -1399,7 +1399,7 @@
      "axis": 10,
      "value": 40.0,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of ranking errors (%) ↓' column",
      "score": 0.714286,
      "radius": 0.742857
     },
@@ -1477,7 +1477,7 @@
      "axis": 5,
      "value": 64.0,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement (%) ↑' column",
      "score": 0.8,
      "radius": 0.82
     },
@@ -1485,7 +1485,7 @@
      "axis": 6,
      "value": 60.3,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phase hull-minimum agreement (%) ↑' column",
      "score": 0.7575,
      "radius": 0.78175
     },
@@ -1493,7 +1493,7 @@
      "axis": 7,
      "value": 31.8,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimum agreement (%) ↑' column",
      "score": 0.545,
      "radius": 0.5905
     },
@@ -1517,7 +1517,7 @@
      "axis": 10,
      "value": 39.5,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of ranking errors (%) ↓' column",
      "score": 0.75,
      "radius": 0.775
     },
@@ -1595,7 +1595,7 @@
      "axis": 5,
      "value": 59.6,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement (%) ↑' column",
      "score": 0.653333,
      "radius": 0.688
     },
@@ -1603,7 +1603,7 @@
      "axis": 6,
      "value": 59.5,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phase hull-minimum agreement (%) ↑' column",
      "score": 0.7375,
      "radius": 0.76375
     },
@@ -1611,7 +1611,7 @@
      "axis": 7,
      "value": 27.3,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimum agreement (%) ↑' column",
      "score": 0.4325,
      "radius": 0.48925
     },
@@ -1635,7 +1635,7 @@
      "axis": 10,
      "value": 41.0,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of ranking errors (%) ↓' column",
      "score": 0.642857,
      "radius": 0.678571
     },
@@ -1713,7 +1713,7 @@
      "axis": 5,
      "value": 54.7,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement (%) ↑' column",
      "score": 0.49,
      "radius": 0.541
     },
@@ -1721,7 +1721,7 @@
      "axis": 6,
      "value": 58.7,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phase hull-minimum agreement (%) ↑' column",
      "score": 0.7175,
      "radius": 0.74575
     },
@@ -1729,7 +1729,7 @@
      "axis": 7,
      "value": 22.7,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimum agreement (%) ↑' column",
      "score": 0.3175,
      "radius": 0.38575
     },
@@ -1753,7 +1753,7 @@
      "axis": 10,
      "value": 41.4,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of ranking errors (%) ↓' column",
      "score": 0.614286,
      "radius": 0.652857
     },
@@ -1831,7 +1831,7 @@
      "axis": 5,
      "value": 66.5,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement (%) ↑' column",
      "score": 0.883333,
      "radius": 0.895
     },
@@ -1839,7 +1839,7 @@
      "axis": 6,
      "value": 58.7,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phase hull-minimum agreement (%) ↑' column",
      "score": 0.7175,
      "radius": 0.74575
     },
@@ -1847,7 +1847,7 @@
      "axis": 7,
      "value": 40.9,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimum agreement (%) ↑' column",
      "score": 0.7725,
      "radius": 0.79525
     },
@@ -1871,7 +1871,7 @@
      "axis": 10,
      "value": 37.6,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of ranking errors (%) ↓' column",
      "score": 0.885714,
      "radius": 0.897143
     },
@@ -1949,7 +1949,7 @@
      "axis": 5,
      "value": 41.6,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement (%) ↑' column",
      "score": 0.053333,
      "radius": 0.148
     },
@@ -1957,7 +1957,7 @@
      "axis": 6,
      "value": 34.7,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phase hull-minimum agreement (%) ↑' column",
      "score": 0.1175,
      "radius": 0.20575
     },
@@ -1965,7 +1965,7 @@
      "axis": 7,
      "value": 13.6,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimum agreement (%) ↑' column",
      "score": 0.09,
      "radius": 0.181
     },
@@ -1989,7 +1989,7 @@
      "axis": 10,
      "value": 49.7,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of ranking errors (%) ↓' column",
      "score": 0.021429,
      "radius": 0.119286
     },
@@ -2067,7 +2067,7 @@
      "axis": 5,
      "value": 40.4,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement (%) ↑' column",
      "score": 0.013333,
      "radius": 0.112
     },
@@ -2075,7 +2075,7 @@
      "axis": 6,
      "value": 52.1,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phase hull-minimum agreement (%) ↑' column",
      "score": 0.5525,
      "radius": 0.59725
     },
@@ -2083,7 +2083,7 @@
      "axis": 7,
      "value": 18.2,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimum agreement (%) ↑' column",
      "score": 0.205,
      "radius": 0.2845
     },
@@ -2107,7 +2107,7 @@
      "axis": 10,
      "value": 46.6,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of ranking errors (%) ↓' column",
      "score": 0.242857,
      "radius": 0.318571
     },
@@ -2185,7 +2185,7 @@
      "axis": 5,
      "value": 66.5,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement (%) ↑' column",
      "score": 0.883333,
      "radius": 0.895
     },
@@ -2193,7 +2193,7 @@
      "axis": 6,
      "value": 60.3,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phase hull-minimum agreement (%) ↑' column",
      "score": 0.7575,
      "radius": 0.78175
     },
@@ -2201,7 +2201,7 @@
      "axis": 7,
      "value": 45.5,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimum agreement (%) ↑' column",
      "score": 0.8875,
      "radius": 0.89875
     },
@@ -2225,7 +2225,7 @@
      "axis": 10,
      "value": 38.4,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of ranking errors (%) ↓' column",
      "score": 0.828571,
      "radius": 0.845714
     },
@@ -2303,7 +2303,7 @@
      "axis": 5,
      "value": 67.1,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement (%) ↑' column",
      "score": 0.903333,
      "radius": 0.913
     },
@@ -2311,7 +2311,7 @@
      "axis": 6,
      "value": 56.2,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phase hull-minimum agreement (%) ↑' column",
      "score": 0.655,
      "radius": 0.6895
     },
@@ -2319,7 +2319,7 @@
      "axis": 7,
      "value": 40.9,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimum agreement (%) ↑' column",
      "score": 0.7725,
      "radius": 0.79525
     },
@@ -2343,7 +2343,7 @@
      "axis": 10,
      "value": 37.9,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of ranking errors (%) ↓' column",
      "score": 0.864286,
      "radius": 0.877857
     },
@@ -2421,7 +2421,7 @@
      "axis": 5,
      "value": 64.6,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement (%) ↑' column",
      "score": 0.82,
      "radius": 0.838
     },
@@ -2429,7 +2429,7 @@
      "axis": 6,
      "value": 62.8,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phase hull-minimum agreement (%) ↑' column",
      "score": 0.82,
      "radius": 0.838
     },
@@ -2437,7 +2437,7 @@
      "axis": 7,
      "value": 45.5,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimum agreement (%) ↑' column",
      "score": 0.8875,
      "radius": 0.89875
     },
@@ -2461,7 +2461,7 @@
      "axis": 10,
      "value": 37.4,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of ranking errors (%) ↓' column",
      "score": 0.9,
      "radius": 0.91
     },
@@ -2539,7 +2539,7 @@
      "axis": 5,
      "value": 65.2,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement (%) ↑' column",
      "score": 0.84,
      "radius": 0.856
     },
@@ -2547,7 +2547,7 @@
      "axis": 6,
      "value": 62.8,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phase hull-minimum agreement (%) ↑' column",
      "score": 0.82,
      "radius": 0.838
     },
@@ -2555,7 +2555,7 @@
      "axis": 7,
      "value": 22.7,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimum agreement (%) ↑' column",
      "score": 0.3175,
      "radius": 0.38575
     },
@@ -2579,7 +2579,7 @@
      "axis": 10,
      "value": 41.5,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of ranking errors (%) ↓' column",
      "score": 0.607143,
      "radius": 0.646429
     },
@@ -2657,7 +2657,7 @@
      "axis": 5,
      "value": 67.7,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement (%) ↑' column",
      "score": 0.923333,
      "radius": 0.931
     },
@@ -2665,7 +2665,7 @@
      "axis": 6,
      "value": 58.7,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phase hull-minimum agreement (%) ↑' column",
      "score": 0.7175,
      "radius": 0.74575
     },
@@ -2673,7 +2673,7 @@
      "axis": 7,
      "value": 40.9,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimum agreement (%) ↑' column",
      "score": 0.7725,
      "radius": 0.79525
     },
@@ -2697,7 +2697,7 @@
      "axis": 10,
      "value": 37.9,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of ranking errors (%) ↓' column",
      "score": 0.864286,
      "radius": 0.877857
     },
@@ -2775,7 +2775,7 @@
      "axis": 5,
      "value": 68.3,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement (%) ↑' column",
      "score": 0.943333,
      "radius": 0.949
     },
@@ -2783,7 +2783,7 @@
      "axis": 6,
      "value": 58.7,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phase hull-minimum agreement (%) ↑' column",
      "score": 0.7175,
      "radius": 0.74575
     },
@@ -2791,7 +2791,7 @@
      "axis": 7,
      "value": 40.9,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimum agreement (%) ↑' column",
      "score": 0.7725,
      "radius": 0.79525
     },
@@ -2815,7 +2815,7 @@
      "axis": 10,
      "value": 38.3,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of ranking errors (%) ↓' column",
      "score": 0.835714,
      "radius": 0.852143
     },
@@ -2893,7 +2893,7 @@
      "axis": 5,
      "value": 67.1,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement (%) ↑' column",
      "score": 0.903333,
      "radius": 0.913
     },
@@ -2901,7 +2901,7 @@
      "axis": 6,
      "value": 58.7,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phase hull-minimum agreement (%) ↑' column",
      "score": 0.7175,
      "radius": 0.74575
     },
@@ -2909,7 +2909,7 @@
      "axis": 7,
      "value": 40.9,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimum agreement (%) ↑' column",
      "score": 0.7725,
      "radius": 0.79525
     },
@@ -2933,7 +2933,7 @@
      "axis": 10,
      "value": 38.0,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of ranking errors (%) ↓' column",
      "score": 0.857143,
      "radius": 0.871429
     },
@@ -3011,7 +3011,7 @@
      "axis": 5,
      "value": 68.3,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement (%) ↑' column",
      "score": 0.943333,
      "radius": 0.949
     },
@@ -3019,7 +3019,7 @@
      "axis": 6,
      "value": 58.7,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phase hull-minimum agreement (%) ↑' column",
      "score": 0.7175,
      "radius": 0.74575
     },
@@ -3027,7 +3027,7 @@
      "axis": 7,
      "value": 40.9,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimum agreement (%) ↑' column",
      "score": 0.7725,
      "radius": 0.79525
     },
@@ -3051,7 +3051,7 @@
      "axis": 10,
      "value": 37.9,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of ranking errors (%) ↓' column",
      "score": 0.864286,
      "radius": 0.877857
     },
@@ -3129,7 +3129,7 @@
      "axis": 5,
      "value": 59.0,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement (%) ↑' column",
      "score": 0.633333,
      "radius": 0.67
     },
@@ -3137,7 +3137,7 @@
      "axis": 6,
      "value": 54.5,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phase hull-minimum agreement (%) ↑' column",
      "score": 0.6125,
      "radius": 0.65125
     },
@@ -3145,7 +3145,7 @@
      "axis": 7,
      "value": 27.3,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimum agreement (%) ↑' column",
      "score": 0.4325,
      "radius": 0.48925
     },
@@ -3169,7 +3169,7 @@
      "axis": 10,
      "value": 38.5,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of ranking errors (%) ↓' column",
      "score": 0.821429,
      "radius": 0.839286
     },
@@ -3247,7 +3247,7 @@
      "axis": 5,
      "value": 60.9,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement (%) ↑' column",
      "score": 0.696667,
      "radius": 0.727
     },
@@ -3255,7 +3255,7 @@
      "axis": 6,
      "value": 65.3,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phase hull-minimum agreement (%) ↑' column",
      "score": 0.8825,
      "radius": 0.89425
     },
@@ -3263,7 +3263,7 @@
      "axis": 7,
      "value": 31.8,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimum agreement (%) ↑' column",
      "score": 0.545,
      "radius": 0.5905
     },
@@ -3287,7 +3287,7 @@
      "axis": 10,
      "value": 43.8,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of ranking errors (%) ↓' column",
      "score": 0.442857,
      "radius": 0.498571
     },
@@ -3365,7 +3365,7 @@
      "axis": 5,
      "value": 60.2,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement (%) ↑' column",
      "score": 0.673333,
      "radius": 0.706
     },
@@ -3373,7 +3373,7 @@
      "axis": 6,
      "value": 57.0,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phase hull-minimum agreement (%) ↑' column",
      "score": 0.675,
      "radius": 0.7075
     },
@@ -3381,7 +3381,7 @@
      "axis": 7,
      "value": 36.4,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimum agreement (%) ↑' column",
      "score": 0.66,
      "radius": 0.694
     },
@@ -3405,7 +3405,7 @@
      "axis": 10,
      "value": 39.2,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of ranking errors (%) ↓' column",
      "score": 0.771429,
      "radius": 0.794286
     },
@@ -3483,7 +3483,7 @@
      "axis": 5,
      "value": 66.5,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement (%) ↑' column",
      "score": 0.883333,
      "radius": 0.895
     },
@@ -3491,7 +3491,7 @@
      "axis": 6,
      "value": 59.5,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phase hull-minimum agreement (%) ↑' column",
      "score": 0.7375,
      "radius": 0.76375
     },
@@ -3499,7 +3499,7 @@
      "axis": 7,
      "value": 40.9,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimum agreement (%) ↑' column",
      "score": 0.7725,
      "radius": 0.79525
     },
@@ -3523,7 +3523,7 @@
      "axis": 10,
      "value": 37.8,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of ranking errors (%) ↓' column",
      "score": 0.871429,
      "radius": 0.884286
     },
@@ -3601,7 +3601,7 @@
      "axis": 5,
      "value": 57.1,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement (%) ↑' column",
      "score": 0.57,
      "radius": 0.613
     },
@@ -3609,7 +3609,7 @@
      "axis": 6,
      "value": 59.5,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phase hull-minimum agreement (%) ↑' column",
      "score": 0.7375,
      "radius": 0.76375
     },
@@ -3617,7 +3617,7 @@
      "axis": 7,
      "value": 31.8,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimum agreement (%) ↑' column",
      "score": 0.545,
      "radius": 0.5905
     },
@@ -3641,7 +3641,7 @@
      "axis": 10,
      "value": 39.5,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of ranking errors (%) ↓' column",
      "score": 0.75,
      "radius": 0.775
     },
@@ -3719,7 +3719,7 @@
      "axis": 5,
      "value": 60.2,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement (%) ↑' column",
      "score": 0.673333,
      "radius": 0.706
     },
@@ -3727,7 +3727,7 @@
      "axis": 6,
      "value": 57.0,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phase hull-minimum agreement (%) ↑' column",
      "score": 0.675,
      "radius": 0.7075
     },
@@ -3735,7 +3735,7 @@
      "axis": 7,
      "value": 27.3,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimum agreement (%) ↑' column",
      "score": 0.4325,
      "radius": 0.48925
     },
@@ -3759,7 +3759,7 @@
      "axis": 10,
      "value": 38.1,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of ranking errors (%) ↓' column",
      "score": 0.85,
      "radius": 0.865
     },
@@ -3837,7 +3837,7 @@
      "axis": 5,
      "value": 62.7,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement (%) ↑' column",
      "score": 0.756667,
      "radius": 0.781
     },
@@ -3845,7 +3845,7 @@
      "axis": 6,
      "value": 62.8,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phase hull-minimum agreement (%) ↑' column",
      "score": 0.82,
      "radius": 0.838
     },
@@ -3853,7 +3853,7 @@
      "axis": 7,
      "value": 27.3,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimum agreement (%) ↑' column",
      "score": 0.4325,
      "radius": 0.48925
     },
@@ -3877,7 +3877,7 @@
      "axis": 10,
      "value": 41.2,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of ranking errors (%) ↓' column",
      "score": 0.628571,
      "radius": 0.665714
     },
@@ -3955,7 +3955,7 @@
      "axis": 5,
      "value": 67.1,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Ground-state agreement (%) ↑' column",
      "score": 0.903333,
      "radius": 0.913
     },
@@ -3963,7 +3963,7 @@
      "axis": 6,
      "value": 60.3,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phasehull-minimumagreement (%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Within-phase hull-minimum agreement (%) ↑' column",
      "score": 0.7575,
      "radius": 0.78175
     },
@@ -3971,7 +3971,7 @@
      "axis": 7,
      "value": 40.9,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimumagreement(%) ↑' column",
+     "source": "phase-stability-ordering.html #tab-hull, 'Full FP relaxation' table, 'Hull-minimum agreement (%) ↑' column",
      "score": 0.7725,
      "radius": 0.79525
     },
@@ -3995,7 +3995,7 @@
      "axis": 10,
      "value": 37.8,
      "decimals": 1,
-     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of rankingerrors(%) ↓' column",
+     "source": "phase-stability-ordering.html #tab-ordering, 'Full FP relaxation' table, 'Rate of ranking errors (%) ↓' column",
      "score": 0.871429,
      "radius": 0.884286
     },

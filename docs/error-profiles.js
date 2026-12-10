@@ -15,7 +15,7 @@
   var FP_COLOR = '#58a6ff', MED_COLOR = '#8b949e', GRID = '#30363d', INNER = '#484f58';
   var OVERLAY = ['#FF7B72', '#D2A8FF', '#39C5CF', '#E6EDF3'];
   var MAX_OVERLAY = 4, R0 = 0.1;
-  var D, AX, N, FPS, BY;
+  var D, AX, N, FPS, BY, BESTV = [];
   var picked = [];
 
   function el(tag, attrs, parent) {
@@ -357,7 +357,9 @@
       r.appendChild(h('td', { class: 'fp-name' }, f.name));
       AX.forEach(function (ax, i) {
         var v = BY[f.name][i], s = v.value.toFixed(pubDecimals(ax, v));
-        r.appendChild(h('td', { 'data-val': v.value, title: v.source }, s));
+        var td = h('td', { 'data-val': v.value, title: v.source }, s);
+        if (v.value === BESTV[i]) td.classList.add('best');
+        r.appendChild(td);
       });
       r.appendChild(h('td', {}, f.training));
       t.appendChild(r);
@@ -369,7 +371,9 @@
       var r = h('tr');
       r.appendChild(h('td', {}, String(ax.axis)));
       r.appendChild(h('td', {}, ax.metric));
-      r.appendChild(h('td', {}, TASK[ax.task].label));
+      var app = h('td', {}, TASK[ax.task].label);
+      app.style.color = TASK[ax.task].color;   // same colour as the application's section on the key
+      r.appendChild(app);
       r.appendChild(h('td', {}, FPS[0].values[i].source.replace(/models\[fp_key=[^\]]*\]/, 'models[*]')));
       r.appendChild(h('td', {}, rangeText(ax) + (NOTE[ax.axis] ? '. ' + NOTE[ax.axis] : '')));
       src.appendChild(r);
@@ -400,6 +404,12 @@
     fetch('data/fp_profiles.json').then(function (r) { return r.json(); }).then(function (d) {
       D = d; AX = d.axes; N = AX.length; FPS = d.fps; BY = {};
       FPS.forEach(function (f) { BY[f.name] = f.values; });
+      // best in column, as on the leaderboards: the maximum (or the minimum for lower-is-better metrics)
+      // over all 32 FPs, so filtering never moves the mark
+      BESTV = AX.map(function (ax, i) {
+        var vals = FPS.map(function (f) { return f.values[i].value; });
+        return ax.lower_is_better ? Math.min.apply(null, vals) : Math.max.apply(null, vals);
+      });
       buildKey(); buildCards(); buildOverlay(); buildTables(); followFilter();
     }).catch(function (e) {
       var g = document.getElementById('ep-grid');

@@ -131,6 +131,7 @@
     table.dt th .th-stat { font-weight: 600; }
     table.dt th .th-unit { font-weight: 500; }
     table.dt th.no-sort { cursor: default; }
+    table.dt td.best { color: var(--accent2) !important; font-weight: 700; }
     table.dt th:hover:not(.no-sort) { color: var(--accent); }
     table.dt th.sorted-asc, table.dt th.sorted-desc { color: var(--accent); }
     table.dt th.sorted-asc::after { content: " \25B2"; }
@@ -481,7 +482,7 @@
 <section id="data">
   <h2>Data table</h2>
   <p>The 14 values of each FP as published on the three leaderboards. The search bar above limits this table
-  and the cards to the FPs you select.</p>
+  and the cards to the FPs you select. <span style="color:var(--accent2);font-weight:700">Green = best in column</span>, as on the leaderboards.</p>
   <div class="table-scroll"><table class="dt ep-data" id="ep-data"><tr><th>FP</th></tr></table></div>
 </section>
 
