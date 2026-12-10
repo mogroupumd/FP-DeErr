@@ -1,0 +1,125 @@
+/* FP-DeErr site-wide additions, loaded after each page's own <style>:
+   (1) the light/dark switch and the light palette, (2) phone-size layout rules shared by every page.
+   Dark is the default; a small script in each page's <head> sets <html data-theme="light"> before the page draws
+   when the visitor chose light (localStorage key "fpdeerr-theme"). Appearance only: no data or wording changes. */
+
+/* ------------------------------------------------------------------ 1. theme */
+:root { color-scheme: dark; }
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #f6f8fa;
+  --surface2: #eaeef2;
+  --border: #d0d7de;
+  --accent: #0757b8;
+  --accent2: #116329;
+  --accent3: #a8321c;
+  --accent4: #8a5a00;
+  --text: #24292f;
+  --muted: #57606a;
+  --heading: #1f2328;
+  --code-bg: #eff2f5;
+  /* home page application colours */
+  --c-force: #285f9f;
+  --c-phase: #855700;
+  --c-ion: #0e6b4b;
+  /* Error Profiles radar colours (dark values are set in error-profiles.html) */
+  --ep-force: #285f9f;
+  --ep-phase: #855700;
+  --ep-order: #8a4f1d;
+  --ep-neb: #0e6b4b;
+  --ep-fp: #0757b8;
+  --ep-med: #6e7781;
+  --ep-grid: #d0d7de;
+  --ep-inner: #8c959f;
+  --ep-ov1: #cf222e;
+  --ep-ov2: #8250df;
+  --ep-ov3: #0a7f8a;
+  --ep-ov4: #1f2328;
+  --ep-halo: #f6f8fa;
+  --ep-dot: #ffffff;
+}
+
+/* the switch, placed at the right end of the header on every page */
+nav .nav-links { margin-left: auto; }
+.theme-toggle {
+  flex: none; margin-left: 1.1rem; width: 34px; height: 34px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  background: var(--surface2); border: 1px solid var(--border); color: var(--heading); padding: 0;
+}
+.theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-toggle svg { width: 17px; height: 17px; display: block; }
+.theme-toggle .ic-sun { display: none; }
+html[data-theme="light"] .theme-toggle .ic-sun { display: block; }
+html[data-theme="light"] .theme-toggle .ic-moon { display: none; }
+
+/* light theme: hard-coded colours in the pages' own CSS. Light colours are chosen for >= 4.5:1 contrast on the
+   page, card and tinted-badge backgrounds (WCAG AA for body text). */
+html[data-theme="light"] .btn-primary,
+html[data-theme="light"] .btn-green,
+html[data-theme="light"] #fpf-list .fpf-show { color: #ffffff; }
+html[data-theme="light"] code { color: #0550ae; }
+html[data-theme="light"] .tag-pretraining { color: #0550ae; background: rgba(9,105,218,0.10); }
+html[data-theme="light"] .tag-training { background: rgba(26,127,55,0.12); }
+html[data-theme="light"] .tag-ood { background: rgba(196,67,43,0.12); }
+html[data-theme="light"] .tag-finetuned { background: rgba(138,90,0,0.12); }
+html[data-theme="light"] .table-scroll::-webkit-scrollbar-thumb:active { background: #0757b8; }
+/* table edge fades: the pages fade into the dark page/card colour; fade into white instead */
+html[data-theme="light"] .scroll-shell::after { background: linear-gradient(to right, rgba(255,255,255,0), rgba(255,255,255,0.95)); }
+html[data-theme="light"] .scroll-shell::before { background: linear-gradient(to left, rgba(255,255,255,0), rgba(255,255,255,0.95)); }
+html[data-theme="light"] details .scroll-shell::after { background: linear-gradient(to right, rgba(246,248,250,0), rgba(246,248,250,0.95)); }
+html[data-theme="light"] details .scroll-shell::before { background: linear-gradient(to left, rgba(246,248,250,0), rgba(246,248,250,0.95)); }
+/* softer shadows on white */
+html[data-theme="light"] .scroll-btn { box-shadow: 0 2px 8px rgba(31,35,40,0.15); }
+/* the round logo marks have an off-white disc: give them an edge on white */
+html[data-theme="light"] .logo-mark,
+html[data-theme="light"] .page-mark,
+html[data-theme="light"] .banner-mark { border-radius: 50%; box-shadow: 0 0 0 1px var(--border); }
+
+/* home page illustrations: the DFT reference is drawn in near-white, redraw it in ink */
+html[data-theme="light"] .card-art [stroke="#eef1f4"] { stroke: #1f2328; }
+html[data-theme="light"] .card-art [fill="#eef1f4"] { fill: #1f2328; }
+html[data-theme="light"] .card-art [stroke="#c9d1da"] { stroke: #57606a; }
+html[data-theme="light"] .card-art [fill="#c9d1da"] { fill: #57606a; }
+html[data-theme="light"] .card-art [stroke="#56636f"] { stroke: #8c959f; }
+html[data-theme="light"] .card-art [stroke="#6fa3e0"] { stroke: var(--c-force); }
+html[data-theme="light"] .card-art [fill="#6fa3e0"] { fill: var(--c-force); }
+html[data-theme="light"] .card-art [stroke="#e0b350"] { stroke: var(--c-phase); }
+html[data-theme="light"] .card-art [stroke="#5cc19d"] { stroke: var(--c-ion); }
+html[data-theme="light"] .key-line [stroke="#eef1f4"] { stroke: #1f2328; }
+html[data-theme="light"] .key-line [stroke="#8b949e"] { stroke: #57606a; }
+html[data-theme="light"] .card-art:hover, html[data-theme="light"] .card-art:focus-visible { background: rgba(31,35,40,0.04); }
+
+/* Error Profiles: the pressed "overlay" button takes the dark overlay colour in light mode, so its text turns white */
+html[data-theme="light"] .ep-card .ep-add[aria-pressed="true"] { color: #ffffff; }
+html[data-theme="light"] #ep-tip { box-shadow: 0 4px 14px rgba(31,35,40,0.18); }
+
+/* sideways-scrolling strips (nav links on phones, tab rows): site-theme.js marks the edge that has more to show.
+   One set of 10 px fades for both (the classes are only set while the strip actually overflows). */
+nav .nav-links.sx-r:not(.sx-l), .tab-bar.sx-r:not(.sx-l) {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 10px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 10px), transparent); }
+nav .nav-links.sx-l:not(.sx-r), .tab-bar.sx-l:not(.sx-r) {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 10px);
+  mask-image: linear-gradient(to right, transparent, #000 10px); }
+nav .nav-links.sx-l.sx-r, .tab-bar.sx-l.sx-r {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 10px, #000 calc(100% - 10px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 10px, #000 calc(100% - 10px), transparent); }
+
+/* ------------------------------------------------------------------ 2. phone and small-tablet layout (the file's only media query)
+   Compact header from fpd-gpt's tested correction: the full "Phase Stability & Ordering" label fits at 393/402 px and the
+   links no longer wrap in the 56 px header between 761 and 960 px. The nav links scroll inside the bar; logo and switch stay put. */
+@media (max-width: 960px) {
+  nav { padding: 0 .7rem; gap: .55rem; }
+  nav .logo { margin-left: 0; flex: none; white-space: nowrap; }
+  nav .nav-links { flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  nav .nav-links::-webkit-scrollbar { display: none; }
+  nav .nav-links a { white-space: nowrap; flex: none; margin-left: 1rem; }
+  .theme-toggle { margin-left: 0.2rem; }
+  /* long code strings and URLs wrap instead of widening the page */
+  p code, li code, td code, .lb-intro code { overflow-wrap: anywhere; word-break: break-word; }
+  pre { max-width: 100%; overflow-x: auto; }
+  /* the sticky FP column of the leaderboards: capped at 210 px, names wrap */
+  table.leaderboard td.fp-name, table.leaderboard th:first-child { min-width: 0; max-width: 210px; white-space: normal; }
+}

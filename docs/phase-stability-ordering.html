@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+<script>/* apply the saved light/dark theme before the page draws */try{if(localStorage.getItem("fpdeerr-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FP-DeErr: Phase Stability and Elemental Ordering</title>
   <meta name="description" content="FP-DeErr application-oriented error decomposition for foundation potentials in phase stability and elemental ordering, including average energy error, ground-state agreement, hull-minimum agreement, and energy rankings of elemental orderings." />
@@ -394,6 +395,7 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="site-theme.css?v=20261211b" />
 </head>
 <body>
 
@@ -408,6 +410,7 @@
     <a href="contribute.html">Contribute</a>
     <a href="https://github.com/mogroupumd/FP-DeErr">GitHub</a>
   </div>
+  <button class="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme"><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
 </nav>
 
 <div class="hero">
@@ -1307,5 +1310,6 @@ jupyter lab analysis/convexhull_ordering_analysis_all_models.ipynb</code></pre>
     follow();
   })();
 </script>
+<script src="site-theme.js?v=20261211" defer></script>
 </body>
 </html>

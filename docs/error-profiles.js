@@ -7,20 +7,26 @@
 
   var NS = 'http://www.w3.org/2000/svg';
   var TASK = {
-    'Force': { color: '#6CA6E8', label: 'Force prediction' },
-    'Phase stability': { color: '#D9A93E', label: 'Phase stability' },
-    'Elemental ordering': { color: '#B57A45', label: 'Elemental ordering' },
-    'NEB': { color: '#45C08F', label: 'Ion migration (NEB)' }
+    // colours are CSS variables (dark values in error-profiles.html, light values in site-theme.css),
+    // so the radars follow the light/dark switch without being redrawn
+    'Force': { color: 'var(--ep-force)', label: 'Force prediction' },
+    'Phase stability': { color: 'var(--ep-phase)', label: 'Phase stability' },
+    'Elemental ordering': { color: 'var(--ep-order)', label: 'Elemental ordering' },
+    'NEB': { color: 'var(--ep-neb)', label: 'Ion migration (NEB)' }
   };
-  var FP_COLOR = '#58a6ff', MED_COLOR = '#8b949e', GRID = '#30363d', INNER = '#484f58';
-  var OVERLAY = ['#FF7B72', '#D2A8FF', '#39C5CF', '#E6EDF3'];
+  var FP_COLOR = 'var(--ep-fp)', MED_COLOR = 'var(--ep-med)', GRID = 'var(--ep-grid)', INNER = 'var(--ep-inner)';
+  var OVERLAY = ['var(--ep-ov1)', 'var(--ep-ov2)', 'var(--ep-ov3)', 'var(--ep-ov4)'];
   var MAX_OVERLAY = 4, R0 = 0.1;
   var D, AX, N, FPS, BY, BESTV = [];
   var picked = [];
 
   function el(tag, attrs, parent) {
     var e = document.createElementNS(NS, tag);
-    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    for (var k in attrs) {
+      // SVG presentation attributes cannot hold var(); colours given as CSS variables go into the style instead
+      if ((k === 'fill' || k === 'stroke') && String(attrs[k]).indexOf('var(') === 0) e.style.setProperty(k, attrs[k]);
+      else e.setAttribute(k, attrs[k]);
+    }
     if (parent) parent.appendChild(e);
     return e;
   }
@@ -129,7 +135,7 @@
     el('polygon', { points: p.join(' '), fill: color, 'fill-opacity': o.fill, stroke: color, 'stroke-width': o.line, 'stroke-linejoin': 'round' }, g);
     for (i = 0; i < N; i++) {
       var q = pt(c, R, i, vals[i].radius);
-      el('circle', { cx: q[0], cy: q[1], r: o.dot, fill: color, stroke: '#0d1117', 'stroke-width': o.dot * 0.35 }, g);
+      el('circle', { cx: q[0], cy: q[1], r: o.dot, fill: color, stroke: 'var(--ep-dot)', 'stroke-width': o.dot * 0.35 }, g);
       var hit = el('circle', { cx: q[0], cy: q[1], r: o.hit, fill: 'transparent', class: 'ep-pt' }, g);
       (function (ax, v) {
         hit.addEventListener('mousemove', function (e) { showTip(e, tipHtml(fp, ax, v)); });
@@ -169,7 +175,7 @@
   function labelledKey(svg) {
     var c = [500, 330], R = 190, arcW = 8;
     frame(svg, c, R, { grid: 1, arc: arcW, numbers: 0, med: 1.7, dash: '6 4' });
-    taskNames(svg, c, R, 14, '#161b22');
+    taskNames(svg, c, R, 14, 'var(--ep-halo)');
     var ringOut = 1.10 * R + arcW / 2 + RING_CLEAR;
     var sides = { L: [], R: [] };
     AX.forEach(function (ax, i) {
@@ -211,7 +217,7 @@
     labelledKey(document.getElementById('ep-key-svg'));
     var sm = document.getElementById('ep-key-svg-sm');
     frame(sm, [210, 210], 150, { grid: 1, arc: 7, numbers: 15, med: 1.6, dash: '6 4' });
-    taskNames(sm, [210, 210], 150, 13, '#161b22');
+    taskNames(sm, [210, 210], 150, 13, 'var(--ep-halo)');
     // legend
     var lg = document.getElementById('ep-legend');
     function sample(kind) {
