@@ -324,6 +324,7 @@
       picked.forEach(function (name) { r.appendChild(h('td', {}, valueText(ax, BY[name][i]))); });
       t.appendChild(r);
     });
+    if (typeof fpbUpdateShells === 'function') fpbUpdateShells();
     try {
       var u = new URL(location.href);
       if (picked.length) u.searchParams.set('overlay', picked.join(',')); else u.searchParams.delete('overlay');
@@ -350,7 +351,7 @@
       th.style.color = TASK[ax.task].color;
       tr.appendChild(th);
     });
-    tr.appendChild(h('th', {}, 'Training data'));
+    tr.appendChild(h('th', { class: 'ver-col' }, 'Version (training)'));
     t.appendChild(tr);
     FPS.forEach(function (f) {
       var r = h('tr');
@@ -361,7 +362,11 @@
         if (v.value === BESTV[i]) td.classList.add('best');
         r.appendChild(td);
       });
-      r.appendChild(h('td', {}, f.training));
+      var vt = h('td', { class: 'training-col' });   // as on the leaderboards: checkpoint, then (training data)
+      vt.appendChild(h('span', { class: 'ver' }, f.version));
+      vt.appendChild(document.createTextNode(' '));
+      vt.appendChild(h('span', { class: 'trn' }, f.version_training));
+      r.appendChild(vt);
       t.appendChild(r);
     });
     var src = document.getElementById('ep-src'), hr = h('tr');
@@ -379,6 +384,75 @@
       src.appendChild(r);
     });
   }
+
+  // ---------------------------------------------------------------- horizontal-scroll affordance
+  // "← More metrics →" hint, round scroll buttons and edge fades, copied from force-error.html
+  // (only the first-header lookup differs: these tables have no <thead>). The CSS is already on the page.
+  function fpbShells() {
+    document.querySelectorAll('.table-scroll').forEach(sc => {
+      if (sc.parentElement && sc.parentElement.classList.contains('scroll-shell')) return;
+      const shell = document.createElement('div');
+      shell.className = 'scroll-shell';
+      sc.parentNode.insertBefore(shell, sc);
+      const hint = document.createElement('div');
+      hint.className = 'scroll-hint';
+      hint.innerHTML = '<span class="ar ar-l" aria-hidden="true">&#8592;</span>'
+                     + '<span>More metrics</span>'
+                     + '<span class="ar ar-r" aria-hidden="true">&#8594;</span>';
+      shell.appendChild(hint);
+      shell.appendChild(sc);
+      ['prev', 'next'].forEach(dir => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'scroll-nudge ' + dir;
+        b.setAttribute('aria-label', dir === 'prev' ? 'Scroll table left' : 'Scroll table right');
+        b.innerHTML = dir === 'prev' ? '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>' : '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>';
+        b.addEventListener('click', () => sc.scrollBy(
+          { left: (dir === 'prev' ? -1 : 1) * sc.clientWidth * 0.6, behavior: 'smooth' }));
+        shell.appendChild(b);
+      });
+      sc.addEventListener('scroll', () => fpbUpdateShell(shell), { passive: true });
+    });
+  }
+  function fpbUpdateShell(shell) {
+    const sc = shell.querySelector('.table-scroll');
+    if (!sc) return;
+    const room = sc.scrollWidth - sc.clientWidth;
+    const canLeft = sc.scrollLeft > 4;
+    const canRight = sc.scrollLeft < room - 4;
+    // A sliver of overflow is not worth a control: below this the table counts as
+    // fitting, which also keeps the +/-4px direction tolerance from ever hiding both
+    // arrows at once (that needs room <= 8).
+    shell.classList.toggle('has-overflow', room > 12);
+    shell.classList.toggle('at-end', !canRight);
+    shell.classList.toggle('at-start', !canLeft);
+    const prev = shell.querySelector('.scroll-nudge.prev');
+    const next = shell.querySelector('.scroll-nudge.next');
+    if (prev) { prev.classList.toggle('lit', canLeft); prev.disabled = !canLeft; }
+    if (next) { next.classList.toggle('lit', canRight); next.disabled = !canRight; }
+    const hintL = shell.querySelector('.scroll-hint .ar-l');
+    const hintR = shell.querySelector('.scroll-hint .ar-r');
+    if (hintL) hintL.classList.toggle('lit', canLeft);
+    if (hintR) hintR.classList.toggle('lit', canRight);
+    // Everything is measured against the <table> box itself, so the scroller's own
+    // padding, the horizontal scrollbar below it, and anything outside the shell
+    // (section header, dataset description, notes) are all excluded. The buttons are
+    // centred on the table's midpoint and pulled back by half their own height.
+    const tbl = sc.querySelector('table');
+    if (!tbl) return;
+    const top = tbl.offsetTop, h = tbl.offsetHeight;
+    shell.style.setProperty('--fade-top', top + 'px');
+    shell.style.setProperty('--fade-bottom', (shell.offsetHeight - (top + h)) + 'px');
+    // The pinned identifier column is not part of the scrollable metric area, so the
+    // left control and the left fade start where that column ends.
+    const firstTh = tbl.querySelector('th');
+    shell.style.setProperty('--sticky-w',
+      (firstTh ? Math.round(firstTh.getBoundingClientRect().width) : 0) + 'px');
+    shell.querySelectorAll('.scroll-nudge').forEach(b => { b.style.top = (top + h / 2) + 'px'; });
+  }
+  function fpbUpdateShells() { document.querySelectorAll('.scroll-shell').forEach(fpbUpdateShell); }
+  window.addEventListener('resize', fpbUpdateShells);
+  window.fpbUpdateShells = fpbUpdateShells;   // fp-filter.js calls this after hiding rows, as on the leaderboards
 
   // ---------------------------------------------------------------- follow the FP filter (fp-filter.js hides data-table rows)
   function followFilter() {
@@ -411,6 +485,7 @@
         return ax.lower_is_better ? Math.min.apply(null, vals) : Math.max.apply(null, vals);
       });
       buildKey(); buildCards(); buildOverlay(); buildTables(); followFilter();
+      fpbShells(); fpbUpdateShells();
     }).catch(function (e) {
       var g = document.getElementById('ep-grid');
       g.textContent = 'The profile data could not be loaded (' + e.message + ').';

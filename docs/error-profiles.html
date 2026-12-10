@@ -132,6 +132,14 @@
     table.dt th .th-unit { font-weight: 500; }
     table.dt th.no-sort { cursor: default; }
     table.dt td.best { color: var(--accent2) !important; font-weight: 700; }
+    table.dt th.ver-col, table.dt td.training-col { min-width: 150px; max-width: 200px; white-space: normal; }
+    table.dt td.training-col { text-align: left; color: var(--muted); font-family: inherit; font-size: 0.78rem; }
+    table.dt td.training-col { line-height: 1.45; }
+    /* phones: cap the overlay's pinned Metric column so the table, its fades and the left scroll button stay on-screen */
+    @media (max-width: 760px) { #ep-vals th:first-child, #ep-vals td:first-child { width: 210px; max-width: 210px; white-space: normal; } }
+    table.dt td.training-col .ver { color: var(--text);
+      font-family: "SFMono-Regular", Consolas, monospace; font-size: 0.74rem; }
+    table.dt td.training-col .trn { color: var(--muted); font-size: 0.74rem; }
     table.dt th:hover:not(.no-sort) { color: var(--accent); }
     table.dt th.sorted-asc, table.dt th.sorted-desc { color: var(--accent); }
     table.dt th.sorted-asc::after { content: " \25B2"; }

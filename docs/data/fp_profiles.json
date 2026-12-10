@@ -4,7 +4,8 @@
  "sources": {
   "force": "force-error.html #tab-pbe (MatPES-PBE)",
   "phase_and_ordering": "phase-stability-ordering.html, Full FP relaxation tables",
-  "neb": "data/ion_migration_neb_leaderboard_summary.json, full FP-NEB"
+  "neb": "data/ion_migration_neb_leaderboard_summary.json, full FP-NEB",
+  "version": "force-error.html #tab-pbe (MatPES-PBE) leaderboard, 'Version (training)' column (footnote markers dropped)"
  },
  "scale_rule": "step = smallest of {1, 2, 2.5, 5} x 10^n >= (max - min) / 10 over the listed FPs; limits rounded outward; inner ring = the end further from DFT; radius = 0.1 + 0.9 * score",
  "fp_order": [
@@ -373,7 +374,9 @@
      "score": 0.791576,
      "radius": 0.812418
     }
-   ]
+   ],
+   "version": ">=v0.3.10 (MACE-MPA-0, medium)",
+   "version_training": "(MPTrj + sAlex)"
   },
   {
    "name": "CHGNet",
@@ -491,7 +494,9 @@
      "score": 0.628656,
      "radius": 0.66579
     }
-   ]
+   ],
+   "version": "v0.3.0",
+   "version_training": "(MPTrj)"
   },
   {
    "name": "M3GNet",
@@ -609,7 +614,9 @@
      "score": 0.60276,
      "radius": 0.642484
     }
-   ]
+   ],
+   "version": "MP-2021.2.8-PES",
+   "version_training": "(MP-2021.2.8)"
   },
   {
    "name": "UMA",
@@ -727,7 +734,9 @@
      "score": 0.846211,
      "radius": 0.86159
     }
-   ]
+   ],
+   "version": "s-1p1",
+   "version_training": "(OC20+ODAC23+OMat24+OMC25+OMol25)"
   },
   {
    "name": "M3GNet-MatPES",
@@ -845,7 +854,9 @@
      "score": 0.515613,
      "radius": 0.564052
     }
-   ]
+   ],
+   "version": "v2025.1",
+   "version_training": "(MatPES-PBE)"
   },
   {
    "name": "TensorNet-MatPES",
@@ -963,7 +974,9 @@
      "score": 0.678211,
      "radius": 0.71039
     }
-   ]
+   ],
+   "version": "v2025.1",
+   "version_training": "(MatPES-PBE)"
   },
   {
    "name": "MACE-MatPES",
@@ -1081,7 +1094,9 @@
      "score": 0.651851,
      "radius": 0.686666
     }
-   ]
+   ],
+   "version": ">=v0.3.10",
+   "version_training": "(MatPES-PBE (fine-tuned))"
   },
   {
    "name": "Orb",
@@ -1199,7 +1214,9 @@
      "score": 0.878722,
      "radius": 0.89085
     }
-   ]
+   ],
+   "version": "orb-v3-conservative-inf-omat-20250404",
+   "version_training": "(OMat24)"
   },
   {
    "name": "SevenNet",
@@ -1317,7 +1334,9 @@
      "score": 0.8061,
      "radius": 0.82549
     }
-   ]
+   ],
+   "version": "7net-mf-ompa (modal mpa)",
+   "version_training": "(OMat24 + sAlex + MPTrj)"
   },
   {
    "name": "SevenNet-0",
@@ -1435,7 +1454,9 @@
      "score": 0.816778,
      "radius": 0.8351
     }
-   ]
+   ],
+   "version": "7net-0 (SevenNet_0__11Jul2024)",
+   "version_training": "(MPTrj)"
   },
   {
    "name": "SevenNet-Nano",
@@ -1553,7 +1574,9 @@
      "score": 0.831493,
      "radius": 0.848344
     }
-   ]
+   ],
+   "version": "7net-nano-6.0",
+   "version_training": "(7net-Omni distillation set)"
   },
   {
    "name": "MatterSim",
@@ -1671,7 +1694,9 @@
      "score": 0.7215,
      "radius": 0.74935
     }
-   ]
+   ],
+   "version": "MatterSim-v1.0.0-5M",
+   "version_training": "(MatterSim dataset (PBE))"
   },
   {
    "name": "MatterSim-1M",
@@ -1789,7 +1814,9 @@
      "score": 0.733478,
      "radius": 0.76013
     }
-   ]
+   ],
+   "version": "MatterSim-v1.0.0-1M",
+   "version_training": "(MatterSim dataset (PBE))"
   },
   {
    "name": "Nequix",
@@ -1907,7 +1934,9 @@
      "score": 0.851371,
      "radius": 0.866234
     }
-   ]
+   ],
+   "version": "nequix-oam-1",
+   "version_training": "(OMat24 + sAlex + MPTrj)"
   },
   {
    "name": "GPTFF",
@@ -2025,7 +2054,9 @@
      "score": 0.037287,
      "radius": 0.133558
     }
-   ]
+   ],
+   "version": "gptff_v2",
+   "version_training": "(Atomly (PBE))"
   },
   {
    "name": "NEP89",
@@ -2143,7 +2174,9 @@
      "score": 0.597127,
      "radius": 0.637414
     }
-   ]
+   ],
+   "version": "nep89_20250409",
+   "version_training": "(mixed QM levels)"
   },
   {
    "name": "DPA4",
@@ -2261,7 +2294,9 @@
      "score": 0.849673,
      "radius": 0.864706
     }
-   ]
+   ],
+   "version": "DPA4-Plus-OMat24-v20260805",
+   "version_training": "(OMat24)"
   },
   {
    "name": "DPA4-Air",
@@ -2379,7 +2414,9 @@
      "score": 0.874073,
      "radius": 0.886666
     }
-   ]
+   ],
+   "version": "DPA4-Air-OMat24-v20260805",
+   "version_training": "(OMat24)"
   },
   {
    "name": "GRACE",
@@ -2497,7 +2534,9 @@
      "score": 0.846211,
      "radius": 0.86159
     }
-   ]
+   ],
+   "version": "GRACE-3L-OMAT-large-ft-AM",
+   "version_training": "(OMat24 → sAlex + MPTrj)"
   },
   {
    "name": "GRACE-1L",
@@ -2615,7 +2654,9 @@
      "score": 0.745613,
      "radius": 0.771052
     }
-   ]
+   ],
+   "version": "GRACE-1L-OAM",
+   "version_training": "(OMat24 → sAlex + MPTrj)"
   },
   {
    "name": "GRACE-2L",
@@ -2733,7 +2774,9 @@
      "score": 0.820624,
      "radius": 0.838562
     }
-   ]
+   ],
+   "version": "GRACE-2L-OAM",
+   "version_training": "(OMat24 → sAlex + MPTrj)"
   },
   {
    "name": "GRACE-2L-large",
@@ -2851,7 +2894,9 @@
      "score": 0.833333,
      "radius": 0.85
     }
-   ]
+   ],
+   "version": "GRACE-2L-OMAT-large-ft-AM",
+   "version_training": "(OMat24 → sAlex + MPTrj)"
   },
   {
    "name": "eqV2",
@@ -2969,7 +3014,9 @@
      "score": 0.246084,
      "radius": 0.321476
     }
-   ]
+   ],
+   "version": "eqV2_31M_omat_mp_salex",
+   "version_training": "(OMat24 → MPTrj + sAlex)"
   },
   {
    "name": "eSEN",
@@ -3087,7 +3134,9 @@
      "score": 0.905078,
      "radius": 0.91457
     }
-   ]
+   ],
+   "version": "esen_30m_oam",
+   "version_training": "(OMat24 → MPTrj + sAlex)"
   },
   {
    "name": "MACE-OMAT",
@@ -3205,7 +3254,9 @@
      "score": 0.833333,
      "radius": 0.85
     }
-   ]
+   ],
+   "version": ">=v0.3.10 (MACE-OMAT-0, medium)",
+   "version_training": "(OMat24)"
   },
   {
    "name": "NequIP-OAM-S",
@@ -3323,7 +3374,9 @@
      "score": 0.648769,
      "radius": 0.683892
     }
-   ]
+   ],
+   "version": "NequIP-OAM-S 0.1",
+   "version_training": "(OMat24 → sAlex + MPTrj)"
   },
   {
    "name": "NequIP-OAM-M",
@@ -3441,7 +3494,9 @@
      "score": 0.818713,
      "radius": 0.836842
     }
-   ]
+   ],
+   "version": "NequIP-OAM-M 0.1",
+   "version_training": "(OMat24 → sAlex + MPTrj)"
   },
   {
    "name": "NequIP-OAM-L",
@@ -3559,7 +3614,9 @@
      "score": 0.877193,
      "radius": 0.889474
     }
-   ]
+   ],
+   "version": "NequIP-OAM-L 0.1",
+   "version_training": "(OMat24 → sAlex + MPTrj)"
   },
   {
    "name": "PET-OMat-XS",
@@ -3677,7 +3734,9 @@
      "score": 0.570571,
      "radius": 0.613514
     }
-   ]
+   ],
+   "version": "pet-omat-xs-v1.0.0",
+   "version_training": "(OMat24)"
   },
   {
    "name": "PET-OMat-S",
@@ -3795,7 +3854,9 @@
      "score": 0.80206,
      "radius": 0.821854
     }
-   ]
+   ],
+   "version": "pet-omat-s-v1.0.0",
+   "version_training": "(OMat24)"
   },
   {
    "name": "DPA-4.1C-Air",
@@ -3913,7 +3974,9 @@
      "score": 0.760233,
      "radius": 0.78421
     }
-   ]
+   ],
+   "version": "DPA-4.1C-Air-OAM",
+   "version_training": "(MPTrj + OMat24 + sAlex)"
   },
   {
    "name": "MACE-MH-1",
@@ -4031,7 +4094,9 @@
      "score": 0.822511,
      "radius": 0.84026
     }
-   ]
+   ],
+   "version": "mace-mh-1, omat_pbe head",
+   "version_training": "(OMat24 → multi-head fine-tune)"
   }
  ]
 }
