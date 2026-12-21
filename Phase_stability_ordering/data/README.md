@@ -1,21 +1,39 @@
 # Standardized data files
 
-> **Archived deposit.** `phase_stability_ordering_reference.json.gz` is also archived under a
-> citable DOI at <https://doi.org/10.6084/m9.figshare.33334329>, together with this README. That
-> file is the filtered benchmark subset used in this work: the 597-structure convex-hull subset (one lowest-energy
-> ordering per phase and composition, across 22 tie-line systems) and the 305 ordering groups of
-> 20 candidates each. The underlying DFT-PBE energies for the parent chalcogenide dataset are
-> deposited by Adams et al. at <https://doi.org/10.5061/dryad.xd2547dxn> and should be cited as
-> the primary source; this record only reorganizes and filters them. The
-> deposited copy contains the same reference data as the one in this repository; its metadata block
-> differs, because the internal source-file references were removed for the public deposit. Verify
-> the repository copy with the SHA-256 below, and the deposited copy with the SHA-256 given in the
-> deposit's own README.
-> The code that consumes it lives at <https://github.com/mogroupumd/FP-DeErr>. The FP results file
-> below is not part of the deposit.
+## Published results
 
-Unlike Force Prediction's multi-gigabyte standardized files, both of this component's files are
-small enough to ship directly in the repository -- no external hosting or Git LFS needed.
+Use [Zenodo](https://doi.org/10.5281/zenodo.25470466) for the model results.
+Extract each archive into its own folder. The seven-model file in this
+repository is a smaller example and can stay in place.
+
+| Archive | Models | Results file |
+|---|---:|---|
+| `03_Main_phase_ordering.zip` | 11 | `phase_stability_ordering_results_standardized.json.gz` |
+| `06_Additional_phase_ordering.zip` | 21 | `phase_stability_ordering_results_standardized_additional.json.gz` |
+
+In `../analysis/convexhull_ordering_analysis_all_models.ipynb`, set
+`RESULTS_PATH` in Section 1 to the extracted file using `Path(...)`.
+Keep `REFERENCE_PATH` unchanged. The notebook checks the reference hash.
+After loading, set the display order and labels in the cell that defines
+`PAPER_ORDER`. Keep the `ALL_SYSTEMS` assignment.
+
+```python
+PAPER_ORDER = list(fp_results)
+MODEL_NAMES = {key: data["metadata"]["display_name"] for key, data in fp_results.items()}
+PAPER_NAME_MAP = MODEL_NAMES
+```
+
+For archive 06, skip the illustrative `_demo_fp = "mace"` cell or choose
+a key from `BENCHMARK_FPS`. Use `coverage.csv` to distinguish a missing
+calculation from one that returned an energy without converging.
+
+## DFT reference and bundled example
+
+The [Figshare reference](https://doi.org/10.6084/m9.figshare.33334329.v2)
+covers 597 distinct hull structures in 22 tie-line systems and 305 ordering
+groups of 20 candidates. Cite the [original dataset by Adams et al.](https://doi.org/10.5061/dryad.xd2547dxn)
+for the DFT-PBE energies. The Figshare copy has different provenance metadata.
+Use the repository reference below with the Zenodo results.
 
 | Filename | Size | SHA-256 |
 |---|---|---|
@@ -34,10 +52,8 @@ shipped.
 your cluster -> merge chunks into per-FP fragments -> merge fragments into this file), against the
 unchanged `phase_stability_ordering_reference.json.gz`. See the main
 [README](../README.md#generator-workflow) for the pipeline overview.
-Regenerating is not required just to explore the analysis code or reproduce the published tables:
-both files are already here, and the small example in `../examples/` lets you run
-`build_phase_stability_ordering_results(...)` and inspect its output immediately, with no
-download or cluster access.
+Use the [small example](../examples/README.md) to explore the analysis
+without downloading additional data or running model calculations.
 
 ## Schema
 
@@ -75,7 +91,7 @@ endpoints and interior candidates together under each system):
 }
 ```
 
-**`phase_stability_ordering_results_standardized.json.gz`** -- all seven FPs' results, keyed by
+**`phase_stability_ordering_results_standardized.json.gz`** -- the bundled seven-model subset, keyed by
 stable model key:
 
 ```json
@@ -98,7 +114,7 @@ stable model key:
 
 `reference.sha256` records the sha256 of the exact `phase_stability_ordering_reference.json.gz`
 this results file was merged against; the analysis notebook verifies this before trusting the pair
-(Section 1). Model keys, in canonical order: `mace`, `chgnet`, `m3gnet_mp`, `uma`,
+(Section 1). Keys in the bundled example: `mace`, `chgnet`, `m3gnet_mp`, `uma`,
 `m3gnet_matpes_pbe`, `tensornet_pbe`, `mace_matpes_pbe`.
 
 **Natural identifiers** (never invented, all present in the files above): tie-line system name,

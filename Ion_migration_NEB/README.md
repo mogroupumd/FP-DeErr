@@ -167,7 +167,7 @@ dataset.
 | `scripts/export_neb_leaderboard.py` | Regenerates `data/ion_migration_neb_leaderboard_summary.json` and its GitHub Pages copy (`../docs/data/...`) from a reference/results file pair, using the same `neb_analysis.py` functions the analysis notebook uses. Run this after regenerating results to keep the leaderboard website in sync. |
 | `data/ion_migration_neb_reference.json.gz` | The standardized DFT-NEB reference (154 pathways). See [Standardized data](#standardized-data). |
 | `data/ion_migration_neb_leaderboard_summary.json` | The compact per-FP summary the leaderboard website reads directly -- generated deterministically from the same functions as the analysis notebook, never hand-transcribed. |
-| `data/ion_migration_neb_results_standardized.json` (not committed) | The standardized, merged results for all seven FPs. See [Standardized data](#standardized-data). |
+| `data/ion_migration_neb_results_standardized.json` (not committed) | Results for the 11 main potentials in Zenodo archive 04. See [Standardized data](#standardized-data). |
 | `examples/ion_migration_neb_demo_data.json` | A small, genuine one-pathway/one-FP slice used for the runnable demo in the analysis notebook -- no download needed. See [`examples/README.md`](examples/README.md). |
 
 ### Public entry points (`scripts/neb_analysis.py`)
@@ -219,9 +219,10 @@ duplicated here.
   active pathways, unrelaxed source endpoint structures (`full_fp_neb_input`) and
   finalized DFT-NEB images (`dft_neb_reference.images`) kept as two separate inputs,
   never substituted for each other.
-- **`data/ion_migration_neb_results_standardized.json`** (not committed, ~323 MB -- see
-  [`data/README.md`](data/README.md)) -- all seven FPs' results, keyed by stable FP key,
-  with `full_fp_neb`, `fp_static_on_dft_neb`, and `dft_static_on_fp_neb` kept separate.
+- **Model results** — [Zenodo](https://doi.org/10.5281/zenodo.25470466)
+  archives 04 and 07 provide full FP-NEB and static calculations for
+  11 main and 21 additional potentials, respectively. Reverse DFT evaluations
+  on FP paths cover selected cases.
 
 Every pathway/image is identified by natural identifiers throughout -- `icsd_id`,
 `source_path_id`, `image_index`, `endpoint_role` -- never an invented or positional
@@ -311,10 +312,11 @@ See [Adding a potential](../ADDING_A_POTENTIAL.md) for the full workflow.
 
 ## Reproducing the provided benchmark
 
-`data/ion_migration_neb_reference.json.gz` (shipped) plus
-`data/ion_migration_neb_results_standardized.json` (see
-[`data/README.md`](data/README.md) for how to obtain it) and
-`analysis/neb_analysis.ipynb` together reproduce every NEB result reported in the paper.
+Use `analysis/neb_analysis.ipynb` with the DFT reference in `data/` and one
+of the archived results files. See [data/README.md](data/README.md) for the
+loader, model selection and treatment of nonconverged runs. The saved
+notebook output illustrates a seven-model subset.
+
 Model versions and official sources for the evaluated FPs are documented once on
 the [FP-DeErr home page](../README.md#foundation-potentials-evaluated) rather than
 duplicated here.

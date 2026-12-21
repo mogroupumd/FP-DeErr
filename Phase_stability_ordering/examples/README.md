@@ -43,7 +43,7 @@ dataset" section of `convexhull_ordering_analysis_all_models.ipynb` for the
 exact field mapping.
 
 This demo file is intentionally separate from and unrelated to the two
-canonical manuscript-reproduction files under `../data/`
+bundled example files under `../data/`
 (`phase_stability_ordering_reference.json.gz`,
 `phase_stability_ordering_results_standardized.json.gz`) -- those are the
 full 22-system / 305-group benchmark for all seven FPs; this is a
@@ -58,13 +58,8 @@ ordering, endpoints and interior candidates together under each system) and
 results under one `"models"` mapping, keyed by stable model key --
 `mace`, `chgnet`, `m3gnet_mp`, `uma`, `m3gnet_matpes_pbe`, `tensornet_pbe`,
 `mace_matpes_pbe` -- full relaxation and static evaluation kept separate)
-are the two files the notebook's Section 1 actually loads for manuscript
-reproduction, via `load_standardized_reference(...)` /
-`load_standardized_results(...)` -> `build_phase_stability_ordering_results(...)`.
-They are produced once, offline, by
-`scripts/convert_legacy_phase_stability_ordering_data.py` from this
-project's historical FORMAT A/FORMAT B raw files -- that script and the raw
-files it reads are not part of the normal analysis path.
+are the default inputs for the seven-model example. For the published model
+sets, follow [the archive instructions](../data/README.md).
 
 **Adding another FP later**: `merge_phase_stability_ordering_fp_results(...)`
 combines one or more standardized single-FP result fragments (the shape

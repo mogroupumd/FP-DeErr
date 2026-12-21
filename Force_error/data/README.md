@@ -1,19 +1,45 @@
-# Standardized data files
+# Force prediction results
 
-The three standardized results files are **not** committed to this repository. They are hundreds
-of MB to a few GB each, well beyond what's practical to version-control directly.
+Download the relevant ZIP from [Zenodo](https://doi.org/10.5281/zenodo.25470466).
+Each archive contains NumPy arrays, `force_metrics.csv` and `read_force.py`.
+Extract each archive separately. Run the commands below in its extracted directory
+with Python 3 and NumPy installed.
 
-| Filename | Approx. size | Contents |
-|---|---|---|
-| `matpes_pbe_force_results_standardized.json` | ~2.4 GB | 7 FPs evaluated on MatPES-PBE |
-| `matpes_r2scan_force_results_standardized.json` | ~835 MB | 3 r2SCAN-trained FPs evaluated on MatPES-r2SCAN |
-| `omat24_rattled_1000_force_results_standardized.json` | ~1.1 GB | 7 PBE-trained FPs evaluated on OMat24 rattled-1000 |
+| ZIP file | Dataset directory | Models |
+|---|---|---:|
+| `01_Main_force.zip` | `matpes_pbe` and `omat24_rattled_1000` | 11 each |
+| `02_MatPES_r2SCAN_force.zip` | `matpes_r2scan` | 3 |
+| `05_Additional_force.zip` | `matpes_pbe` and `omat24_rattled_1000` | 22 and 21, respectively |
 
-## Where to place them
+## Check one model
 
-Download (see distribution link, to be added once the files are deposited on Zenodo /
-HuggingFace Datasets) or regenerate them, then place them directly in this `data/` directory.
-The analysis notebooks load them as `../data/<filename>`.
+For example, run this in archive 01 to check the CHGNet atom count and force
+magnitude MAE against the CSV. Omit `--model CHGNet` to check every model in that dataset.
+
+```bash
+python3 read_force.py matpes_pbe --model CHGNet
+```
+
+## Export notebook inputs
+
+Run the lines for the selected archive. Exporting JSON can require several
+gigabytes of disk space, and loading it can require substantially more memory.
+
+```bash
+# Archive 01 or 05
+python3 read_force.py matpes_pbe --export matpes_pbe_force_results_standardized.json
+python3 read_force.py omat24_rattled_1000 --export omat24_rattled_1000_force_results_standardized.json
+
+# Archive 02
+python3 read_force.py matpes_r2scan --export matpes_r2scan_force_results_standardized.json
+```
+
+The notebooks in `../analysis/` look for the exported JSON files under
+`Force_error/data/` by default. Point the `with open(...)` line at the
+exported file, or copy it here if that filename is free. Archives 01 and
+05 use the same output names, so keep their exports separate. Start a fresh
+kernel for each selection. Use the `model_key` and `model` columns of
+`force_metrics.csv` to extend `MODEL_NAMES` for additional models.
 
 ## Regenerating from scratch
 

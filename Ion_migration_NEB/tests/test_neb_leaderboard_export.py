@@ -28,10 +28,9 @@ COMPONENT_JSON = COMPONENT_DIR / "data" / "ion_migration_neb_leaderboard_summary
 DOCS_JSON = REPO_ROOT / "docs" / "data" / "ion_migration_neb_leaderboard_summary.json"
 HTML_PAGE = REPO_ROOT / "docs" / "ion-migration-neb.html"
 
-EXPECTED_FP_ORDER = [
-    "MACE-MP0_medium", "CHGNET", "M3GNET_pes", "UMA_s1_p1",
-    "M3GNET_matpes_PBE", "TensorNET_matpes_PBE", "MACE_matpes_pbe",
-]
+sys.path.insert(0, str(COMPONENT_DIR / "scripts"))
+from export_neb_leaderboard import FP_ORDER as EXPECTED_FP_ORDER, FP_DISPLAY_NAMES
+
 MODEL_NUMERIC_FIELDS = [
     "n_nonconverged", "n_total",
     "barrier_mae_full_eV", "barrier_rmse_full_eV",
@@ -84,14 +83,19 @@ if COMPONENT_JSON.exists() and DOCS_JSON.exists():
         component_data = docs_data = None
 
     if component_data is not None:
-        # -- 4. seven FP records, correct order -----------------------------------
-        check("4. fp_order has exactly 7 entries", len(component_data.get("fp_order", [])) == 7)
-        check("4. models has exactly 7 records", len(component_data.get("models", [])) == 7)
+        # -- 4. full leaderboard, correct order -----------------------------------
+        check("4. fp_order has exactly 32 entries", len(component_data.get("fp_order", [])) == 32)
+        check("4. models has exactly 32 records", len(component_data.get("models", [])) == 32)
         check("4. fp_order matches the canonical FP order",
               component_data.get("fp_order") == EXPECTED_FP_ORDER)
         model_keys = [m["fp_key"] for m in component_data.get("models", [])]
         check("4. every fp_order entry has a matching models record, no duplicates",
-              sorted(model_keys) == sorted(EXPECTED_FP_ORDER) and len(model_keys) == len(set(model_keys)))
+              model_keys == EXPECTED_FP_ORDER and len(model_keys) == len(set(model_keys)))
+        check("4. model display names agree with the exporter",
+              all(m.get("display_name") == FP_DISPLAY_NAMES.get(m["fp_key"])
+                  for m in component_data.get("models", [])))
+        check("4. each model accounts for all 154 paths",
+              all(m.get("n_total") == 154 for m in component_data.get("models", [])))
 
         # -- 5. every model record carries every field the page's JS reads -------
         all_fields_present = all(
@@ -140,12 +144,14 @@ if HTML_PAGE.exists():
     # No literal FP-specific numeric leaderboard values (data-val="...") should
     # appear anywhere in the static markup outside the <script> block itself --
     # a resurfacing of hardcoded rows would show up here.
-    body_only = html.split("<script>")[0]
+    body_only = re.sub(r"<script\b[^>]*>.*?</script>", "", html, flags=re.S | re.I)
     check("6. no data-val attributes remain in the static markup (rows are JS-only)",
           "data-val=" not in body_only)
 
     # -- 7. every JSON field name the JS reads is present in the JS source ------
-    script = html.split("<script>")[1].split("</script>")[0] if "<script>" in html else ""
+    # The page also contains an early theme script.
+    scripts = re.findall(r"<script\b[^>]*>(.*?)</script>", html, re.S | re.I)
+    script = next((block for block in scripts if "function buildLeaderboardRows" in block), "")
     fields_referenced = all(f"'{field}'" in script or f'"{field}"' in script or f".{field}" in script
                              for field in MODEL_NUMERIC_FIELDS)
     check("7. every model numeric field name is referenced in the page's JavaScript "
@@ -174,8 +180,9 @@ if HTML_PAGE.exists():
 
     # -- 8c. endpoint-RMSD section is a tab (Phase Stability's switchTab pattern), --
     #        not a <details>/<summary> collapsible -------------------------------
-    check("8c. no <details>/<summary> collapsible remains anywhere on the page",
-          "<details" not in html and "<summary" not in html)
+    without_toc = re.sub(r'<details id="toc"[^>]*>.*?</details>', "", body_only, flags=re.S)
+    check("8c. only the table of contents may use a collapsible panel",
+          "<details" not in without_toc and "<summary" not in without_toc)
     check("8c. switchTab is defined, mirroring Phase Stability's own tab-switching function",
           "function switchTab(id, btn)" in script)
     check("8c. a tab-bar exists with a Leaderboard tab and an Endpoint-structure relaxation "
@@ -200,8 +207,11 @@ if HTML_PAGE.exists():
     # -- 9. error handling: a visible error path exists, not a silent fallback --
     check("9. page defines a visible error-display path for a failed fetch",
           "showLeaderboardError" in script and 'leaderboard-status' in html)
-    check("9b. the error path also hides/flags the new endpoint-RMSD table, not just the primary one",
-          "rmsd-leaderboard-status" in html and "nebrmsdtable" in script.split("function showLeaderboardError")[1].split("function ")[0])
+    error_handler = script.partition("function showLeaderboardError")[2].partition("window.addEventListener")[0]
+    check("9b. the error path flags both tables and hides their rows",
+          "rmsd-leaderboard-status" in body_only and "rmsd-leaderboard-status" in error_handler
+          and "table.nebtable" in error_handler and "table.nebrmsdtable" in error_handler
+          and "display = 'none'" in error_handler)
 else:
     check("6-9. docs/ion-migration-neb.html exists", False)
 

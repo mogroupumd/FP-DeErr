@@ -1,0 +1,15 @@
+axis,metric,task,worst_limit,best_limit
+1,Highly accurate force predictions (|Δ|F|| < 0.01 eV/Å),Force,4.0,20.0
+2,Joint force magnitude-angle accuracy (|Δ|F|| < 0.01 eV/Å & Δθ < 1°),Force,0.5,5.0
+3,Large-force-error atoms (|Δ|F|| > 1 eV/Å),Force,12.0,0.0
+4,Force errors on FE atoms (Δ|F| MAE),Force,1.2,0.1
+5,Ground-state agreement,Phase stability,48.0,70.0
+6,Within-phase hull-minimum agreement,Phase stability,40.0,65.0
+7,Hull-minimum agreement,Phase stability,10.0,50.0
+8,Top-1 accuracy,Elemental ordering,6.0,26.0
+9,Spearman's ρ,Elemental ordering,0.05,0.35
+10,Rate of ranking errors,Elemental ordering,50.0,36.0
+11,Non-converged paths,NEB,4.0,0.0
+12,Energy-profile shape agreement,NEB,89.0,97.0
+13,Barrier error (MAE),NEB,0.18,0.04
+14,Endpoint energy-ranking agreement,NEB,72.0,90.0

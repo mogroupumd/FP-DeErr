@@ -46,11 +46,9 @@ that same pathway key.
 
 ## The full standardized files (`../data/`)
 
-`ion_migration_neb_reference.json.gz` (154 pathways, shipped in this repo)
-and `ion_migration_neb_results_standardized.json` (all seven FPs, not
-shipped -- see [`../data/README.md`](../data/README.md) for size, checksum,
-and how to obtain it) are the two files the analysis notebook's main
-sections actually load for manuscript reproduction. As with the small demo
+The full benchmark pairs the repository DFT reference (154 pathways) with
+Zenodo archive 04 or 07. See [the data guide](../data/README.md) for the
+model list, filenames and loading instructions. As with the small demo
 above, the public analysis contract is always the Python
 `reference_data`/`fp_results` structures that `build_neb_analysis_results`
 accepts -- `.json`/`.json.gz` are this project's own on-disk convenience

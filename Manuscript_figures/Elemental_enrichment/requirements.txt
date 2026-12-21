@@ -1,0 +1,4 @@
+# Reference renderer for Figures 7 and S18–S22 on Python 3.12
+numpy==2.1.2
+pandas==2.3.3
+matplotlib==3.9.2

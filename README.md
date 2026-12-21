@@ -32,6 +32,8 @@ components: force prediction, phase stability and elemental ordering, and ion mi
 
 ## Contents
 
+- [Benchmark results](#benchmark-results)
+- [Manuscript figures](#manuscript-figures)
 - [Using FP-DeErr](#using-fp-deerr)
 - [Quick start](#quick-start)
 - [Benchmark components](#benchmark-components)
@@ -43,6 +45,39 @@ components: force prediction, phase stability and elemental ordering, and ion mi
 - [License](#license)
 
 ---
+
+## Benchmark results
+
+The [Zenodo dataset, version 1.0.0](https://doi.org/10.5281/zenodo.25470466)
+contains the results for this release. Download `Model_index.csv` first to match
+model names to archive files and the keys used in each analysis. Extract each
+ZIP into a separate directory. The small examples in this repository run offline.
+
+| Analysis | Main results | Additional results | Instructions |
+|---|---|---|---|
+| Force prediction | 01 (MatPES-PBE and OMat24), 02 (MatPES-r²SCAN) | 05 | [Check or export the force arrays](Force_error/data/README.md) |
+| Phase stability and elemental ordering | 03 | 06 | [Load the results with the DFT reference](Phase_stability_ordering/data/README.md) |
+| Ion migration (NEB) | 04 | 07 | [Select paths and model keys](Ion_migration_NEB/data/README.md) |
+| Li-ion transport in Li₁₅Y₇Cl₃₆ | 08 (Supplementary Fig. 30) | — | See `README.md` and `refit_arrhenius.py` in archive 08. |
+
+The main comparison covers 11 potentials. Supplementary Table 9 covers
+32 potentials across all three benchmark tasks. ALIGNN adds one MatPES-PBE
+force evaluation. The r²SCAN comparison covers three models separately.
+Use `Supplementary_Table_9.csv` for the reported values and `figure_12` in
+`Model_index.csv` for the 12 models in Fig. 12.
+
+The dataset README identifies [commit 388fba2](https://github.com/mogroupumd/FP-DeErr/tree/388fba2544dff49466c84e736318b8a2e883eb94)
+as the analysis snapshot. Release `v1.0.0` retains its analysis calculations
+and reference files. Some saved notebook outputs show the earlier seven-model
+selection. Follow the component instructions above to select the archived models.
+
+## Manuscript figures
+
+[Reproduce Figures 7 and 12 and Supplementary Figures 18–22](Manuscript_figures/README.md)
+with the included CSV inputs and Python scripts. Figure 7 uses atoms shared
+across the 11 main potentials. Figure 12 uses the 12 models and fixed axis
+limits in the paper. The interactive website uses each model's own evaluated
+atoms and a larger set of models for the radar scales.
 
 ## Using FP-DeErr
 
@@ -110,8 +145,7 @@ print("Models:", list(force_results))
 print("Fields:", list(force_results["mace"]))
 ```
 
-This is the standardization step underlying every force metric reported by FP-DeErr. The complete
-tables and figures are produced by the analysis notebooks.
+This is the standardization step underlying every force metric reported by FP-DeErr. The analysis notebooks cover the force metrics. The [enrichment figures](Manuscript_figures/Elemental_enrichment/README.md) use the shared atom population.
 
 ```bash
 pip install jupyterlab
@@ -154,6 +188,8 @@ by FP endpoint relaxation and pathway optimization.
 FP-DeErr/
 ├── README.md
 ├── ADDING_A_POTENTIAL.md             # how to register and run an additional FP
+├── CITATION.cff                      # software citation
+├── .zenodo.json                      # archive metadata
 ├── LICENSE
 ├── Force_error/                      # Force prediction
 │   ├── README.md
@@ -165,6 +201,7 @@ FP-DeErr/
 │   └── requirements.txt
 ├── Phase_stability_ordering/         # same layout
 ├── Ion_migration_NEB/                # same layout, plus tests/
+├── Manuscript_figures/               # enrichment and radar plots with their inputs
 └── docs/                             # leaderboard website (GitHub Pages)
 ```
 
@@ -365,7 +402,10 @@ model name, version/checkpoint, and a link to the official implementation or mod
 
 ## Citation
 
-If you use FP-DeErr, please cite the paper:
+Kiyan Amirian developed the software under the supervision of Yifei Mo.
+Use [CITATION.cff](CITATION.cff) for the software citation. If you use the
+[benchmark results](https://doi.org/10.5281/zenodo.25470466), cite the dataset
+by K. Amirian and Y. Mo separately. The accompanying paper is listed below.
 
 Kiyan Amirian, Ramanuja Srinivasan Saravanan, Felix Adams, Charles E Schwarz and Yifei Mo,
 "FP-DeErr: Application-Oriented Error Decomposition for Foundation Potentials",

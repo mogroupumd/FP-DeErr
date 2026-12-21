@@ -2119,16 +2119,8 @@ class NEBAnalysisResults:
                                                bwd_err, topo_correct, rank_correct,
                                                neb_converged) used by non-converged diagnostics.
 
-    Failed / missing / non-converged record semantics: this module and the
-    real FP-DeErr data it operates on distinguish exactly three states, and
-    deliberately do not carry a richer status enum (e.g. a
-    status: completed|failed|missing|not_run field with failure_stage/
-    error_type/error_message) because no calculation in the real 154-pathway
-    dataset has ever genuinely errored/crashed -- only "ran and converged" and
-    "ran and did not converge" occur in practice, so a failure taxonomy with
-    no real data to populate or verify it would be speculative machinery, not
-    a documented fact (the project's standing rule against building for
-    hypothetical requirements: see CLAUDE.md).
+    The 154-pathway benchmark distinguishes three states. Missing records and
+    non-converged calculations are handled separately.
       1. Present and converged      -- neb_status.neb_converged == True.
       2. Present and non-converged  -- neb_status.neb_converged == False.
          Preserved verbatim, never dropped and never silently treated as

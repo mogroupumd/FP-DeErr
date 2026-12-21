@@ -1,0 +1,2 @@
+# Local ignore rules are unnecessary in the release archive.
+/.gitignore export-ignore

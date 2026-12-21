@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: Please cite this software and the FP-DeErr study. Cite the benchmark dataset separately
+  when using the archived results.
+type: software
+title: FP-DeErr software for application-oriented error decomposition of foundation potentials
+version: 1.0.0
+authors:
+- given-names: Kiyan
+  family-names: Amirian
+  affiliation: University of Maryland, College Park
+  orcid: https://orcid.org/0009-0000-5906-4664
+license: MIT
+repository-code: https://github.com/mogroupumd/FP-DeErr
+url: https://mogroupumd.github.io/FP-DeErr/
+abstract: FP-DeErr evaluates foundation potentials against density functional theory references.
+  The software provides Python analysis functions, Jupyter notebooks, examples and a leaderboard
+  for force prediction, phase stability, elemental ordering and ion migration. The accompanying
+  benchmark results are archived separately at https://doi.org/10.5281/zenodo.25470466.
+keywords:
+- foundation potentials
+- machine learning interatomic potentials
+- error decomposition
+- force prediction
+- phase stability
+- elemental ordering
+- ion migration
+- nudged elastic band

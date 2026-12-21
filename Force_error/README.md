@@ -5,6 +5,10 @@ error-decomposition metrics for foundation potentials (FPs) against DFT referenc
 
 Leaderboard: **https://mogroupumd.github.io/FP-DeErr/force-error.html**
 
+For the paper's element-by-element force error analysis, see
+[Figure 7 and Supplementary Figures 18–22](../Manuscript_figures/Elemental_enrichment/README.md).
+These scripts use the same atoms for all eleven potentials.
+
 ## Contents
 
 - [Using FP-DeErr](#using-fp-deerr)
@@ -144,7 +148,7 @@ structure and position within it.
 ## Standardized data
 
 Each dataset has one standardized results file under `data/` (see
-[`data/README.md`](data/README.md) for exact filenames, sizes, and how to obtain or regenerate
+[`data/README.md`](data/README.md) for filenames and how to obtain or regenerate
 them). Loading one gives a plain Python dict; analyses consume `data["models"]`, a
 `force_results[model]` dict per FP in the schema documented above and in `scripts/force_results.py`.
 
@@ -202,10 +206,11 @@ See [Adding a potential](../ADDING_A_POTENTIAL.md) for the full workflow.
 
 ## Reproducing the provided benchmark
 
-The standardized results files under `data/` and the three analysis notebooks together reproduce
-every result reported in the paper. See [`data/README.md`](data/README.md) for how to obtain or
-regenerate them, and the `generation/` notebooks to evaluate a new FP -- each is a template that
-writes SLURM job/submission scripts for your own cluster; running its cells never submits a job.
+The [Zenodo dataset](https://doi.org/10.5281/zenodo.25470466) includes
+force results in archives 01, 02 and 05. See [data/README.md](data/README.md)
+to check the saved metrics or export JSON for the analysis notebooks. The
+`generation/` notebooks provide templates for evaluating a new potential.
+
 Once you have results for MatPES-PBE, MatPES-r2SCAN, or OMat24 rattled-1000, see
 [`ADDING_A_POTENTIAL.md`](../ADDING_A_POTENTIAL.md) for how to submit them. Submissions are
 handled by email; the repository does not take outside commits.

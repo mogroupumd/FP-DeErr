@@ -144,7 +144,7 @@ dataset.
 | `generation/convexhull_ordering_run_generator.ipynb` | Generates per-FP job/submission scripts against the standardized DFT reference, and merges completed results into the standardized results file. Use this to evaluate a new FP or extend the benchmark. |
 | `scripts/convexhull_analysis_utils.py` | The module both notebooks import: builders, validator, table functions, and metric implementations. See [Public entry points](#public-entry-points-scriptsconvexhull_analysis_utilspy) below. |
 | `data/phase_stability_ordering_reference.json.gz` | The standardized DFT reference (hull + ordering). See [Standardized data](#standardized-data). |
-| `data/phase_stability_ordering_results_standardized.json.gz` | The standardized, merged results for all seven FPs. See [Standardized data](#standardized-data). |
+| `data/phase_stability_ordering_results_standardized.json.gz` | Seven-model example. See [the data guide](data/README.md) for the 11 main and 21 additional models. See [Standardized data](#standardized-data). |
 | `examples/phase_stability_ordering_demo_data.json` | A small, genuine one-system/one-group slice used for the runnable demo in the analysis notebook -- no download needed. See [`examples/README.md`](examples/README.md). |
 
 ### Public entry points (`scripts/convexhull_analysis_utils.py`)
@@ -179,7 +179,7 @@ Two canonical files, both under `data/`:
 
 - **`phase_stability_ordering_reference.json.gz`** -- the shared DFT reference: hull candidates
   (interior and binary-endpoint structures together, per tie-line system) and ordering groups.
-- **`phase_stability_ordering_results_standardized.json.gz`** -- all seven FPs' results, keyed by
+- **`phase_stability_ordering_results_standardized.json.gz`** -- example results for seven FPs, keyed by
   stable model key, each with full-relaxation and static-evaluation results kept separate.
 
 The results file records the sha256 of the exact reference file it was merged against; the
@@ -265,9 +265,11 @@ See [Adding a potential](../ADDING_A_POTENTIAL.md) for the full workflow.
 
 ## Reproducing the provided benchmark
 
-The two standardized files under `data/` and `analysis/convexhull_ordering_analysis_all_models.ipynb`
-together reproduce every result reported in the paper -- running the notebook top to bottom
-requires only those files plus `scripts/convexhull_analysis_utils.py`, no cluster or FP packages.
+Use the repository DFT reference with [Zenodo](https://doi.org/10.5281/zenodo.25470466)
+archive 03 (11 main potentials) or 06 (21 additional potentials). The bundled
+results cover seven potentials. See [data/README.md](data/README.md) to select
+the results file and display every model in the chosen archive.
+
 Model versions and official sources for the evaluated FPs are documented once on the
 [FP-DeErr home page](../README.md#foundation-potentials-evaluated) rather than duplicated here.
 

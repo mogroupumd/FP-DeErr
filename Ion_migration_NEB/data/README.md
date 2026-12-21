@@ -1,13 +1,18 @@
 # Standardized data files
 
-> **Archived deposit.** `ion_migration_neb_reference.json.gz` is also archived under a
-> citable DOI at <https://doi.org/10.6084/m9.figshare.33332610>, together with this
-> README. The deposited copy contains the same reference data as the one in this
-> repository; its metadata block differs, because internal source-file references were
-> removed for the public deposit. Verify the repository copy with the SHA-256 in the
-> table below, and the deposited copy with the SHA-256 given in the deposit's own README. The analysis and generation code that consumes it lives at
-> <https://github.com/mogroupumd/FP-DeErr>. The other two files described below, the
-> leaderboard summary and the all-FP results file, are not part of the deposit.
+## Published results
+
+The [Zenodo dataset](https://doi.org/10.5281/zenodo.25470466) provides
+FP results for 154 pathways per model. Extract each ZIP separately.
+
+| Archive | Models | Results file |
+|---|---:|---|
+| `04_Main_NEB.zip` | 11 | `ion_migration_neb_results_standardized.json` |
+| `07_Additional_NEB.zip` | 21 | `ion_migration_neb_results_standardized_additional.json` |
+
+The DFT reference is also available on [Figshare](https://doi.org/10.6084/m9.figshare.33332610.v2).
+That copy has different packaging metadata. Pair the Zenodo files with the
+repository reference listed below to match the recorded SHA-256.
 
 ## `ion_migration_neb_reference.json.gz`
 
@@ -46,37 +51,40 @@ displays. That script writes this file and an identical copy at
 GitHub Pages leaderboard actually fetches). See that script's docstring for
 the exact generation command.
 
-## `ion_migration_neb_results_standardized.json` (not committed here)
+## Load the archived FP results
 
-The full standardized all-FP results file (`full_fp_neb`,
-`fp_static_on_dft_neb`, and `dft_static_on_fp_neb` for all seven FPs) is
-**not** committed to this repository -- at ~323 MB it is well beyond what is
-practical to version-control directly, the same reasoning as the Force
-Prediction component's standardized files.
+In `../analysis/neb_analysis.ipynb` keep the supplied `DFT_REFERENCE_FILE`
+and set `FP_RESULTS_FILE` to the extracted JSON path using `Path(...)`.
+Replace the seven-model selection in the `FP_ORDER` cell with these lines.
 
-| Filename | Approx. size | SHA-256 |
-|---|---|---|
-| `ion_migration_neb_results_standardized.json` | ~323 MB | `62a2447a4d121598772a6e14a7fd5814668b397d4faee8433dcd1ad035519799` |
+```python
+import csv
 
-**This file is deliberately not archived.** Every FP result in it is
-re-derivable by running the seven FPs on the reference structures shipped
-here, which is what this benchmark exists to make possible, so depositing a
-323 MB derived artifact would add storage cost without adding
-reproducibility. The reference structures and the generation code are the
-archived, citable parts. To work with results, use one of:
+with (FP_RESULTS_FILE.parent / "coverage.csv").open(encoding="utf-8") as stream:
+    FP_DISPLAY_NAMES = {row["model_key"]: row["model"] for row in csv.DictReader(stream)}
+FP_ORDER = list(FP_DISPLAY_NAMES)
+```
 
-- The small real example under `../examples/` (`ion_migration_neb_demo_data.json`),
-  which requires no download and exercises the same public functions.
-- `../generation/fp_neb_generation_and_run.ipynb` and
-  `../generation/dft_static_on_fp_neb.ipynb` to regenerate your own results
-  file against the shipped reference, on your own cluster and FP
-  environments.
+For archive 04, use the notebook's standard loader. Archive 07 contains
+two nonconverged paths with missing image-6 values. To read their JSON
+`null` entries as numeric NaNs, use the supplied `read_neb.py` in the
+dataset-loading cell instead of the call to `load_neb_datasets`.
 
-### Where to place it
+```python
+import gzip
+import json
+import runpy
 
-Regenerate as described below, then place the file at
-`ion_migration_neb_results_standardized.json` in this `data/` directory. The
-analysis notebook loads it as `../data/ion_migration_neb_results_standardized.json`.
+with gzip.open(DFT_REFERENCE_FILE, "rt", encoding="utf-8") as stream:
+    dft_reference_data = json.load(stream)
+load_neb = runpy.run_path(str(FP_RESULTS_FILE.parent / "read_neb.py"))["load_neb"]
+fp_results_data = load_neb(FP_RESULTS_FILE)
+```
+
+Keep the convergence flags. Reverse DFT evaluations on FP paths cover selected
+cases only. The worked MACE examples use a main-set model. Skip those cells
+when analysing archive 07. To try the functions without an archive, use the
+[one-pathway example](../examples/README.md).
 
 ### Regenerating from scratch
 
@@ -95,7 +103,7 @@ analysis notebook loads it as `../data/ion_migration_neb_results_standardized.js
 This requires a working environment per FP family and, for the full
 154-pathway population, an HPC cluster. See each generator notebook's
 Configuration section, and the component
-[README](../README.md#reproducing-the-benchmark).
+[README](../README.md#reproducing-the-provided-benchmark).
 
 ## Schema
 
@@ -141,8 +149,7 @@ evidence does not clearly support "direct" for those two), 0 are
 "reversed" -- none of this affects whether a pathway's `full_fp_neb_input`
 or `dft_neb_reference` is complete or runnable.
 
-**`ion_migration_neb_results_standardized.json`** (schema documented for
-when it becomes available; not shipped here):
+**`ion_migration_neb_results_standardized.json`** (archive 04):
 
 ```python
 fp_results = {

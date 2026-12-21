@@ -1,0 +1,49 @@
+{
+  "title": "FP-DeErr software for application-oriented error decomposition of foundation potentials",
+  "upload_type": "software",
+  "description": "FP-DeErr evaluates foundation potentials against density functional theory references. The software provides Python analysis functions, Jupyter notebooks, examples and a leaderboard for force prediction, phase stability, elemental ordering and ion migration. The accompanying benchmark results are archived separately at https://doi.org/10.5281/zenodo.25470466.",
+  "license": "mit",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Amirian, Kiyan",
+      "affiliation": "University of Maryland, College Park",
+      "orcid": "0009-0000-5906-4664"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Mo, Yifei",
+      "affiliation": "University of Maryland, College Park",
+      "orcid": "0000-0002-8162-4629",
+      "type": "Supervisor"
+    }
+  ],
+  "keywords": [
+    "foundation potentials",
+    "machine learning interatomic potentials",
+    "error decomposition",
+    "force prediction",
+    "phase stability",
+    "elemental ordering",
+    "ion migration",
+    "nudged elastic band"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25470466",
+      "relation": "references",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "10.6084/m9.figshare.33334329.v2",
+      "relation": "references",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "10.6084/m9.figshare.33332610.v2",
+      "relation": "references",
+      "resource_type": "dataset"
+    }
+  ]
+}
